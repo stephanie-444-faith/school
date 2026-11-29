@@ -2630,6 +2630,79 @@
   .ph .sh-fb .ph-x { width: 100%; box-sizing: border-box; }
   .ph-more { margin: 6px 0 0; } .ph-more summary { cursor: pointer; line-height: 1.45; } .ph-more .ph-x { margin: 6px 0; }
   .ph-mlist { display: grid; gap: 8px; } .ph-mcard { display: grid; gap: 3px; text-align: left; font: inherit; border: 0; border-radius: 16px; padding: 10px 12px; background: var(--paper); color: #2b2118; box-shadow: 0 3px 0 rgba(0,0,0,.25); cursor: pointer; transition: transform .12s; } .ph-mcard:hover { transform: translateY(-2px); } .ph-mcard span { font-size: .92rem; } .ph-mcard small { color: #5a4a38; font-weight: 700; }
+  /* 🪵 Mind Teasers */
+  .mt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .mt-top { justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mt-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 14px 14px 12px; color: #fff; background: linear-gradient(135deg, #8a5a2b, #c08a4e 50%, #6b4220); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .mt-hero::after { content: "🧩"; position: absolute; right: -6px; bottom: -18px; font-size: 5.5rem; opacity: .14; transform: rotate(-16deg); pointer-events: none; }
+  .mt-big { display: block; font-size: 3rem; line-height: 1.1; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+  .mt-hero h2 { margin: 2px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.45rem, 6vw, 2rem); text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+  .mt-hero p { margin: 4px 0 0; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .mt-guest { margin: 0; padding: 9px 12px; border-radius: 14px; background: color-mix(in srgb, #ff9f1c 20%, var(--panel-2)); font-weight: 700; }
+  .mt-sheet { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; border-radius: 18px; padding: 12px 14px; cursor: pointer; font: inherit; color: #3a2410; background: linear-gradient(135deg, #f3dfbf, #e2bf8a); box-shadow: 0 4px 0 #8a5a2b; transition: transform .12s; }
+  .mt-sheet:hover { transform: translateY(-2px); } .mt-sheet > span:first-child { font-size: 2.3rem; } .mt-sheet > span:last-child { margin-left: auto; font-size: 1.3rem; }
+  .mt-sheet b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.2rem; } .mt-sheet small { display: block; font-weight: 700; color: #5b3a1a; line-height: 1.35; }
+  .mt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
+  .mt-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; text-align: left; font: inherit; border: 2px solid var(--line); border-radius: 18px; padding: 12px; background: var(--panel-2); color: var(--ink); cursor: pointer; transition: transform .12s; }
+  .mt-card:hover { transform: translateY(-3px); border-color: var(--gold); } .mt-card i { font-style: normal; font-size: 2.2rem; line-height: 1.1; }
+  .mt-card b { font-family: var(--display); font-weight: 400; font-size: 1.12rem; } .mt-card small { color: var(--ink-soft); line-height: 1.3; } .mt-card em { font-style: normal; font-weight: 800; font-size: .82rem; color: var(--gold); }
+  .mt-link { font: inherit; font-weight: 700; text-align: center; padding: 10px 12px; border-radius: 14px; border: 2px dashed var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; } .mt-link:hover { border-color: var(--gold); color: var(--ink); }
+  .mt-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+  .mt-lv { display: grid; gap: 2px; justify-items: start; text-align: left; font: inherit; padding: 10px 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--panel-2); color: var(--ink); cursor: pointer; }
+  .mt-lv:hover { border-color: var(--gold); } .mt-lv.done { border-color: #3bb273; } .mt-lv.sheet { background: linear-gradient(135deg, #f3dfbf, #e2bf8a); color: #3a2410; border-color: #8a5a2b; }
+  .mt-lv.sheet small, .mt-lv.sheet em { color: #5b3a1a; }
+  .mt-lvn { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 10px; background: #8a5a2b; color: #fff; font-weight: 900; }
+  .mt-lv small { color: var(--ink-soft); font-size: .8rem; } .mt-lv em { font-style: normal; font-size: .8rem; font-weight: 800; color: var(--gold); }
+  .mt-info { margin: 0; text-align: center; line-height: 1.45; } .mt-info small { color: var(--ink-soft); }
+  .mt-hud { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 1.05rem; }
+  .mt-wrap { display: grid; justify-items: center; gap: 4px; }
+  .mt-board { position: relative; box-sizing: content-box; border: var(--fr) solid #6b4220; border-radius: 12px; background: #3a2615; box-shadow: inset 0 0 0 2px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.4); touch-action: manipulation; }
+  .mt-blocks { border-color: #9a6a38; background: repeating-linear-gradient(90deg, #4a3019 0 14px, #442c17 14px 28px); border-image: linear-gradient(135deg, #c08a4e, #8a5a2b, #b07a40) 1; border-radius: 0; }
+  .mt-parking { border-color: #555; background: #3b3f46; background-image: linear-gradient(rgba(255,255,255,.14) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.14) 2px, transparent 2px); background-size: var(--cs) var(--cs); }
+  .mt-slot { position: absolute; background: #1a120a; z-index: 0; }
+  .mt-slot-b { bottom: calc(-1 * var(--fr)); height: var(--fr); background: #1c130b; }
+  .mt-slot-r { right: calc(-1 * var(--fr)); width: var(--fr); background: repeating-linear-gradient(45deg, #ffd23f 0 5px, #2a2d33 5px 10px); }
+  .mt-exit { font-weight: 900; font-size: .8rem; letter-spacing: .1em; color: var(--gold); }
+  .mt-exit-parking { justify-self: end; margin-right: 8px; }
+  .mt-pc { position: absolute; z-index: 1; box-sizing: border-box; border-radius: 9px; cursor: grab; touch-action: none; transition: left .11s ease-out, top .11s ease-out, opacity .5s; -webkit-user-select: none; user-select: none; outline: none; }
+  .mt-pc:active { cursor: grabbing; }
+  .mt-blocks .mt-pc { background: linear-gradient(135deg, #e9c99a, #c9965e 55%, #b07c45); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.4); background-size: 100% 100%; }
+  .mt-blocks .mt-pc::after { content: ""; position: absolute; inset: 6px; border-radius: 6px; background: repeating-linear-gradient(100deg, rgba(120,70,30,.10) 0 6px, transparent 6px 15px); pointer-events: none; }
+  .mt-blocks .mt-B { background: linear-gradient(135deg, #a8653a, #7a4322 60%, #5e321a); }
+  .mt-blocks .mt-B::before { content: "★"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,230,180,.55); font-size: calc(var(--cs) * .7); pointer-events: none; }
+  .mt-parking .mt-pc { background: var(--car, #3a86ff); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.45); border-radius: 12px; }
+  .mt-parking .mt-pc::after { content: ""; position: absolute; background: rgba(200,235,255,.75); border-radius: 4px; pointer-events: none; }
+  .mt-parking .mt-R, .mt-parking .mt-a, .mt-parking .mt-b { } .mt-parking .mt-R::after, .mt-parking .mt-a::after, .mt-parking .mt-b::after { top: 18%; bottom: 18%; right: 14%; width: 16%; }
+  .mt-parking .mt-c::after, .mt-parking .mt-d::after { left: 18%; right: 18%; bottom: 14%; height: 16%; }
+  .mt-parking .mt-b::before, .mt-parking .mt-d::before { content: ""; position: absolute; inset: 22%; border: 2px dashed rgba(0,0,0,.25); border-radius: 6px; pointer-events: none; }
+  .mt-parking .mt-R { background: linear-gradient(180deg, #ff4d4d, #d90429); }
+  .mt-pc.sel { outline: 3px solid var(--gold); outline-offset: 1px; z-index: 2; }
+  .mt-pc.hint { animation: mtGlow 1s ease-in-out infinite alternate; z-index: 2; }
+  @keyframes mtGlow { from { box-shadow: 0 0 0 3px #fff3b0, 0 0 12px 4px #ffd23f; } to { box-shadow: 0 0 0 3px #ffd23f, 0 0 22px 8px #ffd23f; } }
+  .mt-ghost { position: absolute; z-index: 0; border: 3px dashed #ffd23f; border-radius: 9px; background: rgba(255,210,63,.15); pointer-events: none; }
+  .mt-ghost[hidden] { display: none; }
+  .mt-pc.out { opacity: 0; transition: left .7s ease-in, top .7s ease-in, opacity .7s ease-in .3s; }
+  .mt-pad { display: flex; justify-content: center; gap: 6px; } .mt-pad[hidden] { display: none; } .mt-pad .chip { min-width: 52px; justify-content: center; font-size: 1.1rem; }
+  .mt-msg { min-height: 1.6em; text-align: center; line-height: 1.45; }
+  .mt-win { display: grid; gap: 3px; justify-items: center; padding: 10px; border-radius: 16px; background: color-mix(in srgb, #3bb273 22%, var(--panel-2)); border: 2px solid #3bb273; }
+  .mt-win b { font-size: 1.15rem; } .mt-stars { font-size: 1.6rem; letter-spacing: 2px; } .mt-win small { color: var(--ink-soft); }
+  .mt-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .mt-nav { justify-content: space-between; }
+  .mt-slide { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 5px; width: min(100%, calc(var(--n) * 72px)); margin: 0 auto; padding: 8px; border-radius: 14px; background: #3a2615; box-sizing: border-box; }
+  .mt-tile { aspect-ratio: 1; display: grid; place-items: center; border: 0; border-radius: 10px; font: inherit; font-weight: 900; font-size: clamp(1rem, 5vw, 1.5rem); color: #3a2410; background: linear-gradient(135deg, #f0d4a8, #c9965e); box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); cursor: pointer; }
+  .mt-tile.home { background: linear-gradient(135deg, #c8f0b8, #7cc46a); } .mt-tile.hole { background: transparent; box-shadow: none; cursor: default; }
+  .mt-tile.hint { animation: mtGlow 1s ease-in-out infinite alternate; }
+  .mt-tip { text-align: center; margin: 0; }
+  .mt-pegs { display: grid; justify-content: center; gap: 6px; padding: 12px; border-radius: 18px; background: radial-gradient(circle at 50% 40%, #c9965e, #8a5a2b); width: fit-content; margin: 0 auto; max-width: 100%; box-sizing: border-box; }
+  .mt-prow { display: flex; justify-content: center; gap: 6px; }
+  .mt-pgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 40px)); gap: 5px; }
+  .mt-pgap { aspect-ratio: 1; }
+  .mt-hole { width: 40px; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 60%, #2a1a0c 55%, #5e3a1c 60%); cursor: pointer; }
+  .mt-pgrid .mt-hole { width: 100%; }
+  .mt-hole.peg { background: radial-gradient(circle at 38% 32%, #9ad0ff, #2f6fd6 55%, #1b3f80); box-shadow: 0 3px 3px rgba(0,0,0,.4); }
+  .mt-hole.sel { outline: 3px solid var(--gold); outline-offset: 2px; } .mt-hole.can { box-shadow: 0 0 0 3px #7ee08a inset, 0 0 10px #7ee08a; }
+  .mt-hole.hint { animation: mtGlow 1s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) { .mt-pc, .mt-pc.out { transition: none; } .mt-pc.hint, .mt-tile.hint, .mt-hole.hint { animation: none; outline: 3px solid #ffd23f; } }
   .sc-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 14px 14px 12px; color: #fff; background: linear-gradient(135deg, var(--sa), var(--sb)); box-shadow: 0 8px 22px color-mix(in srgb, var(--sa) 45%, transparent); }
   .sc-hero::after { content: "⚜️"; position: absolute; right: -10px; bottom: -22px; font-size: 6rem; opacity: .12; transform: rotate(-14deg); pointer-events: none; }
   .sc-hero h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 6vw, 2rem); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
@@ -13068,8 +13141,9 @@ function sudokuMake(n, holes) {   // n = 4 or 9: a valid filled grid, then holes
   return { sol, puz };
 }
 function startPuzzleRoom(tab = "sudoku", opt) {
-  appScreen("🧩 Puzzle Room", `<h2>🧩 Puzzle Room</h2>${naTabs([["sudoku", "🔢 Sudoku"], ["hanoi", "🗼 Tower of Hanoi"], ["lights", "💡 Lights Out"]], tab)}<div id="pz"></div>`);
+  appScreen("🧩 Puzzle Room", `<h2>🧩 Puzzle Room</h2><button class="mt-link" id="pz-teasers" type="button">🪵 Want harder puzzles? Try Mind Teasers: sliding blocks like a wooden puzzle box, a parking lot, number slides and peg jump</button>${naTabs([["sudoku", "🔢 Sudoku"], ["hanoi", "🗼 Tower of Hanoi"], ["lights", "💡 Lights Out"]], tab)}<div id="pz"></div>`);
   bindTabs(t => startPuzzleRoom(t));
+  document.getElementById("pz-teasers").addEventListener("click", () => startMindTeasers());
   const box = document.getElementById("pz");
   if (tab === "sudoku") {
     const n = opt || 4, { sol, puz } = sudokuMake(n, n === 4 ? 7 : 40), b = n === 4 ? 2 : 3;
@@ -24161,6 +24235,7 @@ const LB_BOARDS = [
   { id: "cells", g: "more", e: "🧫", name: "Cell City", unit: v => `${v} cell${v === 1 ? "" : "s"} saved`, get: id => { const d = lbGet("cy_v1", id); return d ? lbNum(d.saves) : null; }, note: "Times they won Defend the Cell" },
   { id: "scihop", g: "more", e: "🐸", name: "Science Hop", unit: v => `${v} hops`, get: id => { const d = lbGet("sh_v1", id); return d && d.best ? lbNum(Math.max(0, ...Object.values(d.best).filter(x => typeof x === "number"))) : null; }, note: "Most hops in one run" },
   { id: "parahop", g: "more", e: "✍️", name: "Paragraph Hop", unit: v => `${v} hops`, get: id => { const d = lbGet("ph_v1", id); return d && d.best ? lbNum(Math.max(0, ...Object.values(d.best).filter(x => typeof x === "number"))) : null; }, note: "Most hops in one run" },
+  { id: "teasers", g: "more", e: "🪵", name: "Mind Teasers", unit: v => `${v} solved`, get: id => { const d = lbGet("mt_v1", id); return d && d.done ? lbNum(Object.keys(d.done).length) : null; }, note: "Sliding Blocks and Parking Lot levels solved" },
   { id: "globe", g: "more", e: "🌐", name: "Globe Detective", unit: v => `${fmt(v)} points`, get: id => { const b = lbGet("glb_best", id); return lbNum(Math.max(lbBest(id, "globe") || 0, b && typeof b === "object" ? Math.max(0, ...Object.values(b).filter(x => typeof x === "number")) : 0)); }, note: "Best game in any area" },
   { id: "pool", g: "more", e: "🎱", name: "Pool Hall", unit: v => `${v} win${v === 1 ? "" : "s"}`, get: id => { const s = lbGet("pool_stats", id); return s && typeof s === "object" ? lbNum(Object.entries(s).filter(([k]) => k.startsWith("w_")).reduce((t, [, v]) => t + (+v || 0), 0)) : null; }, note: "Wins against the computer" },
   { id: "rarch", g: "more", e: "🎯", name: "Root Archery", unit: v => `${fmt(v)} points`, get: id => lbNum((lbGet("ra_v1", id) || {}).best) },
@@ -33972,6 +34047,360 @@ async function phPrint(P, save) {
   try { window.print(); toast("🖨️ If no print window opened, tap 💾 Save a page."); } catch (e) { toast("This browser won't print from here. Tap 💾 Save a page instead."); }
 }
 NEW_APPS.push({ id: "parahop", emoji: "✍️", name: "Paragraph Hop", desc: "Learn ABCCD paragraphs the way Science Hop teaches science: learn each sentence (Answer, Borrow a quote, Clarify, Connect, Draw a conclusion) on the Learning Trail, hop across platforms by answering before they crumble, then write your own paragraph while the checklist checks it.", added: "2026-11-24", start: () => startParaHop(), kw: "paragraph hop|abccd|abcd paragraphs?|paragraphs?|paragraph structure|sentence starters?|transitional phrases?|transition words?|text evidence|cite evidence|citations?|write a paragraph|writing paragraphs?" });
+/* ---------- 🪵 Mind Teasers: hard puzzles that make you think, like the wooden sliding-block puzzle on MR.E's puzzle sheet.
+   🪵 Sliding Blocks: slide the big square out the slot at the bottom (your sheet's puzzle is level "📦", 81 moves at the fewest).
+   🚗 Parking Lot: slide the cars so the red car can drive out.   🔢 Number Slide: put the tiles in order.   🔵 Peg Jump: jump pegs until one is left.
+   Every sliding puzzle has a built-in solver: 💡 Hint shows the best next move from wherever you are, and 🤖 Show me how plays the whole answer.
+   A move = one piece sliding any distance (even around a corner), the same way the puzzle sheet counts its 80+ moves. */
+const MT_SH = { B: [2, 2, "b"], V: [2, 1, "b"], H: [1, 2, "b"], S: [1, 1, "b"], R: [1, 2, "h"], a: [1, 2, "h"], b: [1, 3, "h"], c: [2, 1, "v"], d: [3, 1, "v"] };
+const MT_DIRS = { b: [[1, 0], [-1, 0], [0, 1], [0, -1]], h: [[0, 1], [0, -1]], v: [[1, 0], [-1, 0]] };
+const MT_KIND = {
+  blocks: { w: 4, h: 5, goal: ["B", 3, 1], name: "Sliding Blocks", e: "🪵", tiers: [[12, "🌱 Easy"], [30, "🌿 Medium"], [60, "🔥 Hard"], [100, "💀 Expert"], [999, "🧠 Genius"]] },
+  parking: { w: 6, h: 6, goal: ["R", 2, 4], name: "Parking Lot", e: "🚗", tiers: [[7, "🌱 Easy"], [12, "🌿 Medium"], [18, "🔥 Hard"], [25, "💀 Expert"], [999, "🧠 Genius"]] }
+};
+const mtTier = (kind, mv) => MT_KIND[kind].tiers.find(t => mv <= t[0])[1];
+const mtKey = ps => ps.map(p => p[0] + p[1] + p[2]).sort().join("");
+function mtOcc(ps, W, H) {
+  const g = new Int16Array(W * H).fill(-1);
+  ps.forEach((p, i) => { const [h, w] = MT_SH[p[0]]; for (let a = 0; a < h; a++) for (let b = 0; b < w; b++) g[(p[1] + a) * W + p[2] + b] = i; });
+  return g;
+}
+function mtFits(g, W, H, i, t, r, c) {
+  const [h, w] = MT_SH[t]; if (r < 0 || c < 0 || r + h > H || c + w > W) return false;
+  for (let a = 0; a < h; a++) for (let b = 0; b < w; b++) { const v = g[(r + a) * W + c + b]; if (v !== -1 && v !== i) return false; }
+  return true;
+}
+function mtReach(ps, W, H, i, g) {   // every spot piece i can slide to (any path), with the route back
+  const [t, r0, c0] = ps[i], seen = new Map([[r0 * 16 + c0, null]]), q = [[r0, c0]], out = [];
+  while (q.length) {
+    const [r, c] = q.shift();
+    for (const [dr, dc] of MT_DIRS[MT_SH[t][2]]) {
+      const nr = r + dr, nc = c + dc, k = nr * 16 + nc;
+      if (seen.has(k) || !mtFits(g, W, H, i, t, nr, nc)) continue;
+      seen.set(k, r * 16 + c); q.push([nr, nc]); out.push([nr, nc]);
+    }
+  }
+  return { out, seen };
+}
+function mtRoute(ps, W, H, i, r, c) {   // the unit steps that slide piece i to (r, c)
+  const { seen } = mtReach(ps, W, H, i, mtOcc(ps, W, H)), steps = []; let k = r * 16 + c;
+  if (!seen.has(k)) return null;
+  while (seen.get(k) != null) { const p = seen.get(k); steps.unshift([((k >> 4) - (p >> 4)), (k & 15) - (p & 15)]); k = p; }
+  return steps;
+}
+const mtIsGoal = (ps, goal) => ps.some(p => p[0] === goal[0] && p[1] === goal[1] && p[2] === goal[2]);
+function mtSolve(ps0, kind) {   // breadth-first search: the fewest-move answer from here, as [[piece, row, col], ...]
+  const K = MT_KIND[kind], W = K.w, H = K.h;
+  if (mtIsGoal(ps0, K.goal)) return [];
+  const start = ps0.map(p => p.slice()), info = new Map([[mtKey(start), null]]), states = [start], from = [-1], mv = [null];
+  for (let qi = 0; qi < states.length; qi++) {
+    const s = states[qi], g = mtOcc(s, W, H);
+    for (let i = 0; i < s.length; i++) {
+      for (const [r, c] of mtReach(s, W, H, i, g).out) {
+        const n = s.map(p => p.slice()); n[i][1] = r; n[i][2] = c;
+        const k = mtKey(n); if (info.has(k)) continue;
+        info.set(k, 1); states.push(n); from.push(qi); mv.push([i, r, c]);
+        if (mtIsGoal(n, K.goal)) { const path = []; let j = states.length - 1; while (from[j] !== -1) { path.unshift(mv[j]); j = from[j]; } return path; }
+      }
+    }
+  }
+  return null;
+}
+const MT_BLOCKS = [{"id":"b1","mv":8,"p":[["B",3,0],["H",0,0],["H",1,0],["H",1,2],["S",0,2],["S",0,3],["S",2,0],["S",4,2],["V",2,2],["V",2,3]],"n":"First Slide"},{"id":"b2","mv":12,"p":[["B",2,0],["H",0,2],["H",1,0],["H",1,2],["S",0,0],["S",0,1],["S",2,2],["S",4,1],["V",2,3],["V",3,2]],"n":"Shuffle"},{"id":"b3","mv":16,"p":[["B",2,2],["H",0,2],["H",1,2],["H",4,0],["S",0,0],["S",1,1],["S",4,2],["S",4,3],["V",2,0],["V",2,1]],"n":"Side Step"},{"id":"b4","mv":20,"p":[["B",2,0],["H",0,1],["H",1,1],["H",4,0],["S",0,0],["S",1,0],["S",4,2],["S",4,3],["V",1,3],["V",2,2]],"n":"Corner Pocket"},{"id":"b5","mv":28,"p":[["B",0,0],["H",0,2],["H",2,1],["H",4,1],["S",1,2],["S",3,0],["S",3,2],["S",4,0],["V",1,3],["V",3,3]],"n":"The Squeeze"},{"id":"b6","mv":36,"p":[["B",0,2],["H",0,0],["H",2,2],["H",3,0],["S",3,2],["S",3,3],["S",4,0],["S",4,2],["V",1,0],["V",1,1]],"n":"Back and Forth"},{"id":"b7","mv":44,"p":[["B",3,2],["H",0,2],["H",2,2],["H",3,0],["S",0,1],["S",2,0],["S",4,0],["S",4,1],["V",0,0],["V",1,1]],"n":"Long Way Round"},{"id":"b8","mv":52,"p":[["B",1,2],["H",0,2],["H",3,1],["H",4,0],["S",0,1],["S",2,0],["S",3,0],["S",4,2],["V",1,1],["V",3,3]],"n":"Knotted"},{"id":"b9","mv":60,"p":[["B",1,1],["H",0,1],["H",3,0],["H",4,0],["S",1,3],["S",2,0],["S",3,2],["S",4,3],["V",0,0],["V",2,3]],"n":"Woodpile"},{"id":"b10","mv":68,"p":[["B",0,0],["H",2,1],["H",3,1],["H",4,1],["S",0,2],["S",2,0],["S",2,3],["S",4,0],["V",0,3],["V",3,3]],"n":"The Tangle"},{"id":"b11","mv":76,"p":[["B",0,0],["H",3,1],["H",4,2],["S",2,0],["S",2,1],["S",2,2],["S",3,3],["V",0,2],["V",0,3],["V",3,0]],"n":"Deep Woods"},{"id":"sheet","n":"Your puzzle sheet's puzzle","mv":81,"p":[["V",0,0],["B",0,1],["V",0,3],["V",2,0],["H",2,1],["V",2,3],["S",3,1],["S",3,2],["S",4,0],["S",4,3]]},{"id":"bigbro","n":"The Sheet's Big Brother","mv":93,"p":[["B",0,1],["H",2,1],["S",1,3],["S",4,0],["S",4,1],["S",4,3],["V",0,0],["V",2,0],["V",2,3],["V",3,2]],"note":"The hardest start there is with exactly the same pieces as your puzzle sheet's puzzle."},{"id":"b12","mv":100,"p":[["B",0,1],["H",2,1],["H",3,1],["H",4,2],["S",2,3],["S",3,0],["S",3,3],["S",4,0],["V",0,0],["V",0,3]],"n":"Labyrinth"},{"id":"b13","mv":112,"p":[["B",0,2],["H",2,1],["H",3,0],["H",4,0],["S",0,0],["S",0,1],["S",1,1],["S",2,3],["V",1,0],["V",3,2]],"n":"Mountain Pass"},{"id":"b14","mv":124,"p":[["B",0,1],["H",2,1],["H",3,2],["H",4,2],["S",0,0],["S",0,3],["S",1,0],["S",2,0],["V",1,3],["V",3,1]],"n":"Thunderhead"},{"id":"b15","mv":138,"p":[["B",1,2],["H",3,1],["H",4,0],["S",0,1],["S",0,2],["S",0,3],["S",3,3],["V",0,0],["V",1,1],["V",2,0]],"n":"The Last Escape"}];
+const MT_PARK = [{"id":"p1","n":"Morning Drive","mv":4,"p":[["R",2,1],["a",0,0],["a",0,4],["a",1,4],["c",0,3],["c",1,0],["c",2,3],["c",2,4],["c",4,1],["c",4,2],["d",2,5],["d",3,0]]},{"id":"p2","n":"School Pickup","mv":6,"p":[["R",2,0],["a",0,2],["a",0,4],["a",1,3],["c",0,0],["c",2,3],["c",2,4],["c",3,1],["c",3,2],["c",4,3],["d",1,5],["d",3,0]]},{"id":"p3","n":"Rainy Day","mv":8,"p":[["R",2,1],["a",0,3],["a",3,2],["a",4,0],["a",5,4],["c",0,1],["c",0,2],["c",1,0],["c",1,3],["c",2,4],["c",4,2],["c",4,3],["d",0,5]]},{"id":"p4","n":"Grocery Run","mv":10,"p":[["R",2,0],["a",0,2],["a",3,4],["a",4,0],["a",5,4],["c",0,0],["c",0,1],["c",1,2],["c",1,3],["c",1,4],["c",3,2],["c",3,3],["d",0,5]]},{"id":"p5","n":"Busy Lot","mv":12,"p":[["R",2,1],["a",0,3],["a",3,0],["a",4,4],["a",5,1],["c",0,0],["c",0,1],["c",0,2],["c",1,3],["c",1,4],["c",3,2],["c",4,3],["d",0,5]]},{"id":"p6","n":"Car Wash Line","mv":14,"p":[["R",2,0],["a",0,4],["a",3,3],["a",4,4],["a",5,4],["c",0,2],["c",0,3],["c",1,4],["c",3,0],["c",3,1],["c",4,2],["c",4,3],["d",1,5]]},{"id":"p7","n":"Game Night","mv":16,"p":[["R",2,0],["a",0,3],["a",3,1],["a",4,4],["a",5,0],["c",0,1],["c",1,2],["c",1,3],["c",2,4],["c",3,0],["c",3,3],["c",4,2],["d",0,5]]},{"id":"p8","n":"Holiday Crowd","mv":18,"p":[["R",2,1],["a",0,1],["a",0,3],["a",1,0],["a",3,2],["a",4,4],["a",5,0],["c",1,3],["c",2,4],["c",4,2],["c",4,3],["d",0,5],["d",2,0]]},{"id":"p9","n":"Snow Day","mv":20,"p":[["R",2,1],["a",0,2],["a",0,4],["a",1,1],["a",3,0],["a",4,4],["a",5,1],["c",2,3],["c",2,4],["c",3,2],["c",4,3],["d",0,0],["d",1,5]]},{"id":"p10","n":"County Fair","mv":22,"p":[["R",2,1],["a",0,1],["a",0,3],["a",1,2],["a",3,0],["a",4,4],["a",5,1],["c",2,3],["c",2,4],["c",3,2],["c",4,3],["d",0,0],["d",0,5]]},{"id":"p11","n":"Airport Garage","mv":24,"p":[["R",2,0],["a",0,0],["a",3,0],["a",4,4],["a",5,3],["c",0,2],["c",0,3],["c",0,4],["c",2,2],["c",2,3],["c",4,0],["c",4,1],["d",1,5]]},{"id":"p12","n":"Downtown Jam","mv":26,"p":[["R",2,2],["a",0,0],["a",3,1],["a",4,4],["a",5,3],["c",0,2],["c",0,3],["c",1,1],["c",3,0],["c",3,3],["c",4,2],["d",0,4],["d",0,5]]},{"id":"p13","n":"Stadium Exit","mv":28,"p":[["R",2,1],["a",0,0],["a",3,0],["a",4,3],["a",5,3],["c",0,2],["c",0,3],["c",1,0],["c",2,3],["c",3,2],["c",4,1],["d",0,4],["d",3,5]]},{"id":"p14","n":"Midnight Maze","mv":30,"p":[["R",2,3],["a",0,1],["a",3,0],["a",4,4],["a",5,3],["c",0,0],["c",0,3],["c",0,4],["c",1,1],["c",2,2],["c",3,3],["c",4,2],["d",0,5]]}];
+const mtCan = () => !!SITE_WHO && SITE_WHO !== "guest";   // guests can play, but nothing is saved
+const mtGet = () => { const v = (mtCan() && store.get("mt_v1", null)) || {}; return { done: {}, slide: {}, peg: {}, ...v, done: { ...(v.done || {}) }, slide: { ...(v.slide || {}) }, peg: { ...(v.peg || {}) } }; };
+const mtSave = S => { if (mtCan()) store.set("mt_v1", S); };
+const mtLevels = kind => kind === "blocks" ? MT_BLOCKS : MT_PARK;
+const mtStars = n => n ? "⭐".repeat(n) + "☆".repeat(3 - n) : "";
+const mtTop = (back, label, extra = "") => `<div class="row mt-top"><button class="chip" id="mt-back" type="button">⬅ ${label}</button>${extra}</div>`;
+
+/* ---------- 🏠 home ---------- */
+function startMindTeasers(view, opt) {
+  naCleanup?.(); keyHandler = null;
+  if (view === "blocks" || view === "parking") return opt ? mtPlay(view, opt) : mtList(view);
+  if (view === "slide") return mtSlide(opt || 3);
+  if (view === "peg") return mtPeg(opt || "tri");
+  const S = mtGet(), solved = kind => mtLevels(kind).filter(l => S.done[kind + ":" + l.id]).length;
+  const card = (id, e, name, desc, stat, cls = "") => `<button class="mt-card ${cls}" type="button" data-go="${id}"><i aria-hidden="true">${e}</i><b>${name}</b><small>${desc}</small><em>${stat}</em></button>`;
+  appScreen("🪵 Mind Teasers", `<div class="mt">
+    <div class="mt-hero"><span class="mt-big" aria-hidden="true">🪵</span><h2>Mind Teasers</h2><p>Hard puzzles that make you think, like a wooden puzzle box. Every sliding puzzle has a built-in helper that knows the fewest moves.</p></div>
+    ${mtCan() ? "" : `<p class="mt-guest">👋 Guests can play every puzzle, but nothing gets saved. Pick who you are to keep your stars.</p>`}
+    <button class="mt-sheet" type="button" data-go="sheet"><span aria-hidden="true">📦</span><span><b>Your puzzle sheet's puzzle</b><small>The big square escape from your wooden puzzle: slide it out the slot at the bottom. It takes at least 81 moves!${S.done["blocks:sheet"] ? ` · Your best: ${S.done["blocks:sheet"].best} ${mtStars(S.done["blocks:sheet"].stars)}` : ""}</small></span><span aria-hidden="true">▶</span></button>
+    <div class="mt-cards">
+      ${card("blocks", "🪵", "Sliding Blocks", "Slide the big square out the slot. No lifting, no turning!", `${solved("blocks")} / ${MT_BLOCKS.length} solved`)}
+      ${card("parking", "🚗", "Parking Lot", "Cars only drive forward and back. Clear a path for the red car!", `${solved("parking")} / ${MT_PARK.length} solved`)}
+      ${card("slide", "🔢", "Number Slide", "Slide the tiles back into order: 3×3, 4×4 or the giant 5×5.", [3, 4, 5].map(n => S.slide[n] ? `${n}×${n} ✅` : "").filter(Boolean).join(" · ") || "Not solved yet")}
+      ${card("peg", "🔵", "Peg Jump", "Jump pegs over each other until only ONE is left.", ["tri", "eng"].map(b => S.peg[b] != null ? `${b === "tri" ? "Triangle" : "Cross"}: ${S.peg[b]} left` : "").filter(Boolean).join(" · ") || "Not solved yet")}
+    </div>
+    <button class="mt-link" type="button" id="mt-room">🧩 Want Sudoku, Tower of Hanoi or Lights Out? Open the Puzzle Room</button></div>`);
+  $app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => b.dataset.go === "sheet" ? mtPlay("blocks", "sheet") : startMindTeasers(b.dataset.go)));
+  document.getElementById("mt-room").addEventListener("click", () => startPuzzleRoom());
+}
+
+/* ---------- 📋 level list ---------- */
+function mtList(kind) {
+  const S = mtGet(), K = MT_KIND[kind];
+  appScreen(`🪵 Mind Teasers · ${K.e} ${K.name}`, `<div class="mt">${mtTop("home", "Mind Teasers", `<b>${K.e} ${K.name}</b>`)}
+    <p class="soft">${kind === "blocks" ? "Slide the pieces (drag them, or tap one and use the arrows) until the big square slips out the slot at the bottom. You can't lift or turn pieces." : "Drag the cars forward or back (they can't turn) until the red car can drive out the exit on the right."} Each level shows the fewest moves it can be done in. Match it for ⭐⭐⭐!</p>
+    <div class="mt-levels">${(() => { let num = 0; return mtLevels(kind).map(l => { const d = S.done[kind + ":" + l.id]; return `<button class="mt-lv${d ? " done" : ""}${l.id === "sheet" ? " sheet" : ""}" type="button" data-lv="${l.id}"><span class="mt-lvn">${l.id === "sheet" ? "📦" : ++num}</span><b>${esc(l.n)}</b><small>${mtTier(kind, l.mv)} · fewest ${l.mv} moves</small><em>${d ? `${mtStars(d.stars)} best ${d.best}` : "Not solved yet"}</em></button>`; }).join(""); })()}</div></div>`);
+  document.getElementById("mt-back").addEventListener("click", () => startMindTeasers());
+  $app.querySelectorAll("[data-lv]").forEach(b => b.addEventListener("click", () => mtPlay(kind, b.dataset.lv)));
+}
+
+/* ---------- 🪵🚗 play a sliding level (blocks or parking) ---------- */
+const MT_CARCOL = ["#3a86ff", "#ffbe0b", "#8338ec", "#06d6a0", "#fb5607", "#118ab2", "#9b5de5", "#00bbf9", "#f15bb5", "#80b918", "#ff9f1c", "#4361ee", "#2ec4b6", "#e9c46a"];
+function mtPlay(kind, id) {
+  const K = MT_KIND[kind], L0 = mtLevels(kind).find(l => l.id === id); if (!L0) return mtList(kind);
+  const W = K.w, H = K.h, cs = Math.max(42, Math.min(kind === "blocks" ? 76 : 56, Math.floor((Math.min(window.innerWidth || 400, 520) - 76) / W))), FR = kind === "blocks" ? 14 : 10;
+  const G = { ps: L0.p.map(p => p.slice()), hist: [], moves: 0, last: -1, sel: -1, hints: 0, won: false, auto: false, busy: false };
+  const S0 = mtGet(), best = S0.done[kind + ":" + id];
+  const nth = mtLevels(kind).indexOf(L0);
+  const title = L0.id === "sheet" ? "📦 Your puzzle sheet's puzzle" : esc(L0.n);
+  appScreen(`🪵 Mind Teasers · ${K.e} ${K.name}`, `<div class="mt mt-play">${mtTop("list", K.name, `<b>${title}</b>`)}
+    <p class="mt-info">${mtTier(kind, L0.mv)} · The fewest possible: <b>${L0.mv} moves</b>${best ? ` · Your best: <b>${best.best}</b> ${mtStars(best.stars)}` : ""}${L0.id === "sheet" ? "<br><small>The same start as your wooden puzzle. The sheet says it takes over 80 moves, and it's right: 81 is the fewest possible.</small>" : ""}${L0.note ? `<br><small>${esc(L0.note)}</small>` : ""}</p>
+    <div class="mt-hud"><span>Moves: <b id="mt-moves">0</b></span><span id="mt-hintn"></span></div>
+    <div class="mt-wrap"><div class="mt-board mt-${kind}" id="mt-board" style="--cs:${cs}px;--fr:${FR}px;width:${W * cs}px;height:${H * cs}px">
+      ${kind === "blocks" ? `<div class="mt-slot mt-slot-b" style="left:${cs}px;width:${2 * cs}px"></div>` : `<div class="mt-slot mt-slot-r" style="top:${2 * cs}px;height:${cs}px"></div>`}
+      <div class="mt-ghost" id="mt-ghost" hidden></div>
+      ${G.ps.map((p, i) => `<div class="mt-pc mt-${p[0]}" data-i="${i}" tabindex="0" role="button" aria-label="${mtName(p[0])}" style="${kind === "parking" && p[0] !== "R" ? `--car:${MT_CARCOL[i % MT_CARCOL.length]};` : ""}"></div>`).join("")}
+    </div><div class="mt-exit mt-exit-${kind}">${kind === "blocks" ? "⬇ EXIT ⬇" : "EXIT ➡"}</div></div>
+    <div class="mt-pad" id="mt-pad" hidden><button class="chip" type="button" data-d="0,-1" aria-label="Left">◀</button><button class="chip" type="button" data-d="-1,0" aria-label="Up">▲</button><button class="chip" type="button" data-d="1,0" aria-label="Down">▼</button><button class="chip" type="button" data-d="0,1" aria-label="Right">▶</button></div>
+    <div class="mt-msg" id="mt-msg" aria-live="polite"><span class="soft">Drag a piece to slide it, or tap a piece and use the arrows (or your arrow keys).</span></div>
+    <div class="mt-acts"><button class="btn" id="mt-undo" type="button">↩ Undo</button><button class="btn" id="mt-reset" type="button">🔄 Start over</button><button class="btn gold" id="mt-hint" type="button">💡 Hint</button><button class="btn" id="mt-show" type="button">🤖 Show me how</button></div>
+    <div class="row mt-nav">${nth > 0 ? `<button class="chip" id="mt-prev" type="button">⬅ Easier level</button>` : "<span></span>"}${nth < mtLevels(kind).length - 1 ? `<button class="chip" id="mt-next" type="button">Harder level ➡</button>` : ""}</div></div>`);
+  const board = document.getElementById("mt-board"), $ = id2 => document.getElementById("mt-" + id2), els = [...board.querySelectorAll(".mt-pc")];
+  const place = (el, p, extra = {}) => { const [h, w] = MT_SH[p[0]]; el.style.left = (p[2] * cs + 3 + (extra.dx || 0)) + "px"; el.style.top = (p[1] * cs + 3 + (extra.dy || 0)) + "px"; el.style.width = (w * cs - 6) + "px"; el.style.height = (h * cs - 6) + "px"; };
+  const drawAll = () => { G.ps.forEach((p, i) => { place(els[i], p); els[i].classList.toggle("sel", i === G.sel); }); $("moves").textContent = G.moves; $("pad").hidden = G.sel < 0 || G.won; $("hintn").textContent = G.hints ? `💡 ${G.hints} hint${G.hints === 1 ? "" : "s"}` : ""; };
+  const clearHint = () => { $("ghost").hidden = true; els.forEach(e => e.classList.remove("hint")); };
+  const step = (i, dr, dc, quiet) => {   // slide piece i one square; moving the same piece again still counts as one move
+    if (G.won || (G.busy && !quiet)) return false;
+    const p = G.ps[i], ax = MT_SH[p[0]][2];
+    if ((ax === "h" && dr) || (ax === "v" && dc)) return false;
+    if (!mtFits(mtOcc(G.ps, W, H), W, H, i, p[0], p[1] + dr, p[2] + dc)) return false;
+    if (G.last !== i) { G.hist.push(G.ps.map(q => q.slice())); G.moves++; G.last = i; }
+    p[1] += dr; p[2] += dc; clearHint(); place(els[i], p); $("moves").textContent = G.moves;
+    if (mtIsGoal(G.ps, K.goal)) win();
+    return true;
+  };
+  const win = () => {
+    G.won = true; G.sel = -1; drawAll();
+    const gi = G.ps.findIndex(p => p[0] === K.goal[0]), el = els[gi];
+    naTimer(setTimeout(() => { el.classList.add("out"); place(el, G.ps[gi], kind === "blocks" ? { dy: 2 * cs + FR + 30 } : { dx: 2 * cs + FR + 40 }); }, 150));
+    if (G.auto) { $("msg").innerHTML = `<b>🤖 Done! The computer solved it in ${G.moves} moves, the fewest possible.</b> Now tap 🔄 Start over and try it yourself!`; return; }
+    const stars = Math.min(G.hints ? 2 : 3, G.moves <= L0.mv ? 3 : G.moves <= Math.ceil(L0.mv * 1.3) + 2 ? 2 : 1);
+    const S = mtGet(), k = kind + ":" + id, prev = S.done[k], nb = !prev || G.moves < prev.best;
+    S.done[k] = { best: prev ? Math.min(prev.best, G.moves) : G.moves, stars: Math.max(prev ? prev.stars : 0, stars) }; mtSave(S);
+    sfx?.buy?.(); toast(G.moves <= L0.mv && !G.hints ? "🏆 PERFECT! The fewest moves possible!" : "🎉 Solved!");
+    $("msg").innerHTML = `<div class="mt-win"><b>${kind === "blocks" ? "🎉 The big square escaped!" : "🎉 The red car got out!"}</b><span>${G.moves} moves${G.hints ? ` with ${G.hints} hint${G.hints === 1 ? "" : "s"}` : ""} · fewest possible: ${L0.mv}</span><span class="mt-stars">${mtStars(stars)}</span>${G.moves <= L0.mv && !G.hints ? "<span>🏆 You matched the computer's best!</span>" : G.moves <= L0.mv ? "" : `<small>Can you do it in ${L0.mv}? Tap 🔄 Start over to try for ⭐⭐⭐.</small>`}${nb && prev ? "<small>New personal best!</small>" : ""}</div>`;
+  };
+  // drag a piece (or tap it to choose it for the arrows)
+  let drag = null;
+  board.addEventListener("pointerdown", e => {
+    const el = e.target.closest(".mt-pc"); if (!el || G.won || G.busy) return;
+    e.preventDefault(); const i = +el.dataset.i; G.sel = i; drawAll(); drag = { i, x: e.clientX, y: e.clientY };
+    try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  board.addEventListener("pointermove", e => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y, th = cs * .45;
+    if (Math.abs(dx) < th && Math.abs(dy) < th) return;
+    const [dr, dc] = Math.abs(dx) > Math.abs(dy) ? [0, Math.sign(dx)] : [Math.sign(dy), 0];
+    if (step(drag.i, dr, dc)) { drag.x += dc * cs; drag.y += dr * cs; } else { drag.x = e.clientX; drag.y = e.clientY; }
+  });
+  const endDrag = () => { drag = null; };
+  board.addEventListener("pointerup", endDrag); board.addEventListener("pointercancel", endDrag);
+  board.addEventListener("keydown", e => { const el = e.target.closest?.(".mt-pc"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); G.sel = +el.dataset.i; drawAll(); } });
+  els.forEach(el => el.addEventListener("focus", () => { if (!G.won) { G.sel = +el.dataset.i; drawAll(); } }));
+  $app.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => { if (G.sel >= 0) { const [dr, dc] = b.dataset.d.split(",").map(Number); if (!step(G.sel, dr, dc)) tone?.([180], .08, "square", .04); } }));
+  keyHandler = e => {
+    if (!document.getElementById("mt-board")) { keyHandler = null; return; }
+    const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+    if (d && G.sel >= 0) { e.preventDefault(); step(G.sel, d[0], d[1]); }
+    else if ((e.key === "z" || e.key === "u") && !e.ctrlKey) $("undo").click();
+  };
+  $("undo").addEventListener("click", () => { if (G.busy || G.won || !G.hist.length) return; G.ps = G.hist.pop(); G.moves--; G.last = -1; clearHint(); drawAll(); });
+  $("reset").addEventListener("click", () => { if (G.busy) return; mtPlay(kind, id); });
+  $("back").addEventListener("click", () => { G.busy = false; G.won = true; mtList(kind); });
+  $("prev")?.addEventListener("click", () => mtPlay(kind, mtLevels(kind)[nth - 1].id));
+  $("next")?.addEventListener("click", () => mtPlay(kind, mtLevels(kind)[nth + 1].id));
+  const think = (fn) => { $("msg").innerHTML = `<span class="soft">🤔 Thinking…</span>`; naTimer(setTimeout(fn, 30)); };
+  $("hint").addEventListener("click", () => {
+    if (G.won || G.busy) return;
+    think(() => {
+      const path = mtSolve(G.ps, kind); if (!path) return ($("msg").textContent = "Hmm, no way out from here. Try ↩ Undo or 🔄 Start over.");
+      const [i, r, c] = path[0], p = G.ps[i], [h, w] = MT_SH[p[0]], gh = $("ghost");
+      G.hints++; drawAll(); els[i].classList.add("hint");
+      gh.style.left = (c * cs + 3) + "px"; gh.style.top = (r * cs + 3) + "px"; gh.style.width = (w * cs - 6) + "px"; gh.style.height = (h * cs - 6) + "px"; gh.hidden = false;
+      G.sel = i; drawAll(); els[i].classList.add("hint");
+      $("msg").innerHTML = `💡 Slide the <b>glowing ${mtName(p[0])}</b> to the <b>dotted spot</b>. From here, the fewest moves left is <b>${path.length}</b>.`;
+    });
+  });
+  $("show").addEventListener("click", e => {
+    if (G.won || G.busy) return; const b = e.currentTarget;
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "🤖 Tap again to watch"; $("msg").innerHTML = `<span class="soft">The computer will play the whole answer from here. It won't count as solved by you.</span>`; return; }
+    think(() => {
+      const path = mtSolve(G.ps, kind); if (!path) return ($("msg").textContent = "No way out from here. Try 🔄 Start over.");
+      G.auto = true; G.busy = true; G.sel = -1; drawAll(); $("msg").innerHTML = `<span>🤖 Watch closely… <b>${path.length}</b> moves to go.</span>`;
+      const queue = []; let sim = G.ps.map(p => p.slice());
+      path.forEach(([i, r, c]) => { const route = mtRoute(sim, W, H, i, r, c) || []; route.forEach(s => queue.push([i, s[0], s[1]])); queue.push(null); sim[i][1] = r; sim[i][2] = c; });
+      const tick = () => {
+        if (!document.getElementById("mt-board") || !G.busy) return;
+        const s = queue.shift(); if (s === undefined) { G.busy = false; return; }
+        if (s === null) { G.last = -1; return naTimer(setTimeout(tick, 180)); }
+        step(s[0], s[1], s[2], true); naTimer(setTimeout(tick, 130));
+      };
+      tick();
+    });
+  });
+  drawAll();
+}
+function mtName(t) { return { B: "big square", V: "tall block", H: "wide block", S: "small square", R: "red car", a: "car", b: "truck", c: "car", d: "truck" }[t] || "piece"; }
+
+/* ---------- 🔢 Number Slide ---------- */
+function mtSlideNew(n) {
+  const N = n * n; let a;
+  const inv = x => { let k = 0; const f = x.filter(v => v); for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) if (f[i] > f[j]) k++; return k; };
+  const ok = x => { const v = inv(x); if (n % 2) return v % 2 === 0; const rowFromBottom = n - Math.floor(x.indexOf(0) / n); return (rowFromBottom % 2 === 0) === (v % 2 === 1); };
+  do { a = shuffle([...Array(N).keys()]); } while (!ok(a) || a.every((v, i) => v === (i + 1) % N));
+  return a;
+}
+function mtSlideHint(a) {   // A* with Manhattan distance (3×3 only): the best next tile to slide
+  const n = 3, goal = "123456780", man = s => { let d = 0; for (let i = 0; i < 9; i++) { const v = +s[i]; if (v) { const g = v - 1; d += Math.abs((i / 3 | 0) - (g / 3 | 0)) + Math.abs(i % 3 - g % 3); } } return d; };
+  const start = a.join(""); if (start === goal) return null;
+  const open = [[man(start), 0, start, null]], seen = new Map([[start, null]]); let guard = 0;
+  while (open.length && guard++ < 200000) {
+    let bi = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[bi][0]) bi = i;
+    const [, g, s] = open.splice(bi, 1)[0];
+    if (s === goal) { let k = s, p; while ((p = seen.get(k)) !== start) k = p; return k.indexOf("0") === -1 ? null : +start[k.indexOf("0")]; }
+    const z = s.indexOf("0"), r = z / 3 | 0, c = z % 3;
+    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nr = r + dr, nc = c + dc; if (nr < 0 || nr > 2 || nc < 0 || nc > 2) continue;
+      const t = s.split(""), j = nr * 3 + nc; [t[z], t[j]] = [t[j], t[z]]; const ns = t.join("");
+      if (seen.has(ns)) continue; seen.set(ns, s); open.push([g + 1 + man(ns), g + 1, ns]);
+    }
+  }
+  return null;
+}
+function mtSlide(n) {
+  let a = mtSlideNew(n), moves = 0, t0 = 0, done = false; const S0 = mtGet(), best = S0.slide[n];
+  appScreen("🪵 Mind Teasers · 🔢 Number Slide", `<div class="mt">${mtTop("home", "Mind Teasers", `<b>🔢 Number Slide</b>`)}
+    <div class="na-chips">${[3, 4, 5].map(k => `<button class="chip${k === n ? " on" : ""}" type="button" data-n="${k}">${k}×${k}${k === 3 ? " (8 tiles)" : k === 4 ? " (15 tiles)" : " (24 tiles!)"}</button>`).join("")}</div>
+    <p class="soft">Put the numbers in order, 1 to ${n * n - 1}, with the empty space at the end. Tap a tile in the same row or column as the empty space to slide it (or use the arrow keys).${best ? ` Your best: <b>${best.moves} moves</b> in ${mtClock(best.ms)}.` : ""}</p>
+    <div class="mt-hud"><span>Moves: <b id="mt-sm">0</b></span><span>⏱ <b id="mt-st">0:00</b></span></div>
+    <div class="mt-slide" id="mt-sb" style="--n:${n}"></div>
+    <div class="mt-msg" id="mt-msg" aria-live="polite"></div>
+    <div class="mt-acts"><button class="btn" id="mt-new" type="button">🔀 New puzzle</button>${n === 3 ? `<button class="btn gold" id="mt-shint" type="button">💡 Hint</button>` : ""}</div>
+    ${n > 3 ? `<p class="soft mt-tip">💡 Tip for big boards: solve the top row first, then the left column, and keep going until it's a 3×3. Never mess up the rows you've finished!</p>` : ""}</div>`);
+  const sb = document.getElementById("mt-sb"); let timer = 0;
+  const draw = () => {
+    sb.innerHTML = a.map((v, i) => v ? `<button class="mt-tile${v === i + 1 ? " home" : ""}" type="button" data-i="${i}">${v}</button>` : `<span class="mt-tile hole"></span>`).join("");
+    document.getElementById("mt-sm").textContent = moves;
+    sb.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => tap(+b.dataset.i)));
+  };
+  const tick = () => { if (!document.getElementById("mt-st")) return; if (t0 && !done) document.getElementById("mt-st").textContent = mtClock(Date.now() - t0); timer = naTimer(setTimeout(tick, 500)); };
+  const tap = i => {
+    if (done) return; const z = a.indexOf(0), zr = z / n | 0, zc = z % n, r = i / n | 0, c = i % n;
+    if (r !== zr && c !== zc) return;
+    if (!t0) t0 = Date.now();
+    const st = r === zr ? (c > zc ? 1 : -1) : (r > zr ? n : -n); let k = z;
+    while (k !== i) { a[k] = a[k + st]; k += st; moves++; } a[i] = 0; draw();
+    if (a.every((v, j) => v === (j + 1) % (n * n))) {
+      done = true; const ms = Date.now() - t0; sfx?.buy?.();
+      const S = mtGet(), prev = S.slide[n]; S.slide[n] = { moves: prev ? Math.min(prev.moves, moves) : moves, ms: prev ? Math.min(prev.ms, ms) : ms }; mtSave(S);
+      document.getElementById("mt-msg").innerHTML = `<div class="mt-win"><b>🎉 Solved the ${n}×${n}!</b><span>${moves} moves in ${mtClock(ms)}</span></div>`; toast("🎉 Solved!");
+    }
+  };
+  keyHandler = e => {
+    if (!document.getElementById("mt-sb")) { keyHandler = null; return; }
+    const z = a.indexOf(0), d = { ArrowLeft: 1, ArrowRight: -1, ArrowUp: n, ArrowDown: -n }[e.key]; if (d == null) return;
+    const j = z + d; if (j < 0 || j >= n * n || (Math.abs(d) === 1 && (j / n | 0) !== (z / n | 0))) return; e.preventDefault(); tap(j);
+  };
+  document.getElementById("mt-back").addEventListener("click", () => startMindTeasers());
+  $app.querySelectorAll("[data-n]").forEach(b => b.addEventListener("click", () => mtSlide(+b.dataset.n)));
+  document.getElementById("mt-new").addEventListener("click", () => mtSlide(n));
+  document.getElementById("mt-shint")?.addEventListener("click", () => { if (done) return; const v = mtSlideHint(a); if (v == null) return; sb.querySelectorAll(".mt-tile").forEach(t => t.classList.toggle("hint", t.textContent === String(v))); document.getElementById("mt-msg").innerHTML = `💡 Slide the <b>${v}</b> next.`; });
+  draw(); tick();
+}
+const mtClock = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+/* ---------- 🔵 Peg Jump ---------- */
+const MT_PEG = {
+  tri: { name: "Triangle (15 holes)", cells: (() => { const o = []; for (let r = 0; r < 5; r++) for (let c = 0; c <= r; c++) o.push([r, c]); return o; })(), dirs: [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, -1]], empty: [0, 0] },
+  eng: { name: "Cross (33 holes)", cells: (() => { const o = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if ((r >= 2 && r <= 4) || (c >= 2 && c <= 4)) o.push([r, c]); return o; })(), dirs: [[0, 1], [0, -1], [1, 0], [-1, 0]], empty: [3, 3] }
+};
+function mtPegMoves(B) {   // every jump on this board: [from, over, to] as cell numbers
+  if (B.jumps) return B.jumps;
+  const idx = new Map(B.cells.map((p, i) => [p[0] * 10 + p[1], i])); B.idx = idx; B.jumps = [];
+  B.cells.forEach(([r, c], i) => B.dirs.forEach(([dr, dc]) => { const o = idx.get((r + dr) * 10 + c + dc), t = idx.get((r + 2 * dr) * 10 + c + 2 * dc); if (o != null && t != null) B.jumps.push([i, o, t]); }));
+  return B.jumps;
+}
+function mtPegSolve(B, pegs, ms = 2500) {   // search for a way down to one peg (with a time limit)
+  const J = mtPegMoves(B), dead = new Set(), t0 = Date.now(); let timeUp = false;
+  const go = (p, n) => {
+    if (n === 1) return [];
+    if (Date.now() - t0 > ms) { timeUp = true; return null; }
+    const k = p.join(""); if (dead.has(k)) return null;
+    for (const [a, o, t] of J) if (p[a] && p[o] && !p[t]) {
+      p[a] = 0; p[o] = 0; p[t] = 1; const r = go(p, n - 1); p[a] = 1; p[o] = 1; p[t] = 0;
+      if (r) return [[a, o, t], ...r]; if (timeUp) return null;
+    }
+    dead.add(k); return null;
+  };
+  const res = go(pegs.slice(), pegs.filter(Boolean).length);
+  return res ? res : timeUp ? "time" : null;
+}
+function mtPeg(bid) {
+  const B = MT_PEG[bid], J = mtPegMoves(B); let pegs = B.cells.map(([r, c]) => r === B.empty[0] && c === B.empty[1] ? 0 : 1), sel = -1, hist = [], over = false;
+  const S0 = mtGet(), best = S0.peg[bid];
+  appScreen("🪵 Mind Teasers · 🔵 Peg Jump", `<div class="mt">${mtTop("home", "Mind Teasers", `<b>🔵 Peg Jump</b>`)}
+    <div class="na-chips">${Object.entries(MT_PEG).map(([k, b]) => `<button class="chip${k === bid ? " on" : ""}" type="button" data-b="${k}">${b.name}</button>`).join("")}</div>
+    <p class="soft">Tap a peg, then tap an empty hole two spaces away to jump over a peg in a straight line. The peg you jump over is removed. Get down to just ONE peg!${bid === "eng" ? " Ending with your last peg in the very center is the ultimate challenge." : ""}${best != null ? ` Your best: <b>${best} peg${best === 1 ? "" : "s"} left</b>.` : ""}</p>
+    <div class="mt-hud"><span>Pegs left: <b id="mt-pl"></b></span></div>
+    <div class="mt-pegs mt-pegs-${bid}" id="mt-pb"></div>
+    <div class="mt-msg" id="mt-msg" aria-live="polite"></div>
+    <div class="mt-acts"><button class="btn" id="mt-pu" type="button">↩ Undo</button><button class="btn" id="mt-pr" type="button">🔄 Start over</button><button class="btn gold" id="mt-ph" type="button">💡 Hint</button></div></div>`);
+  const pb = document.getElementById("mt-pb"), msg = document.getElementById("mt-msg");
+  const targets = i => J.filter(([a, o, t]) => a === i && pegs[o] && !pegs[t]).map(j => j[2]);
+  const draw = (hl) => {
+    const tg = sel >= 0 ? targets(sel) : [], rows = {};
+    B.cells.forEach(([r, c], i) => (rows[r] = rows[r] || []).push(i));
+    pb.innerHTML = bid === "tri" ? Object.values(rows).map(row => `<div class="mt-prow">${row.map(i => hole(i, tg, hl)).join("")}</div>`).join("")
+      : `<div class="mt-pgrid">${[...Array(49)].map((_, k) => { const i = B.idx.get((k / 7 | 0) * 10 + k % 7); return i == null ? `<span class="mt-pgap"></span>` : hole(i, tg, hl); }).join("")}</div>`;
+    const n = pegs.filter(Boolean).length; document.getElementById("mt-pl").textContent = n;
+    pb.querySelectorAll("[data-h]").forEach(b => b.addEventListener("click", () => tapHole(+b.dataset.h)));
+  };
+  const hole = (i, tg, hl) => `<button class="mt-hole${pegs[i] ? " peg" : ""}${i === sel ? " sel" : ""}${tg.includes(i) ? " can" : ""}${hl && hl.includes(i) ? " hint" : ""}" type="button" data-h="${i}" aria-label="${pegs[i] ? "peg" : "empty hole"}"></button>`;
+  const finish = () => {
+    if (J.some(([a, o, t]) => pegs[a] && pegs[o] && !pegs[t])) return;
+    over = true; const n = pegs.filter(Boolean).length, center = bid === "eng" && n === 1 && pegs[B.idx.get(33)];
+    const S = mtGet(); if (S.peg[bid] == null || n < S.peg[bid]) { S.peg[bid] = n; mtSave(S); }
+    const say = center ? "🧠 GENIUS! One peg, right in the center!" : n === 1 ? "🏆 Brilliant! Just one peg left!" : n === 2 ? "🌟 Excellent! Only 2 pegs left." : n <= 4 ? `👍 Good work: ${n} pegs left.` : `${n} pegs left. No more jumps! Try again?`;
+    if (n === 1) sfx?.buy?.(); msg.innerHTML = `<div class="mt-win"><b>${say}</b>${n > 1 ? "<small>Tap ↩ Undo to back up, or 🔄 Start over.</small>" : ""}</div>`;
+  };
+  const tapHole = i => {
+    if (over && !hist.length) return;
+    if (pegs[i]) { sel = sel === i ? -1 : i; msg.innerHTML = ""; return draw(); }
+    if (sel < 0) return;
+    const j = J.find(([a, o, t]) => a === sel && t === i && pegs[o]);
+    if (!j) { tone?.([180], .08, "square", .04); return; }
+    hist.push(pegs.slice()); pegs[j[0]] = 0; pegs[j[1]] = 0; pegs[j[2]] = 1; sel = -1; over = false; msg.innerHTML = ""; tone?.([520, 660], .06, "triangle", .05); draw(); finish();
+  };
+  document.getElementById("mt-back").addEventListener("click", () => startMindTeasers());
+  $app.querySelectorAll("[data-b]").forEach(b => b.addEventListener("click", () => mtPeg(b.dataset.b)));
+  document.getElementById("mt-pu").addEventListener("click", () => { if (!hist.length) return; pegs = hist.pop(); sel = -1; over = false; msg.innerHTML = ""; draw(); });
+  document.getElementById("mt-pr").addEventListener("click", () => mtPeg(bid));
+  document.getElementById("mt-ph").addEventListener("click", () => {
+    msg.innerHTML = `<span class="soft">🤔 Thinking…</span>`;
+    naTimer(setTimeout(() => {
+      const r = mtPegSolve(B, pegs);
+      if (r === "time") return (msg.innerHTML = "🤔 That's a tough spot! I couldn't find the way from here in time. Try ↩ Undo a few jumps.");
+      if (!r) return (msg.innerHTML = "😬 From here there's no way to get down to one peg. Tap ↩ Undo to back up and try a different jump.");
+      if (!r.length) return; sel = r[0][0]; draw([r[0][0], r[0][2]]); msg.innerHTML = "💡 Jump the <b>glowing peg</b> into the <b>glowing hole</b>.";
+    }, 30));
+  });
+  draw();
+}
+NEW_APPS.push({ id: "teasers", emoji: "🪵", name: "Mind Teasers", desc: "Hard puzzles like a wooden puzzle box: Sliding Blocks (including the 81-move puzzle from your puzzle sheet), Parking Lot, Number Slide and Peg Jump. A built-in helper knows the fewest moves and can give hints.", added: "2026-11-29", start: () => startMindTeasers(), kw: "mind teasers?|brain teasers?|puzzles?|sliding (block|puzzle)s?|square root|wooden puzzle|klotski|parking lot|number slide|15 puzzle|peg (jump|solitaire)|hard puzzles?" });
 // 👤 opening any App-App app picks that app's player list (see Profiles)
 NEW_APPS.forEach(a => { const go = a.start; a.start = () => { PROF_GAME = a.id; PROF_RESTART = () => a.start(); go(); profChip(); }; });
 
