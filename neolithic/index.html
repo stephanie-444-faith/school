@@ -2708,6 +2708,15 @@
   .mt-hole.sel { outline: 3px solid var(--gold); outline-offset: 2px; } .mt-hole.can { box-shadow: 0 0 0 3px #7ee08a inset, 0 0 10px #7ee08a; }
   .mt-hole.hint { animation: mtGlow 1s ease-in-out infinite alternate; }
   @media (prefers-reduced-motion: reduce) { .mt-pc, .mt-pc.out { transition: none; } .mt-pc.hint, .mt-tile.hint, .mt-hole.hint { animation: none; outline: 3px solid #ffd23f; } }
+  .pz-hero { background: linear-gradient(135deg, #2b59c3, #8a5a2b 55%, #c2459a); }
+  .pz-choices { display: grid; gap: 10px; }
+  .pz-choice { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font: inherit; border: 0; border-radius: 20px; padding: 14px 16px; cursor: pointer; color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.35); transition: transform .12s; }
+  .pz-choice:hover { transform: translateY(-3px); } .pz-choice:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .pz-choice i { font-style: normal; font-size: 2.6rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+  .pz-choice b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.35rem; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .pz-choice small { display: block; font-weight: 700; line-height: 1.35; opacity: .95; } .pz-choice em { display: inline-block; margin-top: 5px; font-style: normal; font-weight: 800; font-size: .8rem; background: rgba(0,0,0,.25); border-radius: 99px; padding: 2px 9px; }
+  .pz-go { margin-left: auto; font-size: 1.4rem; }
+  .pz-mt { background: linear-gradient(135deg, #a8653a, #6b4220); } .pz-cw { background: linear-gradient(135deg, #2b59c3, #6a4fd1); } .pz-pr { background: linear-gradient(135deg, #1f8f6e, #2a6f97); }
   /* ✏️ Crosswords */
   .cw { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .cw-hero { text-align: center; border-radius: 22px; padding: 14px; color: #fff; background: linear-gradient(135deg, #2b59c3, #6a4fd1 55%, #c2459a); box-shadow: 0 8px 22px rgba(0,0,0,.3); }
@@ -4617,12 +4626,12 @@ function startProfile() {
 }
 // everyone: the built-in crew, people added on this screen, and anyone who was added to a game before
 function sitePeople() {
-  const out = [...profBuilt()], add = p => { if (p && p.id && p.name && !out.some(x => x.id === p.id || profSame(x, p))) out.push({ id: p.id, name: p.name }); };
+  const hid = whoHiddenSet();   // people MR.E deleted don't count, so someone new can use their name
+  const out = profBuilt().filter(p => !hid.has(p.id)), add = p => { if (p && p.id && p.name && !hid.has(p.id) && !out.some(x => x.id === p.id || profSame(x, p))) out.push({ id: p.id, name: p.name }); };
   profExtra("site").forEach(add);
   const keys = new Set(Object.keys(MEM)); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("ctc-prof_")) keys.add(k.slice(4)); } } catch (e) {}
   [...keys].filter(k => /^prof_(?!cur_|site$)[^@]+$/.test(k)).forEach(k => profExtra(k.slice(5)).forEach(add));
-  const hid = whoHiddenSet();   // people MR.E deleted
-  return out.filter(p => !hid.has(p.id)).slice(0, PROF_MAX);
+  return out.slice(0, PROF_MAX);
 }
 function pickWho(id) {
   const p = id === "guest" ? { id: "guest", name: "Guest" } : sitePeople().find(x => x.id === id); if (!p) return;
@@ -4791,14 +4800,19 @@ function startSignup(name = "") {
     window.scrollTo({ top: 0 });
   };
   const finish = () => {
-    const name = SU.name, old = sitePeople().find(p => p.name.toLowerCase() === name.toLowerCase()); if (old) { step = 0; return show(); }
+    const name = SU.name, old = sitePeople().find(p => p.name.toLowerCase() === name.toLowerCase());
+    if (old) { step = 0; show(); const m = document.getElementById("su-msg"); if (m) m.innerHTML = `Someone already has the name <b>${esc(old.name)}</b>. Pick a different name, like adding your last initial.`; return; }
     const id = "p" + Date.now().toString(36) + rnd(100, 999);
     store.set("prof_site", [...profExtra("site"), { id, name }].slice(0, PROF_MAX));
     store.set("who_age", { ...(store.get("who_age", {}) || {}), [id]: { age: +SU.age, at: Date.now() } });
     if (SU.code.trim()) store.set("who_code", { ...(store.get("who_code", {}) || {}), [id]: whoHash(id, SU.code) });
     if (SU.pic && !whoPicSet(id, SU.pic)) toast("🙅 Someone just took that picture, so the computer picked a different one for you.");
     const ab = SU.about.replace(/\s+/g, " ").trim().slice(0, 200); if (ab) store.set("who_about", { ...(store.get("who_about", {}) || {}), [id]: ab });
-    TOS_NEW = id; pickWho(id); toast(`👋 Welcome, ${name}!`);
+    TOS_NEW = id; pickWho(id);
+    if (SITE_WHO !== id && !document.getElementById("pay-sheet") && !document.getElementById("who-age")) {   // something stopped the sign-in: say so instead of doing nothing
+      const m = document.getElementById("su-msg"); if (m) m.innerHTML = "😕 Your profile was made, but it couldn't open. Tap ⬅ Back, then pick your name on the Who are you? screen."; return;
+    }
+    toast(`👋 Welcome, ${name}!`);
   };
   show();
 }
@@ -34198,6 +34212,7 @@ function startMindTeasers(view, opt) {
   const S = mtGet(), solved = kind => mtLevels(kind).filter(l => S.done[kind + ":" + l.id]).length;
   const card = (id, e, name, desc, stat, cls = "") => `<button class="mt-card ${cls}" type="button" data-go="${id}"><i aria-hidden="true">${e}</i><b>${name}</b><small>${desc}</small><em>${stat}</em></button>`;
   appScreen("🪵 Mind Teasers", `<div class="mt">
+    <div class="row mt-top"><button class="chip" id="mt-pz" type="button">⬅ Puzzles</button></div>
     <div class="mt-hero"><span class="mt-big" aria-hidden="true">🪵</span><h2>Mind Teasers</h2><p>Hard puzzles that make you think, like a wooden puzzle box. Every sliding puzzle has a built-in helper that knows the fewest moves.</p></div>
     ${mtCan() ? "" : `<p class="mt-guest">👋 Guests can play every puzzle, but nothing gets saved. Pick who you are to keep your stars.</p>`}
     <button class="mt-sheet" type="button" data-go="sheet"><span aria-hidden="true">📦</span><span><b>Your puzzle sheet's puzzle</b><small>The big square escape from your wooden puzzle: slide it out the slot at the bottom. It takes at least 81 moves!${S.done["blocks:sheet"] ? ` · Your best: ${S.done["blocks:sheet"].best} ${mtStars(S.done["blocks:sheet"].stars)}` : ""}</small></span><span aria-hidden="true">▶</span></button>
@@ -34213,6 +34228,7 @@ function startMindTeasers(view, opt) {
     <button class="mt-link" type="button" id="mt-room">✏️ Looking for crosswords? Open Crosswords</button></div>`);
   $app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => b.dataset.go === "sheet" ? mtPlay("blocks", "sheet") : startMindTeasers(b.dataset.go)));
   document.getElementById("mt-room").addEventListener("click", () => startCrosswords());
+  document.getElementById("mt-pz").addEventListener("click", () => puzzlePick());
 }
 
 /* ---------- 📋 level list ---------- */
@@ -34573,6 +34589,7 @@ function startCrosswords(id) {
   if (id) return cwPlay(id);
   const S = cwGet(), n = CW_THEMES.filter(t => S.done[t.id]).length;
   appScreen("✏️ Crosswords", `<div class="cw">
+    <div class="row mt-top"><button class="chip" id="cw-pz" type="button">⬅ Puzzles</button></div>
     <div class="cw-hero"><span aria-hidden="true">✏️</span><h2>Crosswords</h2><p>${CW_THEMES.length} crosswords about school subjects and fun stuff. Tap a square, then type with the letter keys.</p><div class="cw-pills"><span>✅ ${n} / ${CW_THEMES.length} solved</span></div></div>
     ${cwCan() ? "" : `<p class="mt-guest">👋 Guests can play, but nothing gets saved.</p>`}
     <div class="cw-list">${CW_THEMES.map(t => { const d = S.done[t.id], f = S.fill[t.id]; return `<button class="cw-card${d ? " done" : ""}" type="button" data-cw="${t.id}"><i aria-hidden="true">${t.e}</i><b>${esc(t.n)}</b><small>${t.w.length} words</small><em>${d ? `${"⭐".repeat(d.stars)}${"☆".repeat(3 - d.stars)} ${mtClock(d.ms)}` : f ? "✏️ Keep going" : "Not started"}</em></button>`; }).join("")}
@@ -34580,6 +34597,7 @@ function startCrosswords(id) {
     <button class="mt-link" type="button" id="cw-more">🧩 More kinds of puzzles</button></div>`);
   $app.querySelectorAll("[data-cw]").forEach(b => b.addEventListener("click", () => cwPlay(b.dataset.cw === "mix" ? "mix" + Date.now() : b.dataset.cw)));
   document.getElementById("cw-more").addEventListener("click", () => puzzlePick());
+  document.getElementById("cw-pz").addEventListener("click", () => puzzlePick());
 }
 function cwPlay(id) {
   const P = cwPuzzle(id), T = CW_THEMES.find(t => t.id === id), title = T ? `${T.e} ${T.n}` : "🔀 Surprise mix";
@@ -34646,19 +34664,17 @@ function cwPlay(id) {
   draw(); tick(); if (keys.every(k => G.fill[k] === P.cells[k])) check();
 }
 
-/* ---------- 🧩 Which puzzles? (when you open the puzzles app) ---------- */
+/* ---------- 🧩 Puzzles: the page you land on when you open the puzzles app: Mind Teasers, Crosswords, or other kinds of puzzles ---------- */
 function puzzlePick() {
-  document.getElementById("puz-pick")?.remove();
-  const box = document.createElement("div"); box.id = "puz-pick"; box.className = "bgsheet";
-  const opts = [["🪵 Mind Teasers", "Every puzzle in one place: Sliding Blocks (like your wooden puzzle), Parking Lot, Number Slide, Peg Jump, Sudoku, Tower of Hanoi and Lights Out", () => startMindTeasers()],
-    ["✏️ Crosswords", `${CW_THEMES.length} crosswords about animals, space, science, history and more`, () => startCrosswords()],
-    ["🧩 Other kinds of puzzles", "Classic brain puzzles: Sudoku, Tower of Hanoi and Lights Out", () => startPuzzleRoom()]];
-  box.innerHTML = `<div class="bgsheet-box subj-pick" role="dialog" aria-label="Which puzzles?"><div class="prof-head"><b class="subj-title">🧩 Which puzzles?</b><button class="iconbtn" id="pp-x" type="button">✕ Not now</button></div>
-    <p class="soft">What kind of puzzle do you feel like?</p><div class="subj-opts">${opts.map(([t, d], i) => `<button class="subj-opt" data-pp="${i}" type="button"><b>${t}</b><span>${esc(d)}</span></button>`).join("")}</div></div>`;
-  box.querySelectorAll("[data-pp]").forEach(b => b.addEventListener("click", () => { box.remove(); opts[+b.dataset.pp][2](); }));
-  box.querySelector("#pp-x").addEventListener("click", () => box.remove());
-  box.addEventListener("click", e => { if (e.target === box) box.remove(); });
-  document.body.appendChild(box); box.querySelector("[data-pp]")?.focus();
+  naCleanup?.(); keyHandler = null;
+  const M = mtGet(), C = cwGet(), nMT = [...MT_BLOCKS.map(l => "blocks:" + l.id), ...MT_PARK.map(l => "parking:" + l.id)].filter(k => M.done[k]).length, nCW = CW_THEMES.filter(t => C.done[t.id]).length;
+  const opts = [["mt", "🪵", "Mind Teasers", "Every puzzle in one place: Sliding Blocks (like your wooden puzzle), Parking Lot, Number Slide, Peg Jump, Sudoku, Tower of Hanoi and Lights Out.", `${nMT} / ${MT_BLOCKS.length + MT_PARK.length} levels solved`, () => startMindTeasers()],
+    ["cw", "✏️", "Crosswords", `${CW_THEMES.length} crosswords about animals, space, science, history and more, plus a surprise mix.`, `${nCW} / ${CW_THEMES.length} solved`, () => startCrosswords()],
+    ["pr", "🧩", "Other kinds of puzzles", "Classic brain puzzles: Sudoku, Tower of Hanoi and Lights Out.", "3 classic puzzles", () => startPuzzleRoom()]];
+  appScreen("🧩 Puzzles", `<div class="mt">
+    <div class="mt-hero pz-hero"><span class="mt-big" aria-hidden="true">🧩</span><h2>Puzzles</h2><p>What kind of puzzle do you feel like?</p></div>
+    <div class="pz-choices">${opts.map(([k, e, t, d, st]) => `<button class="pz-choice pz-${k}" type="button" data-pp="${k}"><i aria-hidden="true">${e}</i><span><b>${t}</b><small>${esc(d)}</small><em>${st}</em></span><span class="pz-go" aria-hidden="true">▶</span></button>`).join("")}</div></div>`);
+  $app.querySelectorAll("[data-pp]").forEach(btn => btn.addEventListener("click", () => opts.find(o => o[0] === btn.dataset.pp)[5]()));
 }
 NEW_APPS.push({ id: "crosswords", emoji: "✏️", name: "Crosswords", desc: "18 crosswords about animals, space, science, geography, history and more, plus a surprise mix. Tap a square and type with the letter keys; reveal a letter if you're stuck.", added: "2026-11-30", start: () => startCrosswords(), kw: "crosswords?|cross word|crossword puzzles?|word puzzles?" });
 // 👤 opening any App-App app picks that app's player list (see Profiles)
