@@ -4172,7 +4172,7 @@ function bigBoot() {
   })());
 }
 // Only progress goes to the cloud; little per-device settings (sound, last menu choice) stay on the device.
-const isCloudKey = k => /^(best|seen|drawing|stories|story_draft|sc_crys|sc_balls|sc_ball|sc_shield|rodeo_zoo|rodeo_riders|ty_acct_[a-z0-9]+|ra_v1|wheel_v1|prof_[a-z0-9-]+|ft2|ft_links|ftp_[a-z0-9]+|tk_save|pool_stats|glb_best|sh_v1|kq_v1|cy_v1|ah_v1|qz_v1|ss_v1|m8_v1|sc_v1|who_pic|who_reports|who_notes|who_block|who_mute|who_hidden)$/.test(k.replace(/@[a-z0-9]+$/, ""));   // a player's copy (key@player) saves like the original
+const isCloudKey = k => /^(best|seen|drawing|stories|story_draft|sc_crys|sc_balls|sc_ball|sc_shield|rodeo_zoo|rodeo_riders|ty_acct_[a-z0-9]+|ra_v1|wheel_v1|prof_[a-z0-9-]+|ft2|ft_links|ftp_[a-z0-9]+|tk_save|pool_stats|glb_best|sh_v1|kq_v1|cy_v1|ah_v1|qz_v1|ss_v1|m8_v1|sc_v1|who_pic|who_reports|who_notes|who_block|who_mute|who_hidden|who_code|who_names|who_about)$/.test(k.replace(/@[a-z0-9]+$/, ""));   // a player's copy (key@player) saves like the original
 let CLOUD = null, cloudTimer = null, saveState = "connecting";
 const pending = new Map();
 function cloudQueue(k, v, t) {
@@ -4510,7 +4510,9 @@ function askAge(p) {   // 🎂 asked once per person
 // 👤 each person's profile: a new name, a few words about themselves, and a secret code (saved on every device that syncs)
 const whoHash = (id, code) => aaHash("ctc-code:" + id + ":" + String(code).trim().toLowerCase()).toString(36);
 const whoAbout = id => id === "guest" ? "" : String((store.get("who_about", {}) || {})[id] || "");
-const whoHasCode = id => id !== "guest" && !!(store.get("who_code", {}) || {})[id];
+const WHO_CODE_BAKED = /*who-codes*/{}/*who-codes*/;   // 🔒 filled in when MR.E saves a copy of the site (💾 Save the Site), so the copy keeps everyone's codes
+const whoCodes = () => ({ ...WHO_CODE_BAKED, ...(store.get("who_code", {}) || {}) });   // a code removed on this device is saved as "" so a baked-in one doesn't come back
+const whoHasCode = id => id !== "guest" && !!whoCodes()[id];
 const whoSecretOK = () => SITE_WHO === "emmett" && whoHasCode("emmett");   // MR.E sees the secret once his own profile is locked
 const WHO_AVA_FIXED = { shawn: "🐧" }, WHO_AVA_NAMES = [[/^xander\b/i, "🐢"]];   // Shawn is a penguin, Xander is a turtle
 const whoAva = id => { if (id === "guest") return "👤"; const pk = String((store.get("who_pic", {}) || {})[id] || ""); if (pk.startsWith("e:")) return pk.slice(2); if (WHO_AVA_FIXED[id]) return WHO_AVA_FIXED[id]; const people = sitePeople(), i = people.findIndex(p => p.id === id), nm = (people[i] || {}).name || ""; const byName = WHO_AVA_NAMES.find(([rx]) => rx.test(nm)); if (byName) return byName[1]; return WHO_EMOJI[(i < 0 ? 0 : i) % WHO_EMOJI.length]; };
@@ -4524,7 +4526,7 @@ function askCode(id) {
   document.getElementById("who-codex").addEventListener("click", () => { box.hidden = true; box.innerHTML = ""; });
   document.getElementById("who-codeform").addEventListener("submit", e => {
     e.preventDefault();
-    if (whoHash(id, inp.value) === (store.get("who_code", {}) || {})[id]) return pickWho(id);
+    if (whoHash(id, inp.value) === whoCodes()[id]) return pickWho(id);
     document.getElementById("who-codemsg").textContent = "❌ That code isn't right. Try again!"; inp.value = ""; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.focus();
   });
 }
@@ -4578,7 +4580,7 @@ function startProfile() {
   });
   document.getElementById("pf-nocode")?.addEventListener("click", e => {
     const btn = e.currentTarget; if (!btn.dataset.sure) { btn.dataset.sure = 1; btn.textContent = "Tap again to remove it"; return; }
-    const c = { ...(store.get("who_code", {}) || {}) }; delete c[id]; store.set("who_code", c); toast("🔓 Code removed."); startProfile();
+    const c = { ...(store.get("who_code", {}) || {}) }; c[id] = ""; store.set("who_code", c); toast("🔓 Code removed."); startProfile();
   });
   window.scrollTo({ top: 0 });
 }
@@ -4737,7 +4739,7 @@ function startSignup(name = "") {
 let WHO_BY_SECRET = null;   // the secret triple tap was taken away, so nothing sets this any more (it stays null)
 const whoMuted = id => !!(store.get("who_mute", {}) || {})[id];
 const whoHiddenSet = () => new Set(store.get("who_hidden", []) || []);
-const modCodeOK = code => whoHasCode("emmett") && (store.get("who_code", {}) || {}).emmett === whoHash("emmett", String(code || ""));
+const modCodeOK = code => whoHasCode("emmett") && whoCodes().emmett === whoHash("emmett", String(code || ""));
 const RP_WHAT = { tell: "💬 Something is wrong", about: "💬 What they wrote about themselves", name: "🏷️ Their name", pic: "🖼️ Their profile picture", art: "🎨 Their art in the Art Gallery", talk: "💬 Something they said in Talk Room", learn: "📘 A how-to they published in Learnable" };
 function reportSend(r) {
   if (r && r.on === "emmett" && r.what !== "tell") return tellSheet();   // 🛡️ MR.E can't be reported, but anyone can tell him something is wrong
@@ -4830,7 +4832,7 @@ function modOpen(box) {
     if (act === "dellearn") { lnConnect(); const ok = await lnDelete(b.dataset.doc); if (!ok) return toast("That didn't delete. Open Learnable on Claude and try there."); toast("🗑 How-to deleted."); return again(); }
     if (act === "delart") { await galDelete([b.dataset.art]).catch(() => {}); store.set("who_reports", (store.get("who_reports", []) || []).filter(r => r.art !== b.dataset.art)); toast("🗑 Art deleted."); return again(); }
     if (act === "del") { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Tap again to delete ${nm(on)}`; return; }
-      const h2 = whoHiddenSet(); h2.add(on); store.set("who_hidden", [...h2]); ["who_about", "who_pic", "who_code"].forEach(k => { const m = { ...(store.get(k, {}) || {}) }; delete m[k === "who_pic" ? on : on]; store.set(k, m); });
+      const h2 = whoHiddenSet(); h2.add(on); store.set("who_hidden", [...h2]); ["who_about", "who_pic", "who_code"].forEach(k => { const m = { ...(store.get(k, {}) || {}) }; if (k === "who_code") m[on] = ""; else delete m[on]; store.set(k, m); });
       store.set("who_reports", (store.get("who_reports", []) || []).filter(r => r.on !== on)); toast(`🚫 ${nm(on)} was deleted.`); return again(); }
     if (act === "undel") { const h2 = whoHiddenSet(); h2.delete(on); store.set("who_hidden", [...h2]); toast(`↩️ ${nm(on)} is back.`); return again(); }
     if (act === "editabout" || act === "editname") {
@@ -14593,8 +14595,11 @@ function flStamp(el, txt, good) { const r = el.getBoundingClientRect(), s = docu
 // and ⏪ Past lives: play any older version of the site (rebuilt from past-lives.json, which holds the first version plus every change after it).
 const SA_HEAD = `<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Study Arcade</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">`;
 function saExport() {
-  const css = document.getElementById("sa-style"), js = SA_SCRIPT ? SA_SCRIPT.textContent : "";
+  const css = document.getElementById("sa-style"), M = "/*" + "who-codes*/", codes = Object.fromEntries(Object.entries(whoCodes()).filter(([, v]) => v));
+  let js = SA_SCRIPT ? SA_SCRIPT.textContent : "";
   if (!css || !js) return null;
+  const a = js.indexOf(M), b = a < 0 ? -1 : js.indexOf(M, a + M.length);
+  if (b > 0) js = js.slice(0, a) + M + JSON.stringify(codes) + js.slice(b);   // 🔒 everyone's codes come along, so the copy has passwords too
   return `<!doctype html>\n<html lang="en">\n<head>\n${SA_HEAD}\n${css.outerHTML}\n</head>\n<body>\n${SA_BOOT_BODY}\n<script>${js}<\/script>\n</body>\n</html>\n`;
 }
 async function saDownload(text, name) {
