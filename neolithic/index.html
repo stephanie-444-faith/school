@@ -2315,6 +2315,54 @@
   .wr-card { position: relative; display: grid; gap: 3px; justify-items: start; padding: 12px; border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--qa) 26%, transparent), var(--panel-2) 70%); border: 2px solid color-mix(in srgb, var(--qa) 45%, transparent); line-height: 1.3; }
   .wr-e { font-size: 2.2rem; } .wr-rec { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--gold); } .wr-who { font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
   .wr-num { font-weight: 900; background: linear-gradient(90deg, var(--qa), var(--qb)); color: #2a1500; border-radius: 8px; padding: 2px 8px; } .wr-more { color: var(--ink-soft); }
+  /* 🕊️ United Nations (built like 📕 Shelf Sorter, in UN blue) */
+  .mun { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .mun-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 70px 14px 14px; margin: 6px 0 0; color: #fff; background: linear-gradient(180deg, #2f6db5, #173a66); box-shadow: inset 0 -8px 0 #0f2847; }
+  .mun-hero h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; } .mun-hero p { margin: 4px 0 10px; font-weight: 700; }
+  .mun-flags { position: absolute; left: 0; right: 0; top: 0; height: 58px; display: flex; align-items: flex-end; gap: 6px; padding: 0 14px; border-bottom: 8px solid #c9d3df; }
+  .mun-flags i { position: relative; flex: 1; height: var(--h); border-left: 2px solid #e8eef5; }
+  .mun-flags i::before { content: ""; position: absolute; left: 0; top: 1px; width: 100%; max-width: 30px; height: 15px; border-radius: 0 2px 2px 0; background: linear-gradient(180deg, var(--a) 0 34%, var(--b) 34% 67%, var(--c) 67%); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .mun-badge { display: inline-flex; align-items: center; gap: 10px; text-align: left; background: #fffbea; color: #12305a; border-radius: 12px; padding: 8px 14px; box-shadow: 0 4px 10px rgba(0,0,0,.35); transform: rotate(-1.5deg); border-top: 6px solid #5b92e5; } .mun-badge > span { font-size: 2rem; } .mun-badge b, .mun-badge small { display: block; }
+  .mun-modes { display: grid; gap: 8px; }
+  .mun-mode { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 2px solid #5b92e5; border-radius: 16px; padding: 12px 14px; background: linear-gradient(135deg, color-mix(in srgb, #5b92e5 30%, transparent), var(--panel-2)); color: inherit; font: inherit; cursor: pointer; }
+  .mun-mode:hover { box-shadow: 0 0 14px #ffbe0b; } .mun-mi { font-size: 2rem; } .mun-mode b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.1rem; } .mun-mode small { color: var(--ink-soft); } .mun-st { margin-left: auto; white-space: nowrap; }
+  .mun-guide { margin-top: 2px; background: var(--panel-2); border-radius: 14px; padding: 10px 12px; } .mun-guide summary { font-weight: 800; cursor: pointer; } .mun-guide p { line-height: 1.45; }
+  .mun-dlist { display: grid; gap: 6px; margin-top: 6px; } .mun-dlist small { display: block; color: var(--ink-soft); }
+  .mun-play { background: var(--panel-2); border-radius: 20px; padding: 14px; text-align: center; border: 2px solid #5b92e5; min-width: 0; } .mun-ask { font-weight: 800; font-size: 1.1rem; margin: 12px 0 10px; line-height: 1.4; }
+  .mun-tip { margin: 0 0 8px; }
+  .mun-sheet { text-align: left; } .mun-sheet .mun-ask { margin-top: 6px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 1.25rem; } .mun-sheet .mun-tip { text-align: center; }
+  .mun-sheethead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .95rem; }
+  .mun-qs { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; line-height: 1.9; }
+  .mun-blank { font: inherit; font-weight: 800; min-width: 7ch; padding: 0 8px; margin: 0 2px; border: 0; border-bottom: 3px solid #5b92e5; border-radius: 8px 8px 0 0; background: color-mix(in srgb, #5b92e5 12%, transparent); color: var(--ink); cursor: pointer; line-height: 1.5; }
+  .mun-blank.full { color: #8fb8ff; } .mun-blank.cur { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .mun-blank.ok { border-color: #34c26a; background: rgba(52,194,106,.22); color: var(--ink); } .mun-blank.bad { border-color: #ef4b5c; background: rgba(239,75,92,.2); color: var(--ink); }
+  .mun-h { margin: 10px 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.2rem; } .mun-sheet .mun-h { text-align: center; letter-spacing: 1px; }
+  .mun-bank { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+  .mun-word { font: inherit; font-weight: 700; padding: 6px 10px; border-radius: 10px; border: 3px solid transparent; background: var(--panel); color: var(--ink); cursor: pointer; transition: transform .1s; }
+  .mun-word:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); } .mun-word.used { opacity: .5; text-decoration: line-through; } .mun-word:disabled { cursor: default; }
+  .mun-why { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; text-align: left; }
+  .qz-fb.mun-close { display: block; background: rgba(255,159,28,.16); border: 2px solid #ff9f1c; }
+  .mun-scene { display: grid; gap: 8px; justify-items: start; text-align: left; padding: 14px; border-radius: 4px 14px 14px 4px; color: #fff; background: linear-gradient(90deg, rgba(0,0,0,.25) 0 10px, transparent 10px), linear-gradient(160deg, #2f6db5, #173a66); box-shadow: 0 8px 18px rgba(0,0,0,.35); animation: kqPopIn .35s; }
+  .mun-scene p { margin: 0 0 0 6px; font-weight: 700; line-height: 1.45; }
+  .mun-placard { margin-left: 6px; background: #fff; color: #173a66; font-weight: 900; letter-spacing: 1px; border-radius: 6px; padding: 3px 10px; box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .mun-opts { display: grid; gap: 8px; } @media (min-width: 620px) { .mun-opts { grid-template-columns: 1fr 1fr; } }
+  .mun-opt { border: 3px solid transparent; border-radius: 16px; padding: 12px; font: inherit; font-weight: 700; color: inherit; cursor: pointer; background: var(--panel); text-align: left; line-height: 1.35; transition: transform .1s; }
+  .mun-opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); } .mun-opt:disabled { cursor: default; }
+  .mun-opt.right { border-color: #fff; box-shadow: 0 0 0 3px #34c26a, 0 0 18px #34c26a; } .mun-opt.close { border-color: #fff; box-shadow: 0 0 0 3px #ff9f1c; } .mun-opt.wrong { opacity: .45; }
+  .mun-wgrid, .mun-fgrid, .mun-saved { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+  .mun-wc, .mun-fact { border: 2px solid #5b92e5; border-radius: 16px; padding: 10px 12px; background: linear-gradient(135deg, color-mix(in srgb, #5b92e5 22%, transparent), var(--panel-2)); text-align: left; } .mun-wc[hidden] { display: none; }
+  .mun-wc p, .mun-fact p { margin: 6px 0 0; line-height: 1.45; } .mun-ex { color: var(--ink-soft); font-style: italic; }
+  .mun-wtop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .mun-wtop i { font-style: normal; font-size: 1.5rem; } .mun-wtop b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
+  .mun-wtop em { font-style: normal; font-size: .75rem; font-weight: 800; background: rgba(0,0,0,.22); border-radius: 99px; padding: 2px 8px; } .mun-wtop .chip { margin-left: auto; }
+  .mun-fact b { display: flex; gap: 6px; align-items: center; font-family: var(--display); font-weight: 400; font-size: 1.15rem; } .mun-fact b i { font-style: normal; font-size: 1.4rem; }
+  .mun-sdg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; }
+  .mun-sdg li { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 12px; color: #fff; font-weight: 800; font-size: .88rem; line-height: 1.2; background: hsl(var(--h) 62% 40%); }
+  .mun-sdg li b { font-size: 1.2rem; min-width: 1.4em; } .mun-sdg li i { font-style: normal; font-size: 1.2rem; }
+  .mun-japan { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .mun-japan li { display: flex; gap: 8px; align-items: flex-start; background: var(--panel-2); border-radius: 12px; padding: 8px 10px; line-height: 1.4; } .mun-japan li i { font-style: normal; font-size: 1.25rem; }
+  .mun-sp { display: flex; flex-direction: column; gap: 10px; text-align: left; } .mun-sp .ph-form, .mun-sp .ph-form label { min-width: 0; } .mun-sp .ph-form label > * { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .mun-sp select { font: inherit; font-weight: 400; padding: 9px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); } .mun-sp select:focus { outline: none; border-color: var(--gold); }
+  .mun-speech { padding: 14px; border-radius: 4px 14px 14px 4px; background: #fffbea; color: #12305a; box-shadow: 0 4px 10px rgba(0,0,0,.3); line-height: 1.6; font-size: 1.05rem; border-left: 8px solid #5b92e5; }
+  .mun-timer { display: grid; justify-items: center; gap: 2px; padding: 12px; border-radius: 16px; background: var(--panel); border: 2px solid #5b92e5; text-align: center; } .mun-timer b { font-size: 2.6rem; line-height: 1; } .mun-timer.low b { color: #ef4b5c; } .mun-timer[hidden] { display: none; }
   /* 📕 Shelf Sorter */
   .ss-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 70px 14px 14px; margin: 6px 0 10px; color: #fff; background: linear-gradient(180deg, #6b3e1e, #3e2412); box-shadow: inset 0 -8px 0 #2a170b; }
   .ss-hero h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; } .ss-hero p { margin: 4px 0 10px; font-weight: 700; }
@@ -7122,6 +7170,7 @@ function subjectPick(s) {
       ...Object.entries(SETS).filter(([k]) => k !== "all").map(([k, v]) => [`🌾 Neolithic: ${v.name}`, `Just one part: ${v.desc}`, study("ss", { set: k })]),
       ["🌎 Other social studies", "Maps, government, money, and history around the world", study("ssw")],
       ["🗺️ World Explorer", "Explore countries, flags and more", go(() => startWorldExplorer())],
+      ["🕊️ United Nations", "Model UN practice: your Parliamentary Procedure warm-up sheet, a practice committee as Japan, real UN facts and the Gavel Quiz", go(() => startUN())],
       ["📜 Timeline", "Social Studies extra: put 14 events in order, from Africa to cities", go(() => startTimeline())],
       ["❓ Focus Questions", "Social Studies extra: the 8 questions from the study guide, with model answers", go(() => startFocus())]],
       extra: `<details class="subj-extra"><summary>🍇 What GRAPES stands for</summary><div class="legend">${Object.entries(GRAPES_CATS).map(([k, v]) => `<div><b>${k}</b> ${v.name}: ${v.say.toLowerCase()}</div>`).join("")}</div></details>` }
@@ -34677,6 +34726,281 @@ function puzzlePick() {
   $app.querySelectorAll("[data-pp]").forEach(btn => btn.addEventListener("click", () => opts.find(o => o[0] === btn.dataset.pp)[5]()));
 }
 NEW_APPS.push({ id: "crosswords", emoji: "✏️", name: "Crosswords", desc: "18 crosswords about animals, space, science, geography, history and more, plus a surprise mix. Tap a square and type with the letter keys; reveal a letter if you're stuck.", added: "2026-11-30", start: () => startCrosswords(), kw: "crosswords?|cross word|crossword puzzles?|word puzzles?" });
+/* ---------- 🕊️ United Nations: Model UN practice from the class sheet "(PP) Warm-Up: Parliamentary Procedure" (Emmett is the delegate of Japan),
+   plus UN facts checked online in December 2026 (un.org, UN News, Japan's Ministry of Foreign Affairs).
+   📝 the warm-up sheet (fill the blanks from the word bank) · 📖 word bank · 🏛️ a practice committee session · 🌍 about the UN · 🎯 quiz · 🎤 opening-speech builder */
+const MUN_BANK = ["Bloc", "Chair", "Dais", "Decorum", "Delegation", "Gavel", "Member state", "Moderated caucus", "Motions", "Page", "Points", "Present", "Present and voting", "Rapporteur", "Resolution", "Roll call", "Round robin", "Speaker's list", "Unmoderated caucus", "Veto", "Yield"];
+const MUN_SHEET = [
+  { t: "The {0} is the group running the committee from the front of the room, made up of the {1} (the main moderator) and the {2} (the official note-taker who tracks speakers and votes).", a: ["Dais", "Chair", "Rapporteur"] },
+  { t: "When delegates are not being polite, respectful, or quiet, the Chair will bang the {0} and say {1} to bring order back to the committee.", a: ["Gavel", "Decorum"] },
+  { t: "Before any debate begins, the committee takes {0} to see which countries are here and calculate how many votes it takes to pass an idea.", a: ["Roll call"] },
+  { t: "During Roll Call, the smartest reply is {0} because it still lets your country abstain (choose not to vote) on a resolution.", a: ["Present"] },
+  { t: "{0} are formal requests asking the whole committee to do something, like start a group discussion or change speaking times. On the other hand, {1} are quick questions for the leaders at the front when you need a rule explained or something fixed in the room (like the temperature).", a: ["Motions", "Points"] },
+  { t: "The {0} is the official list of countries waiting to give the opening speeches that they have prepared and practiced to the committee.", a: ["Speaker's list"] },
+  { t: "If you finish your Speaker's List speech early, you must {0} (give up) your leftover time in one of three ways: back to the Chair, to questions from the room, or to another country.", a: ["Yield"] },
+  { t: "A {0} is a fast-paced group discussion where the Chair calls on speakers to give short, on-the-spot, unscripted speeches about one specific piece of the main topic.", a: ["Moderated caucus"] },
+  { t: "A {0} is a group of countries that agree to work together because they share similar ideas, goals, or interests.", a: ["Bloc"] }
+];
+// 📖 [word, what it means, what you might hear in committee, emoji]
+const MUN_WORDS = [
+  ["Bloc", "A group of countries that team up because they share ideas, goals or interests.", "“Japan and Australia formed a bloc to write a resolution about ocean plastic.”", "🤝"],
+  ["Chair", "The main moderator. The Chair runs the debate, calls on speakers, keeps time and rules on motions.", "“The Chair recognizes the delegate of Japan.”", "🎙️"],
+  ["Dais", "The leaders at the front of the room: the Chair and the Rapporteur (sometimes more helpers too). It's also the name of the raised table they sit at.", "“Please send that note up to the dais.”", "🪑"],
+  ["Decorum", "Polite, respectful, quiet behavior. When the room gets noisy, the Chair taps the gavel and says “Decorum!”", "“Decorum, delegates!”", "🤫"],
+  ["Delegation", "The team of students representing one country.", "“The delegation of Japan has two delegates.”", "👥"],
+  ["Gavel", "The small wooden hammer the Chair taps to start the session, end it, or quiet the room.", "*tap tap* “The committee will now come to order.”", "🔨"],
+  ["Member state", "A country that belongs to the United Nations. There are 193 of them.", "“All member states are invited to speak.”", "🌍"],
+  ["Moderated caucus", "A fast discussion about one piece of the topic. Delegates raise placards, and the Chair calls on them for short, unscripted speeches.", "“Motion for a 10-minute moderated caucus with a 45-second speaking time on plastic fishing nets.”", "⏱️"],
+  ["Motions", "Formal requests asking the whole committee to do something, like open the speakers list, start a caucus, change speaking time or vote. The committee votes on motions.", "“Motion to open the Speakers List.”", "✋"],
+  ["Page", "A helper who carries notes between delegates and up to the dais, so nobody has to leave their seat.", "“Page! Could you take this note to Australia?”", "✉️"],
+  ["Points", "Quick questions or requests to the dais. A point of order is about a rule being broken, a point of personal privilege is about your comfort (you can't hear, it's too cold), and a point of parliamentary inquiry is a question about the rules.", "“Point of personal privilege: could the air conditioning be turned down?”", "❓"],
+  ["Present", "What you say at roll call when you're there. “Present” lets your country vote yes, no, or abstain (not vote) on a resolution.", "Chair: “Japan?” You: “Present!”", "🙋"],
+  ["Present and voting", "Another roll call answer. It means you're there AND you promise to vote yes or no on resolutions. You can't abstain.", "Chair: “Brazil?” Brazil: “Present and voting.”", "🗳️"],
+  ["Rapporteur", "The official note-taker on the dais. The Rapporteur keeps track of the speakers list, the motions and the votes.", "“The Rapporteur will now count the votes.”", "📝"],
+  ["Resolution", "The committee's written plan for solving the problem. It starts as a draft resolution, gets debated, and then everyone votes on it.", "“Draft Resolution 1.1 has passed!”", "📜"],
+  ["Roll call", "At the start, the Chair reads every country's name to see who's there. It also tells the dais how many votes it takes to pass something.", "“We will now take roll call. Argentina? Australia? …”", "📋"],
+  ["Round robin", "Everyone in the room speaks once, one after another, going around in order.", "“We'll do a round robin, starting with Algeria.”", "🔄"],
+  ["Speaker's list", "The official list of countries waiting to give the opening speeches they prepared and practiced.", "“Delegates who wish to be added to the Speakers List, please raise your placards.”", "📃"],
+  ["Unmoderated caucus", "Free time to leave your seat, talk with other delegates, form blocs and write resolutions together.", "“Motion for a 15-minute unmoderated caucus.”", "🗣️"],
+  ["Veto", "The power of the five permanent Security Council members (China, France, Russia, the United Kingdom and the United States) to block a resolution just by voting no.", "“The resolution fails because a permanent member voted against it.”", "🛑"],
+  ["Yield", "Giving away your leftover speaking time: back to the Chair, to questions from the room, or to another delegate.", "“Japan yields its remaining time to the Chair.”", "🎁"]
+];
+const MUN_MORE = [
+  ["Abstain", "Choosing not to vote yes or no. You can only abstain if you said “present” (not “present and voting”) at roll call.", "“Japan abstains.”", "🤐"],
+  ["Placard", "The card with your country's name. You raise it to be called on, to join the speakers list, or to vote.", "“Raise your placards if you are in favor.”", "🪧"],
+  ["Point of order", "Used when a rule of procedure isn't being followed. It's about the rules, not about what someone said.", "“Point of order: the speaker went over their time.”", "⚖️"],
+  ["Point of personal privilege", "Used when something is bothering you, like you can't hear or the room is too cold. It's the only point that can interrupt a speaker in many conferences.", "“Point of personal privilege: could the speaker talk louder?”", "🥶"],
+  ["Point of parliamentary inquiry", "A question to the Chair about the rules.", "“Point of parliamentary inquiry: how many votes does this motion need?”", "🤔"],
+  ["Position paper", "A short paper you write before the conference explaining your country's views on the topic and the solutions it supports.", "“Japan's position paper is due Friday.”", "📄"],
+  ["Opening speech", "The prepared speech you give when your country is called from the Speakers List.", "“Honorable Chair, distinguished delegates…”", "🎤"],
+  ["Draft resolution", "A resolution that hasn't been voted on yet.", "“Draft Resolution 1.2 is now on the floor.”", "✏️"],
+  ["Sponsor", "A country that helped write a draft resolution.", "“The sponsors are Japan, Australia and Fiji.”", "🖊️"],
+  ["Signatory", "A country that wants a draft resolution to be discussed, even if it might not vote for it.", "“We need five more signatories.”", "✍️"],
+  ["Preambulatory clause", "The opening lines of a resolution that explain the problem. They start with words like “Recognizing” or “Noting with concern” and end with a comma.", "“Noting with concern that 11 million tons of plastic enter the ocean every year,”", "🧾"],
+  ["Operative clause", "The numbered action steps of a resolution. Each starts with a verb like “Encourages” or “Calls upon” and ends with a semicolon.", "“1. Encourages all member states to cut single-use plastic;”", "🔢"],
+  ["Amendment", "A change to a draft resolution. Friendly amendments are ones all the sponsors agree with.", "“Japan proposes an amendment to clause 3.”", "🔧"],
+  ["Simple majority", "More yes votes than no votes, or more than half of the delegates, depending on the vote. Roll call tells the dais what that number is.", "“With 30 delegations present, a simple majority is 16.”", "➗"]
+];
+// 🌍 facts checked online in December 2026: [emoji, title, text]
+const MUN_FACTS = [
+  ["🕊️", "What is the UN?", "The United Nations is a group of countries that work together for peace, human rights and better lives for everyone. It started on October 24, 1945, right after World War II, which is why October 24 is United Nations Day. Before it, the League of Nations (1920 to 1946) tried and failed to stop that war."],
+  ["🌍", "Who's in it?", "51 countries started the UN. Today 193 member states belong. Two more are observer states, which can join debates but can't vote: the Holy See (Vatican City) and the State of Palestine."],
+  ["📜", "The UN Charter", "The Charter is the UN's rulebook. It was signed on June 26, 1945, in San Francisco. Article 97 says the Security Council recommends the Secretary-General and the General Assembly appoints them."],
+  ["🏛️", "The six main parts", "1) The General Assembly: all 193 countries, one vote each. 2) The Security Council: keeps the peace. 3) ECOSOC (the Economic and Social Council): 54 members working on jobs, health and the environment. 4) The Trusteeship Council: helped territories become independent and paused its work in 1994 after the last one, Palau, did. 5) The International Court of Justice: the “World Court” in The Hague, Netherlands, with 15 judges. 6) The Secretariat: the UN's staff, led by the Secretary-General."],
+  ["🛡️", "The Security Council in 2026", "15 members. Five are permanent and have the veto: China, France, Russia, the United Kingdom and the United States. Ten are elected for two years. In 2026 they are Bahrain, Colombia, the Democratic Republic of the Congo, Denmark, Greece, Latvia, Liberia, Pakistan, Panama and Somalia. A Security Council resolution needs 9 yes votes and no veto."],
+  ["🗳️", "Elected in June 2026", "Austria, Kyrgyzstan, Portugal, Trinidad and Tobago, and Zimbabwe were elected to join the Security Council for 2027 and 2028. It's Kyrgyzstan's first time ever on the Council."],
+  ["👤", "The Secretary-General", "António Guterres of Portugal has been Secretary-General since January 1, 2017. His second five-year term ends on December 31, 2026. In early December 2026, the Security Council still hadn't chosen who comes next."],
+  ["🗣️", "Six official languages", "Arabic, Chinese, English, French, Russian and Spanish. Speeches are translated into all six at the same time, so every delegate can listen in their own language."],
+  ["🏙️", "Headquarters", "The UN's headquarters is in New York City. It also has big offices in Geneva (Switzerland), Vienna (Austria) and Nairobi (Kenya)."],
+  ["🫒", "The UN flag", "A white map of the world, seen from above the North Pole, wrapped in olive branches on a light blue background. Olive branches mean peace. That's the leafy symbol on your warm-up sheet!"],
+  ["🧑‍⚖️", "Human rights", "On December 10, 1948, the General Assembly adopted the Universal Declaration of Human Rights. Eleanor Roosevelt led the committee that wrote it. December 10 is now Human Rights Day."],
+  ["🔵", "Peacekeepers", "UN peacekeepers wear blue helmets, so they're nicknamed the “Blue Helmets.” They won the Nobel Peace Prize in 1988."],
+  ["🤝", "The UN family", "UNICEF helps children. WHO works on health. UNESCO works on education, science and culture, and picks World Heritage Sites (like Mount Fuji). The World Food Programme fights hunger and won the 2020 Nobel Peace Prize. UNHCR helps refugees."],
+  ["🎯", "17 Global Goals", "In 2015, every member state agreed on 17 Sustainable Development Goals to reach by 2030, like No Poverty, Zero Hunger, Quality Education, Climate Action and Life Below Water."]
+];
+const MUN_JAPAN = [
+  ["📅", "Japan joined the UN on December 18, 1956, as its 80th member, 11 years after the UN began."],
+  ["🛡️", "Japan has been elected to the Security Council 12 times, more than any other country. Its most recent term was 2023 to 2024."],
+  ["💴", "Japan pays the third-biggest share of the UN's regular budget: 6.93% for 2025 to 2027, after the United States and China."],
+  ["🌏", "Japan is one of the “G4” (with Brazil, Germany and India), four countries that want the Security Council to add new permanent seats."],
+  ["🎓", "The United Nations University has its headquarters in Tokyo."],
+  ["🧳", "Sadako Ogata of Japan led UNHCR, the UN Refugee Agency, from 1991 to 2000. She was the first woman to lead it."],
+  ["🌊", "In 2019, Japan led the “Osaka Blue Ocean Vision,” a goal to stop adding new plastic pollution to the ocean by 2050."]
+];
+const MUN_SDG = [["🚫💰", "No Poverty"], ["🍚", "Zero Hunger"], ["🩺", "Good Health and Well-being"], ["📚", "Quality Education"], ["⚖️", "Gender Equality"], ["🚰", "Clean Water and Sanitation"], ["☀️", "Affordable and Clean Energy"], ["💼", "Decent Work and Economic Growth"], ["🏗️", "Industry, Innovation and Infrastructure"], ["🤲", "Reduced Inequalities"], ["🏙️", "Sustainable Cities and Communities"], ["♻️", "Responsible Consumption and Production"], ["🌡️", "Climate Action"], ["🐟", "Life Below Water"], ["🌳", "Life on Land"], ["🕊️", "Peace, Justice and Strong Institutions"], ["🤝", "Partnerships for the Goals"]];
+// 🏛️ the practice committee: each step = [what's happening, what the Chair says, [[choice, stars 0-2, why], ...]]
+const MUN_SIM = [
+  ["The Chair taps the gavel. You're the delegate of Japan in the General Assembly. Today's topic: plastic pollution in the ocean.", "“The committee will now come to order. We'll begin with roll call. Japan?”", [["“Present.”", 2, "The smartest answer! “Present” means you're here and still lets Japan abstain on a resolution if it needs to."], ["“Present and voting.”", 1, "That works, but it's a promise to vote yes or no on resolutions, so Japan couldn't abstain later. The sheet says “Present” is smarter."], ["“Here!”", 0, "In Model UN you answer roll call with “present” or “present and voting,” not “here.”"], ["“Yes, Chair.”", 0, "Roll call needs a real answer: “present” or “present and voting.”"]]],
+  ["Roll call is done: 30 delegations are present, so a simple majority is 16 votes.", "“The floor is now open. Are there any points or motions?” You want the opening speeches to begin.", [["“Motion to open the Speakers List.”", 2, "Right! A motion asks the whole committee to do something, and the Speakers List is where opening speeches happen."], ["“Point of order: let's start the speeches.”", 0, "A point of order is for when a rule is broken. To start something, you make a motion."], ["“Motion to move into voting procedure.”", 0, "Way too early! There's no resolution to vote on yet."], ["“Can we start talking now?”", 0, "Use the formal words: “Motion to open the Speakers List.”"]]],
+  ["The motion passes.", "“Delegates who wish to be added to the Speakers List, please raise your placards.”", [["Raise Japan's placard.", 2, "Exactly. Your placard is how the Chair sees you."], ["Call out “Japan!”", 0, "That breaks decorum. Raise your placard and wait to be recognized."], ["Walk up to the dais.", 0, "Stay in your seat. Just raise your placard."], ["Wait until the end of the day.", 0, "You'd miss your chance to give the opening speech you practiced!"]]],
+  ["It's Japan's turn on the Speakers List.", "“The delegate of Japan has 60 seconds.” How do you begin?", [["“Honorable Chair, distinguished delegates, Japan believes our oceans must be protected for future generations.”", 2, "A perfect opening: it greets the dais and the committee, then gives Japan's position."], ["“Hey everybody!”", 0, "Too casual. Model UN speeches start formally, like “Honorable Chair, distinguished delegates…”"], ["“I think plastic is bad.”", 0, "Delegates speak for their country (“Japan believes…”), not “I think.” And give a clear position."], ["“Japan is going to win this debate.”", 0, "Model UN isn't about winning. It's about working together on solutions."]]],
+  ["You finish your speech with 15 seconds left.", "What should Japan do with the leftover time?", [["“Japan yields its time to the Chair.”", 2, "Correct. Yielding to the Chair ends your turn politely."], ["“Japan yields its time to questions.”", 2, "Correct. Other delegates can now ask Japan questions with the time that's left."], ["“Japan yields its time to the delegate of Australia.”", 2, "Correct. A friendly country gets to use your leftover time."], ["Keep the time for later.", 0, "You can't save time. You must yield it: to the Chair, to questions, or to another country."]]],
+  ["Two delegates in the back are chatting loudly during a speech. The Chair taps the gavel.", "What does the Chair say?", [["“Decorum!”", 2, "Yes! “Decorum” reminds everyone to be polite, respectful and quiet."], ["“Order in the court!”", 0, "That's for a courtroom. In Model UN, the Chair says “Decorum.”"], ["“Recess!”", 0, "A recess is a break. The Chair wants quiet, so it's “Decorum.”"], ["“Be quiet, Brazil!”", 0, "The Chair stays polite and uses the formal word: “Decorum.”"]]],
+  ["The room is freezing, and you can't concentrate.", "What do you raise?", [["“Point of personal privilege: could the air conditioning be turned down?”", 2, "Right! A point of personal privilege is for your comfort, like being cold or not hearing."], ["“Point of order: it's cold.”", 0, "A point of order is about the rules being broken, not the temperature."], ["“Motion to make it warmer.”", 0, "Motions are for the committee's work. For comfort, use a point of personal privilege."], ["Just shiver through it.", 0, "You don't have to! The dais can help if you raise a point of personal privilege."]]],
+  ["The general speeches are done. You want a focused debate on fishing nets left in the ocean.", "Which motion is written the right way?", [["“Motion for a 10-minute moderated caucus with a 45-second speaking time on the topic of lost fishing nets.”", 2, "Perfect. A moderated caucus motion needs a total time, a speaking time, and a topic."], ["“Motion for a moderated caucus.”", 0, "Not enough. The Chair needs the total time, the speaking time and the topic."], ["“Motion to talk about nets.”", 0, "Use the formal name: moderated caucus, plus the times and the topic."], ["“Point of parliamentary inquiry: nets?”", 0, "That's a question about rules. To start a discussion, make a motion."]]],
+  ["The moderated caucus passes. You're not sure how many votes the next motion needs.", "How do you ask?", [["“Point of parliamentary inquiry: how many votes does this motion need?”", 2, "Yes! A point of parliamentary inquiry is a question to the Chair about the rules."], ["“Point of personal privilege: how many votes?”", 0, "Personal privilege is about your comfort. Questions about rules are parliamentary inquiry."], ["“Motion to explain the rules.”", 0, "Motions make the committee do something. Questions about rules are points of parliamentary inquiry."], ["Whisper to the delegate next to you.", 0, "They might not know either! The dais is there to answer, so raise a point."]]],
+  ["The committee votes for a 15-minute unmoderated caucus, so everyone can leave their seats.", "Who should Japan form a bloc with?", [["Countries with similar goals, like Australia, South Korea and Pacific island nations worried about ocean plastic.", 2, "Great thinking. A bloc is a group of countries that share ideas, goals or interests."], ["Only countries that disagree with Japan.", 0, "A bloc is built on shared goals, though you can still talk to everyone."], ["Whoever brought snacks.", 0, "Ha! Pick partners with the same goals as Japan."], ["Nobody. Japan should stay in its seat.", 0, "The unmoderated caucus is the time to team up and start writing a resolution."]]],
+  ["Your bloc starts writing a draft resolution.", "Which line is an operative clause (an action step)?", [["“1. Encourages all member states to cut single-use plastic by 2030;”", 2, "Yes! Operative clauses are numbered, start with an action verb, and end with a semicolon."], ["“Noting with concern that millions of tons of plastic enter the ocean every year,”", 0, "That's a preambulatory clause: it explains the problem and ends with a comma."], ["“Recognizing the work of the Osaka Blue Ocean Vision,”", 0, "That's a preambulatory clause too. Operative clauses take action, like “Encourages” or “Calls upon.”"], ["“Plastic is very bad for turtles.”", 0, "Resolutions use formal clauses, not plain sentences."]]],
+  ["You want to send a note to Australia across the room without leaving your seat.", "How?", [["Hand it to a Page.", 2, "Right! Pages carry notes between delegates and up to the dais."], ["Throw it.", 0, "Definitely not decorum!"], ["Shout the message.", 0, "That interrupts the debate. Pages carry notes quietly."], ["Walk it over during a speech.", 0, "Stay seated during formal debate. A Page will deliver it."]]],
+  ["Your draft resolution has sponsors and signatories, and debate is over.", "“The committee is now in voting procedure. All those in favor?” Japan supports the resolution.", [["Raise Japan's placard.", 2, "Yes! You vote by raising your placard when the Chair calls for “in favor.”"], ["Shout “Yes!”", 0, "Votes are made by raising your placard, not shouting."], ["Abstain.", 0, "Japan supports it, so vote yes. (Abstaining is for when you don't want to vote yes or no.)"], ["Leave the room.", 0, "During voting procedure, nobody leaves or enters the room."]]],
+  ["Imagine the same vote happened in the Security Council: 12 yes, but Russia votes no.", "What happens?", [["It fails, because Russia is a permanent member and its no vote is a veto.", 2, "Correct. Any one of the five permanent members can veto, even when 9 or more vote yes."], ["It passes, because 12 is more than 9.", 0, "It needs 9 yes votes AND no veto from a permanent member."], ["It passes, because Russia is outnumbered.", 0, "The veto doesn't care about numbers. One permanent member voting no stops it."], ["The Chair breaks the tie.", 0, "It isn't a tie, and the Chair doesn't vote. Russia's no is a veto."]]]
+];
+// 🕊️ built like 📕 Shelf Sorter: a home page with a delegate badge and a list of modes (each one earns up to 3 stars), and a play card for each mode
+const MUN_MODES = {
+  sheet: ["📝", "The Warm-Up Sheet", "Parliamentary Procedure: fill in the blanks from the word bank", true],
+  sim: ["🏛️", "Practice Committee", "Be the delegate of Japan, from roll call to the final vote", true],
+  quiz: ["🔨", "Gavel Quiz", "Questions about the sheet, Model UN words and the real UN", true],
+  words: ["📖", "Word Bank", "All 21 words from the sheet, plus 14 more Model UN words"],
+  facts: ["🌍", "About the UN", "The Security Council in 2026, the 17 Global Goals, and Japan at the UN"],
+  speech: ["🎤", "Opening Speech", "Build your Speakers List speech, then practice it with a timer"]
+};
+const MUN_STEPS = [["📋", "Roll call", "The Chair reads every country's name. Answer “present” or “present and voting.”"], ["📃", "Speakers List", "Countries give the opening speeches they prepared, then yield their leftover time."], ["⏱️", "Moderated caucus", "Short, unscripted speeches about one piece of the topic. The Chair calls on speakers."], ["🗣️", "Unmoderated caucus", "Leave your seat, form blocs, and write draft resolutions together."], ["📜", "Draft resolutions", "Sponsors present their plans, and the committee debates and amends them."], ["🗳️", "Voting procedure", "The doors close and everyone votes. In the Security Council, one veto stops a resolution."]];
+const MUN_FLAGS = [["#d62828", "#fff"], ["#1d4ed8", "#facc15"], ["#15803d", "#fff", "#dc2626"], ["#111", "#dc2626", "#facc15"], ["#0ea5e9", "#fff"], ["#f97316", "#fff", "#16a34a"], ["#7c3aed", "#fff"], ["#dc2626", "#fff", "#1d4ed8"], ["#16a34a", "#facc15"], ["#1e3a8a", "#fff", "#dc2626"], ["#fff", "#dc2626"], ["#facc15", "#1d4ed8", "#dc2626"], ["#0f766e", "#fff"], ["#dc2626", "#facc15"], ["#1d4ed8", "#fff", "#1d4ed8"], ["#16a34a", "#fff", "#f97316"]];
+const munCan = () => !!SITE_WHO && SITE_WHO !== "guest";
+const munGet = () => { const v = (munCan() && store.get("un_v1", null)) || {}; return { country: "Japan", ...v, best: v.best && typeof v.best === "object" ? v.best : {}, speeches: Array.isArray(v.speeches) ? v.speeches : [] }; };
+const munSave = S => { if (munCan()) store.set("un_v1", S); };
+const munStars = pct => pct >= 90 ? 3 : pct >= 75 ? 2 : 1;
+const munTop = extra => `<div class="row qz-top"><button class="chip" id="mun-home" type="button">⬅ United Nations</button>${extra || ""}</div>`;
+function munScreen(mode, hud, inner) {
+  const [ic, t] = MUN_MODES[mode];
+  appScreen(`🕊️ United Nations · ${ic} ${t}`, `<div class="mun">${munTop(hud ? `<span class="qz-hud">${hud}</span>` : "")}${inner}</div>`);
+  document.getElementById("mun-home").addEventListener("click", () => startUN());
+}
+function startUN(view = "home") {
+  ({ sheet: munSheet, sim: munSim, quiz: munQuiz, words: munWords, facts: munFacts, speech: munSpeech }[view] || munHome)();
+}
+function munHome() {
+  const S = munGet(), q = qzBest("un"), sc = { ...S.best, ...(q ? { quiz: q } : {}) }, stars = ["sheet", "sim", "quiz"].reduce((t, k) => t + (sc[k]?.stars || 0), 0);
+  const rank = stars >= 9 ? "🏆 Best Delegate" : stars >= 6 ? "🥇 Outstanding Delegate" : stars >= 3 ? "🎖️ Honorable Mention" : "✉️ Page";
+  appScreen("🕊️ United Nations", `<div class="mun"><div class="mun-hero"><div class="mun-flags" aria-hidden="true">${MUN_FLAGS.map(([a, b, c], i) => `<i style="--a:${a};--b:${b};--c:${c || b};--h:${74 + (i * 37) % 22}%"></i>`).join("")}</div><h2>🕊️ United Nations</h2><p>Get ready for Model UN, just like a real delegate!</p>
+      <div class="mun-badge"><span>🪪</span><div><small>Delegate badge</small><b>${esc(SITE_NAME || "Delegate")}</b><small>Delegate of ${esc(S.country)} · ${rank} · ⭐ ${stars} / 9</small></div></div></div>
+    ${munCan() ? "" : `<p class="mt-guest">👋 Guests can practice everything, but nothing gets saved.</p>`}
+    <div class="mun-modes">${Object.entries(MUN_MODES).map(([k, [ic, t, d, scored]]) => { const s = sc[k]; return `<button class="mun-mode" type="button" data-sm="${k}"><span class="mun-mi">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="mun-st">${s ? `${"⭐".repeat(s.stars)}<small> ${s.best}%</small>` : `<small>▶ ${scored ? "Play" : "Open"}</small>`}</span></button>`; }).join("")}</div>
+    <details class="mun-guide"><summary>🏛️ How a Model UN committee works</summary><p>Each delegate speaks for one <b>member state</b>. The <b>dais</b> (the Chair and the Rapporteur) runs the room, and the committee goes through these steps:</p><div class="mun-dlist">${MUN_STEPS.map(([e, t, d], i) => `<div><b>${i + 1}. ${e} ${t}</b><small>${esc(d)}</small></div>`).join("")}</div></details></div>`);
+  $app.querySelectorAll("[data-sm]").forEach(b => b.addEventListener("click", () => startUN(b.dataset.sm)));
+}
+function munResults(mode, pct, big, msg) {
+  const S = munGet(), prev = S.best[mode], stars = munStars(pct), [ic, t] = MUN_MODES[mode];
+  if (!prev || pct > prev.best) { S.best[mode] = { best: pct, stars }; munSave(S); }
+  if (stars === 3) kqBurst(50, ["🕊️", "🌍", "📜", "⭐", "🎉"]);
+  appScreen(`🕊️ United Nations · ${ic} ${t}`, `<div class="mun" style="--qa:#5b92e5;--qb:#1f4e8c"><div class="qz-res mun-res"><span class="qz-big">${big || ic}</span><small class="soft">${t} complete</small><div class="qz-pct">${pct}%</div><div class="qz-stars">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div><b>${msg}</b></div>
+    <div class="row qz-nav"><button class="btn" id="mun-home" type="button">⬅ United Nations</button><button class="btn go" id="mun-again" type="button">Play again 🔁</button></div></div>`);
+  document.getElementById("mun-home").addEventListener("click", () => startUN());
+  document.getElementById("mun-again").addEventListener("click", () => startUN(mode));
+}
+/* 📝 the warm-up sheet: tap a blank, then a word. The score is how many were right the first time you checked. */
+function munSheet() {
+  const blanks = MUN_SHEET.flatMap((q, qi) => q.a.map((a, ai) => ({ qi, ai, a }))), N = blanks.length, fill = {}; let cur = 0, checked = false, first = null;
+  const draw = () => {
+    const filled = Object.keys(fill).length, right = blanks.filter((x, k) => fill[k] === x.a).length, done = checked && right === N;
+    const wrong = checked ? blanks.map((x, k) => ({ ...x, v: fill[k] })).filter(x => x.v !== x.a) : [];
+    munScreen("sheet", `<b>✏️ ${filled} / ${N}</b>${first != null ? `<b>✅ ${first}%</b>` : ""}`, `<div class="qz-prog"><i style="width:${filled / N * 100}%"></i></div>
+      <div class="mun-play mun-sheet"><div class="mun-sheethead"><span>Country: <b>${esc(munGet().country)}</b></span>${SITE_NAME ? `<span>Delegate: <b>${esc(SITE_NAME)}</b></span>` : ""}</div>
+      <p class="mun-ask">(PP) Warm-Up: Parliamentary Procedure</p><p class="soft mun-tip">Tap a blank, then tap a word from the word bank. There are more words than blanks!</p>
+      <ol class="mun-qs">${MUN_SHEET.map((q, qi) => `<li>${esc(q.t).replace(/\{(\d)\}/g, (_, ai) => { const k = blanks.findIndex(x => x.qi === qi && x.ai === +ai), v = fill[k]; return `<button type="button" class="mun-blank${k === cur && !done ? " cur" : ""}${v ? " full" : ""}${checked && v === blanks[k].a ? " ok" : ""}${checked && v !== blanks[k].a ? " bad" : ""}" data-bl="${k}">${v ? esc(v) : "________"}</button>`; })}</li>`).join("")}</ol>
+      <h3 class="mun-h">WORD BANK</h3><div class="mun-bank">${MUN_BANK.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="mun-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${used ? "☑" : "☐"} ${esc(w)}</button>`; }).join("")}</div>
+      <div class="qz-fb${checked ? (done ? " good" : " bad") : ""}" id="mun-fb" aria-live="polite">${done ? `<b>✅ All ${N} right!</b> You're ready for committee.` : checked ? `<b>❌ ${right} of ${N} right.</b> Fix the red blanks, then check again.<ul class="mun-why">${wrong.map(x => { const W = MUN_WORDS.find(y => y[0] === x.a); return `<li><b>${x.v ? `Not “${esc(x.v)}”.` : "Still empty."}</b> Hint: ${esc(W ? W[1] : "")}</li>`; }).join("")}</ul>` : ""}</div>
+      ${done ? `<button class="btn go qz-next" id="mun-nx" type="button">See my score ➜</button>` : `<div class="mt-acts"><button class="btn go" id="mun-check" type="button"${filled ? "" : " disabled"}>✔ Check my answers</button><button class="btn" id="mun-clear" type="button">🔄 Start over</button></div>`}</div>`);
+    $app.querySelectorAll("[data-bl]").forEach(b => b.addEventListener("click", () => { if (done) return; cur = +b.dataset.bl; checked = false; draw(); }));
+    $app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
+      const w = b.dataset.w; Object.keys(fill).forEach(k => { if (fill[k] === w) delete fill[k]; }); fill[cur] = w; checked = false; tone([440 + Object.keys(fill).length * 25], .05, "triangle", .05);
+      const next = blanks.findIndex((_, k) => k > cur && !fill[k]); cur = next >= 0 ? next : blanks.findIndex((_, k) => !fill[k]); if (cur < 0) cur = 0; draw();
+    }));
+    document.getElementById("mun-check")?.addEventListener("click", () => {
+      checked = true; const r = blanks.filter((x, k) => fill[k] === x.a).length; if (first == null) first = Math.round(r / N * 100);
+      if (r === N) { tone([523, 659, 784, 1047], .1, "triangle", .07); kqBurst(18, ["📝", "🕊️", "⭐"]); } else tone([220, 175], .14, "sawtooth", .05);
+      draw(); document.getElementById("mun-fb")?.scrollIntoView({ block: "nearest" });
+    });
+    document.getElementById("mun-clear")?.addEventListener("click", () => { Object.keys(fill).forEach(k => delete fill[k]); cur = 0; checked = false; draw(); });
+    document.getElementById("mun-nx")?.addEventListener("click", () => munResults("sheet", first, "📝", first === 100 ? "🕊️ Perfect the first time!" : first >= 90 ? "📜 Great work, delegate!" : first >= 75 ? "So close! One more try!" : "Keep practicing: you'll get it!"));
+  };
+  draw();
+}
+/* 📖 word bank */
+function munWords() {
+  const card = ([w, d, ex, e], sheet) => `<div class="mun-wc"><div class="mun-wtop"><i aria-hidden="true">${e}</i><b>${esc(w)}</b>${sheet ? `<em>${MUN_SHEET.some(q => q.a.includes(w)) ? "📝 a sheet answer" : "📝 in the word bank"}</em>` : ""}<button class="chip mini" type="button" data-say="${esc(w + ". " + d)}" aria-label="Read it to me">🔊</button></div><p>${esc(d)}</p><p class="mun-ex">${esc(ex)}</p></div>`;
+  munScreen("words", `<b>📖 ${MUN_WORDS.length + MUN_MORE.length} words</b>`, `<input class="pic-search" id="mun-q" type="search" placeholder="🔎 Search the words" autocomplete="off" aria-label="Search the words">
+    <h3 class="mun-h">📝 From your warm-up sheet (${MUN_WORDS.length})</h3><div class="mun-wgrid">${MUN_WORDS.map(w => card(w, true)).join("")}</div>
+    <h3 class="mun-h">➕ More Model UN words (${MUN_MORE.length})</h3><div class="mun-wgrid">${MUN_MORE.map(w => card(w, false)).join("")}</div>
+    <button class="btn go" type="button" id="mun-toquiz">🔨 Quiz me on these</button>`);
+  $app.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => svSay(b.dataset.say)));
+  document.getElementById("mun-q").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); $app.querySelectorAll(".mun-wc").forEach(c => { c.hidden = !!q && !c.textContent.toLowerCase().includes(q); }); });
+  document.getElementById("mun-toquiz").addEventListener("click", munQuiz);
+}
+/* 🏛️ the practice committee: 14 moments from a real session. The best answer is worth 2 stars, a close one 1. */
+function munSim() {
+  let i = 0, stars = 0, streak = 0, picked = null; const max = MUN_SIM.length * 2, order = MUN_SIM.map(s => shuffle(s[2].map((_, k) => k)));
+  const draw = () => {
+    if (i >= MUN_SIM.length) {
+      const pct = Math.round(stars / max * 100), aw = pct >= 90 ? ["🏆", "Best Delegate"] : pct >= 75 ? ["🥇", "Outstanding Delegate"] : pct >= 60 ? ["🎖️", "Honorable Mention"] : pct >= 40 ? ["👏", "Verbal Commendation"] : ["📚", "Keep practicing"];
+      return munResults("sim", pct, aw[0], `${aw[1]}! The ocean plastic resolution passed: 22 in favor, 4 against, 4 abstaining.`);
+    }
+    const [scene, chair, opts] = MUN_SIM[i], o = picked != null ? opts[picked] : null;
+    munScreen("sim", `<b>🏛️ ${i + 1} / ${MUN_SIM.length}</b><b>⭐ ${stars}</b><b>🔥 ${streak}</b>`, `<div class="qz-prog"><i style="width:${i / MUN_SIM.length * 100}%"></i></div>
+      <div class="mun-play"><div class="mun-scene"><span class="mun-placard">🪧 ${esc(munGet().country.toUpperCase())}</span><p>${esc(scene)}</p></div>
+      <p class="mun-ask">🎙️ ${esc(chair)}</p>
+      <div class="mun-opts">${order[i].map(k => `<button class="mun-opt${o ? (opts[k][1] === 2 ? " right" : k === picked ? (opts[k][1] ? " close" : " wrong") : "") : ""}" type="button" data-o="${k}"${o ? " disabled" : ""}>${esc(opts[k][0])}</button>`).join("")}</div>
+      <div class="qz-fb${o ? (o[1] === 2 ? " good" : o[1] ? " mun-close" : " bad") : ""}" id="mun-fb" aria-live="polite">${o ? `<b>${o[1] === 2 ? "✅ " + rPick(["Well done, delegate!", "Perfect procedure!", "The Chair approves!", "Great diplomacy!"]) + " ⭐⭐" : o[1] ? "⭐ Close!" : "❌ Not quite."}</b> ${esc(o[2])}${o[1] < 2 ? `<br><small>Best: ${esc(opts.filter(x => x[1] === 2).map(x => x[0]).join(" or "))}</small>` : ""}` : ""}</div>
+      ${o ? `<button class="btn go qz-next" id="mun-nx" type="button">${i + 1 < MUN_SIM.length ? "Next ➜" : "See my award ➜"}</button>` : ""}</div>`);
+    $app.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      if (picked != null) return; picked = +b.dataset.o; const s = MUN_SIM[i][2][picked][1]; stars += s;
+      if (s === 2) { streak++; tone([523, 659, 784], .08, "triangle", .07); if (streak % 5 === 0) kqBurst(20, ["🕊️", "📜", "🌍", "⭐"]); } else { streak = 0; tone(s ? [392, 330] : [220, 175], .14, s ? "triangle" : "sawtooth", .05); }
+      draw(); const nx = document.getElementById("mun-nx"); nx?.focus({ preventScroll: true }); document.getElementById("mun-fb")?.scrollIntoView({ block: "nearest" });
+    }));
+    document.getElementById("mun-nx")?.addEventListener("click", () => { i++; picked = null; draw(); window.scrollTo({ top: 0 }); });
+  };
+  draw();
+}
+/* 🌍 about the UN */
+function munFacts() {
+  munScreen("facts", "", `<p class="soft mun-tip">Facts checked online in December 2026 from the United Nations, UN News and Japan's Ministry of Foreign Affairs.</p>
+    <div class="mun-fgrid">${MUN_FACTS.map(([e, t, x]) => `<div class="mun-fact"><b><i aria-hidden="true">${e}</i> ${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>
+    <h3 class="mun-h">🎯 The 17 Global Goals (2015 to 2030)</h3><ol class="mun-sdg">${MUN_SDG.map(([e, n], k) => `<li style="--h:${k * 21}"><b>${k + 1}</b><i aria-hidden="true">${e}</i><span>${esc(n)}</span></li>`).join("")}</ol>
+    <h3 class="mun-h">🗾 Japan and the UN</h3><ul class="mun-japan">${MUN_JAPAN.map(([e, x]) => `<li><i aria-hidden="true">${e}</i>${esc(x)}</li>`).join("")}</ul>
+    <button class="btn go" type="button" id="mun-fq">🔨 Quiz me</button>`);
+  document.getElementById("mun-fq").addEventListener("click", munQuiz);
+}
+/* 🎯 quiz */
+function munQuizQs() {
+  const qs = [];
+  MUN_SHEET.forEach(q => q.a.forEach((a, ai) => { const text = q.t.replace(/\{(\d)\}/g, (_, k) => +k === ai ? "_____" : q.a[+k]); qs.push([`Fill in the blank: ${text}`, [a, ...shuffle(MUN_BANK.filter(w => !q.a.includes(w))).slice(0, 3)], `${a}: ${(MUN_WORDS.find(w => w[0] === a) || [, ""])[1]}`]); }));
+  [...MUN_WORDS, ...MUN_MORE].forEach(([w, d]) => qs.push([`Which Model UN word means: ${d}`, [w, ...shuffle([...MUN_WORDS, ...MUN_MORE].map(x => x[0]).filter(x => x !== w)).slice(0, 3)], `${w}: ${d}`]));
+  [["How many member states are in the United Nations?", ["193", "50", "100", "250"], "193 member states, plus 2 observer states (the Holy See and the State of Palestine)."],
+   ["When did the UN start?", ["October 24, 1945", "July 4, 1776", "December 18, 1956", "January 1, 2000"], "October 24, 1945, right after World War II. October 24 is United Nations Day."],
+   ["Which five countries have the veto?", ["China, France, Russia, the UK and the US", "Japan, Germany, India, Brazil and Italy", "Canada, Mexico, Japan, China and Russia", "Every country on the Security Council"], "The five permanent members of the Security Council have the veto."],
+   ["How many yes votes does a Security Council resolution need (with no veto)?", ["9", "5", "15", "8"], "9 of the 15 members must vote yes, and no permanent member can vote no."],
+   ["When did Japan join the UN?", ["December 18, 1956", "October 24, 1945", "June 26, 1945", "1972"], "Japan became the UN's 80th member on December 18, 1956."],
+   ["How many times has Japan been elected to the Security Council?", ["12, more than any other country", "Never", "Once", "It's a permanent member"], "Japan has served 12 terms, the most of any country. Its latest was 2023 to 2024."],
+   ["Who has been Secretary-General since 2017?", ["António Guterres", "Ban Ki-moon", "Kofi Annan", "Eleanor Roosevelt"], "António Guterres of Portugal. His term ends December 31, 2026."],
+   ["Where is the UN's headquarters?", ["New York City", "Tokyo", "Paris", "Geneva"], "New York City, with big offices in Geneva, Vienna and Nairobi too."],
+   ["How many official languages does the UN have?", ["6", "2", "1", "193"], "Arabic, Chinese, English, French, Russian and Spanish."],
+   ["What do the olive branches on the UN flag stand for?", ["Peace", "Food", "Money", "Farming"], "Olive branches are a symbol of peace."],
+   ["How many Sustainable Development Goals are there?", ["17", "10", "5", "193"], "17 Global Goals, agreed in 2015, to reach by 2030."],
+   ["Which UN agency helps children?", ["UNICEF", "WHO", "UNESCO", "UNHCR"], "UNICEF helps children. WHO is health, UNESCO is education and culture, and UNHCR helps refugees."],
+   ["Where is the International Court of Justice?", ["The Hague, Netherlands", "New York", "Tokyo", "Rome"], "The “World Court” is in The Hague, with 15 judges."],
+   ["Which country pays the third-biggest share of the UN budget?", ["Japan", "France", "Brazil", "Canada"], "Japan: 6.93% for 2025 to 2027, after the United States and China."],
+   ["Who led the committee that wrote the Universal Declaration of Human Rights?", ["Eleanor Roosevelt", "Abraham Lincoln", "António Guterres", "Queen Victoria"], "Eleanor Roosevelt. It was adopted on December 10, 1948."],
+   ["What are UN peacekeepers nicknamed?", ["The Blue Helmets", "The Red Coats", "The Green Team", "The Gold Guards"], "They wear blue helmets, and they won the Nobel Peace Prize in 1988."]].forEach(q => qs.push(q));
+  return qs;
+}
+function munQuiz() {
+  qzPlay({ id: "un", label: "🕊️ United Nations · 🔨 Gavel Quiz", title: "Gavel Quiz", ic: "🔨", colors: ["#5b92e5", "#1f4e8c"], qs: munQuizQs(), n: 12, home: () => startUN() });
+}
+/* 🎤 the opening speech builder, with a practice timer */
+const MUN_POS = { supports: "strongly supports action to", worried: "is deeply concerned about the need to", leader: "is proud to be a leader in efforts to", partner: "is ready to work with every member state to" };
+function munSpeech() {
+  const S = munGet();
+  const D = { country: S.country, topic: "protect the ocean from plastic pollution", pos: "supports", fact: "Japan led the Osaka Blue Ocean Vision, a goal to stop adding new plastic pollution to the ocean by 2050.", sol: "every member state set goals to cut single-use plastic and help developing countries build recycling systems", yield: "the Chair", ...(S.draft || {}) };
+  const speech = d => `Honorable Chair, distinguished delegates: the delegation of ${d.country} is honored to speak today. ${d.country} ${MUN_POS[d.pos]} ${d.topic.replace(/[.!]+$/, "")}. ${d.fact.trim() ? d.fact.trim().replace(/([^.!?])$/, "$1.") + " " : ""}That is why ${d.country} proposes that ${d.sol.replace(/[.!]+$/, "")}. We look forward to working with all delegations to find solutions that help everyone. ${d.country} yields its remaining time to ${d.yield}.`;
+  munScreen("speech", "", `<div class="mun-play mun-sp">
+    <p class="soft mun-tip">An opening speech is what you say when your country is called from the Speakers List. Fill in the parts, and the speech builds itself. Most opening speeches are 60 to 90 seconds.</p>
+    <form class="ph-form" id="mun-spf" autocomplete="off">
+      <label>🏳️ Your country<input id="mun-c" maxlength="60" value="${esc(D.country)}"></label>
+      <label>📌 The topic (what should the world do?)<input id="mun-t" maxlength="160" value="${esc(D.topic)}"></label>
+      <label>🧭 Your country's position<select id="mun-p">${Object.entries(MUN_POS).map(([k, v]) => `<option value="${k}"${D.pos === k ? " selected" : ""}>${D.country} ${v}…</option>`).join("")}</select></label>
+      <label>📊 A fact that backs you up<textarea id="mun-f" maxlength="300" rows="3">${esc(D.fact)}</textarea></label>
+      <label>💡 Your solution (“${esc(D.country)} proposes that…”)<textarea id="mun-s" maxlength="300" rows="3">${esc(D.sol)}</textarea></label>
+      <label>🎁 Yield your leftover time to<select id="mun-y">${["the Chair", "questions", "the delegate of Australia"].map(y => `<option${D.yield === y ? " selected" : ""}>${y}</option>`).join("")}</select></label>
+    </form>
+    <div class="mun-speech" id="mun-out"></div><p class="soft" id="mun-len"></p>
+    <div class="mt-acts"><button class="btn go" id="mun-practice" type="button">⏱️ Practice with a 60-second timer</button><button class="btn" id="mun-read" type="button">🔊 Read it to me</button><button class="btn" id="mun-copy" type="button">📋 Copy</button>${munCan() ? `<button class="btn" id="mun-save" type="button">💾 Save</button>` : ""}</div>
+    <div class="mun-timer" id="mun-timer" hidden></div>
+    ${S.speeches.length ? `<h3 class="mun-h">💾 Saved speeches</h3><div class="mun-saved">${S.speeches.map((x, k) => `<div class="mun-wc"><div class="mun-wtop"><b>${esc(x.country)}: ${esc(x.topic)}</b><button class="chip mini" type="button" data-del="${k}">🗑️</button></div><p>${esc(x.text)}</p></div>`).join("")}</div>` : ""}</div>`);
+  const $ = id => document.getElementById("mun-" + id), read = () => ({ country: $("c").value.trim() || "Japan", topic: $("t").value.trim() || "solve this problem", pos: $("p").value, fact: $("f").value, sol: $("s").value.trim() || "we work together", yield: $("y").value });
+  let saveT = 0;
+  const update = () => { const d = read(), t = speech(d), w = t.split(/\s+/).length; $("out").textContent = t; $("len").textContent = `${w} words · about ${Math.round(w / 2.2)} seconds out loud`; clearTimeout(saveT); saveT = setTimeout(() => { const S2 = munGet(); S2.draft = d; S2.country = d.country; munSave(S2); }, 600); };
+  $("spf").addEventListener("input", update); $("spf").addEventListener("change", update); update();
+  $("read").addEventListener("click", () => svSay($("out").textContent));
+  $("copy").addEventListener("click", () => phCopy($("out").textContent));
+  $("save")?.addEventListener("click", () => { const d = read(), S2 = munGet(); S2.speeches.unshift({ country: d.country, topic: d.topic, text: speech(d), at: Date.now() }); S2.speeches = S2.speeches.slice(0, 50); munSave(S2); toast("💾 Speech saved!"); munSpeech(); });
+  $app.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", e => { const btn = e.currentTarget; if (!btn.dataset.sure) { btn.dataset.sure = 1; btn.textContent = "Sure?"; return; } const S2 = munGet(); S2.speeches.splice(+btn.dataset.del, 1); munSave(S2); munSpeech(); }));
+  $("practice").addEventListener("click", () => {
+    const box = $("timer"); let left = 60; box.hidden = false;
+    const tick = () => { if (!document.getElementById("mun-timer")) return; box.innerHTML = left > 0 ? `<b>${left}</b><span>seconds left. Speak clearly, and look up at the committee!</span>` : `<b>⏰</b><span>Time! The Chair taps the gavel. Did you finish and yield?</span>`; box.classList.toggle("low", left <= 10); if (left-- > 0) naTimer(setTimeout(tick, 1000)); else tone?.([520, 390], .2, "triangle", .08); };
+    tick();
+  });
+}
+NEW_APPS.push({ id: "un", emoji: "🕊️", name: "United Nations", desc: "Model UN practice from the Parliamentary Procedure warm-up sheet: fill in the word bank, learn the words, be the delegate of Japan in a practice committee, learn real UN facts, take the Gavel Quiz, and build your opening speech.", added: "2026-12-03", start: () => startUN(), kw: "united nations|model un|model united nations|parliamentary procedure|security council|general assembly|secretary.general|moderated caucus|unmoderated caucus|rapporteur" });
 // 👤 opening any App-App app picks that app's player list (see Profiles)
 NEW_APPS.forEach(a => { const go = a.start; a.start = () => { PROF_GAME = a.id; PROF_RESTART = () => a.start(); go(); profChip(); }; });
 
