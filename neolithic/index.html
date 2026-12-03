@@ -333,6 +333,7 @@
   .ai-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 10px 0; } .ai-form label { min-width: 0; } .ai-form select, .ai-form input { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; } .ai-form label, .ai-plabel { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
   .ai-form input, .ai-form select, #ai-prompt { font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #1b1640; color: var(--ink); } #ai-prompt { resize: vertical; }
   .ai-score { display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; } .ai-meter { flex: 1 1 140px; height: 14px; border-radius: 999px; background: var(--panel-2); overflow: hidden; } .ai-meter i { display: block; height: 100%; width: 0; transition: width .3s, background .3s; } .ai-score b { font-size: 1.3rem; } .ai-score span { flex-basis: 100%; color: var(--ink-soft); }
+  .ai-steps { margin: 4px 0; padding-left: 1.4em; display: grid; gap: 6px; line-height: 1.45; } .ai-steps a { color: var(--gold); font-weight: 700; }
   .ai-ans { white-space: pre-wrap; margin: 10px 0; padding: 12px; border-radius: 14px; background: #f7f4ff; color: #1a1240; line-height: 1.5; }
 
   .na-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; } .na-tab { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; } .na-tab.on { background: var(--gold); color: #1a1240; border-color: var(--gold); }
@@ -2315,86 +2316,43 @@
   .wr-card { position: relative; display: grid; gap: 3px; justify-items: start; padding: 12px; border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--qa) 26%, transparent), var(--panel-2) 70%); border: 2px solid color-mix(in srgb, var(--qa) 45%, transparent); line-height: 1.3; }
   .wr-e { font-size: 2.2rem; } .wr-rec { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--gold); } .wr-who { font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
   .wr-num { font-weight: 900; background: linear-gradient(90deg, var(--qa), var(--qb)); color: #2a1500; border-radius: 8px; padding: 2px 8px; } .wr-more { color: var(--ink-soft); }
-  /* 💧 Water Mission: its own ocean look (a water tank, a river of stops, drops instead of stars) */
-  .wm { display: flex; flex-direction: column; gap: 12px; min-width: 0; --c: #0ea5e9; }
-  .wm-top2 { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 18px 18px 38px; border-radius: 26px; color: #fff; background: linear-gradient(160deg, #22d3ee, #0284c7 55%, #075985); }
-  .wm-top2::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 22px; background: var(--panel); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M0 12 Q15 0 30 12 T60 12 T90 12 T120 12 V22 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 22px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M0 12 Q15 0 30 12 T60 12 T90 12 T120 12 V22 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 22px; }
-  .wm-bubbles { position: absolute; inset: 0; pointer-events: none; } .wm-bubbles i { position: absolute; left: var(--x); bottom: -16px; width: var(--z); height: var(--z); border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: rgba(255,255,255,.12); animation: wmBub 4s ease-in infinite; animation-delay: calc(var(--d) * -1); }
-  @keyframes wmBub { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-190px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .wm-bubbles i { animation: none; opacity: .5; bottom: calc(var(--d) * 30px); } }
-  .wm-tank { position: relative; z-index: 1; flex: none; width: 78px; height: 100px; border-radius: 16px 16px 26px 26px; border: 4px solid #e0f2fe; background: rgba(255,255,255,.16); overflow: hidden; display: grid; place-content: center; text-align: center; box-shadow: 0 6px 14px rgba(0,0,0,.3); }
-  .wm-tank-fill { position: absolute; left: 0; right: 0; bottom: 0; height: var(--f); min-height: 6px; background: linear-gradient(180deg, #7dd3fc, #0369a1); transition: height .6s; }
-  .wm-tank-fill::before { content: ""; position: absolute; left: -10%; right: -10%; top: -6px; height: 12px; border-radius: 50%; background: #bae6fd; opacity: .85; }
-  .wm-tank b { position: relative; font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; text-shadow: 0 2px 3px rgba(0,0,0,.45); } .wm-tank small { position: relative; font-weight: 800; font-size: .72rem; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
-  .wm-hello { position: relative; z-index: 1; min-width: 0; } .wm-hello h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 7vw, 2.2rem); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-  .wm-hello p { margin: 2px 0 4px; font-weight: 700; } .wm-hello small { display: block; opacity: .95; line-height: 1.35; }
-  .wm-fact { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 999px 22px 22px 999px; background: color-mix(in srgb, #22d3ee 14%, var(--panel-2)); } .wm-fact > span { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fde68a; font-size: 1.4rem; }
-  .wm-fact b { display: block; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; color: #67e8f9; } .wm-fact small { display: block; line-height: 1.4; font-size: .95rem; }
-  .wm-river { position: relative; display: grid; gap: 14px; padding: 4px 0; }
-  .wm-river::before { content: ""; position: absolute; left: 25px; top: 14px; bottom: 14px; width: 14px; border-radius: 99px; background: repeating-linear-gradient(180deg, #38bdf8 0 18px, #0ea5e9 18px 36px); box-shadow: 0 0 14px rgba(14,165,233,.45); }
-  .wm-stop { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .wm-ring { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-size: 1.85rem; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), transparent 42%), var(--c); border: 4px solid #e0f2fe; box-shadow: 0 4px 10px rgba(0,0,0,.35); transition: transform .15s; }
-  .wm-stop:hover .wm-ring, .wm-stop:focus-visible .wm-ring { transform: scale(1.08) rotate(-8deg); }
-  .wm-sc { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 10px 14px; border-radius: 20px; background: var(--panel-2); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 70%, transparent); }
-  .wm-sc b { font-family: var(--display); font-weight: 400; font-size: 1.12rem; } .wm-sc small { color: var(--ink-soft); line-height: 1.35; } .wm-sc em { font-style: normal; font-weight: 800; font-size: .85rem; color: #67e8f9; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-  .wm-dr { display: inline-flex; gap: 6px; align-items: center; } .wm-d { display: inline-block; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); border: 2px solid #38bdf8; background: transparent; } .wm-d.on { background: linear-gradient(135deg, #7dd3fc, #0284c7); border-color: #e0f2fe; }
-  .wm-guide { border-radius: 18px; padding: 12px 14px; background: color-mix(in srgb, #0ea5e9 10%, var(--panel-2)); } .wm-guide summary { font-weight: 800; cursor: pointer; } .wm-guide p { line-height: 1.5; }
-  .wm-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 999px; color: #fff; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, #082f49)); box-shadow: 0 4px 12px rgba(0,0,0,.25); flex-wrap: wrap; }
-  .wm-back { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #e0f2fe; background: rgba(255,255,255,.18); color: #fff; font-size: 1.1rem; cursor: pointer; } .wm-back:hover { background: rgba(255,255,255,.32); }
-  .wm-bar-ic { font-size: 1.5rem; } .wm-bar > b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; flex: 1; min-width: 8ch; }
-  .wm-bar-hud { display: flex; gap: 6px; flex-wrap: wrap; } .wm-bar-hud b { background: rgba(0,0,0,.25); border-radius: 99px; padding: 3px 10px; font-size: .88rem; }
-  .wm-prog { height: 14px; border-radius: 99px; background: color-mix(in srgb, #0ea5e9 14%, var(--panel-2)); overflow: hidden; } .wm-prog i { display: block; height: 100%; border-radius: 99px; background: repeating-linear-gradient(-45deg, #38bdf8 0 10px, #0ea5e9 10px 20px); transition: width .4s; }
-  .wm-play { min-width: 0; padding: 16px; border-radius: 26px; text-align: center; background: linear-gradient(180deg, var(--panel-2), color-mix(in srgb, #0ea5e9 16%, var(--panel-2))); box-shadow: inset 0 -6px 0 color-mix(in srgb, #0ea5e9 35%, transparent); }
-  .wm-ask { font-weight: 800; font-size: 1.1rem; margin: 10px 0; line-height: 1.4; } .wm-tip { margin: 0 0 8px; }
-  .wm-pages { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-  .wm-pg { font: inherit; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 0; background: color-mix(in srgb, #0ea5e9 16%, var(--panel-2)); color: var(--ink); cursor: pointer; } .wm-pg.on { background: #0ea5e9; color: #fff; box-shadow: 0 0 0 3px #e0f2fe inset; } .wm-pg small { font-weight: 700; opacity: .85; }
-  .wm-sheet { text-align: left; } .wm-sheet .wm-ask, .wm-sheet .wm-tip { text-align: center; }
-  .wm-lines p { margin: 0 0 10px; line-height: 2.05; }
-  .wm-blank { font: inherit; font-weight: 800; min-width: 6ch; padding: 0 10px; margin: 0 2px; border: 2px dashed #38bdf8; border-radius: 999px; background: color-mix(in srgb, #0ea5e9 10%, transparent); color: var(--ink); cursor: pointer; line-height: 1.45; }
-  .wm-blank.full { border-style: solid; color: #7dd3fc; } .wm-blank.given { color: #c4b5fd; border-color: #a78bfa; } .wm-blank.cur { outline: 3px solid var(--gold); outline-offset: 1px; }
-  .wm-blank.ok { border-color: #34c26a; background: rgba(52,194,106,.22); color: var(--ink); } .wm-blank.bad { border-color: #ef4b5c; background: rgba(239,75,92,.2); color: var(--ink); }
-  .wm-h { margin: 12px 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: #67e8f9; } .wm-bankh { text-align: center; letter-spacing: 1px; }
-  .wm-bank { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
-  .wm-word { font: inherit; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 2px solid transparent; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 45%), color-mix(in srgb, #0ea5e9 30%, var(--panel)); color: var(--ink); cursor: pointer; transition: transform .1s; }
-  .wm-word:hover:not(:disabled) { transform: translateY(-2px) scale(1.04); border-color: #e0f2fe; } .wm-word.used { opacity: .4; text-decoration: line-through; } .wm-word:disabled { cursor: default; }
-  .wm-why { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; text-align: left; }
-  .qz-fb.wm-close { display: block; background: rgba(255,159,28,.16); border: 2px solid #ff9f1c; }
-  .wm-pic { position: relative; max-width: 560px; margin: 0 auto 10px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.3); border: 4px solid #e0f2fe; } .wm-scene { display: block; width: 100%; height: auto; }
-  .wm-spot { position: absolute; transform: translate(-50%, -50%); width: clamp(24px, 7vw, 30px); height: clamp(24px, 7vw, 30px); border-radius: 50%; border: 3px solid #fff; background: #0c4a6e; color: #fff; font: 800 .9rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.45); padding: 0; }
-  .wm-spot.full { background: #0ea5e9; } .wm-spot.cur { outline: 3px solid var(--gold); outline-offset: 2px; } .wm-spot.ok { background: #2f9e44; } .wm-spot.bad { background: #e03131; }
-  .wm-slist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; text-align: left; }
-  .wm-srow { display: flex; align-items: center; gap: 8px; font: inherit; padding: 6px 10px 6px 6px; border-radius: 999px; border: 2px solid transparent; background: var(--panel); color: var(--ink); cursor: pointer; text-align: left; }
-  .wm-srow b { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: #0c4a6e; color: #fff; font-size: .8rem; } .wm-srow span { font-weight: 700; } .wm-srow:not(.full) span { color: var(--ink-soft); font-weight: 400; font-style: italic; }
-  .wm-srow.cur { border-color: var(--gold); } .wm-srow.ok { border-color: #34c26a; } .wm-srow.bad { border-color: #ef4b5c; }
-  .wm-trail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; font-size: 1.3rem; } .wm-trail i { font-style: normal; font-size: .8rem; color: var(--ink-soft); } .wm-trail-end { margin: 6px 0; }
-  .wm-place { display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px 16px 12px 12px; border-radius: 999px 24px 24px 999px; color: #fff; background: linear-gradient(120deg, var(--c), #075985); box-shadow: 0 6px 16px rgba(0,0,0,.28); animation: kqPopIn .35s; }
-  .wm-pe { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.2); border: 3px solid #e0f2fe; font-size: 2rem; } .wm-place b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.2rem; } .wm-place small { display: block; opacity: .92; font-weight: 700; }
-  .wm-say { text-align: left; line-height: 1.5; margin: 12px 0 0; font-style: italic; }
-  .wm-opts { display: grid; gap: 8px; } @media (min-width: 620px) { .wm-opts { grid-template-columns: 1fr 1fr; } }
-  .wm-opt { position: relative; border: 2px solid transparent; border-radius: 22px; padding: 12px 14px 12px 40px; font: inherit; font-weight: 700; color: inherit; cursor: pointer; background: var(--panel); text-align: left; line-height: 1.35; transition: transform .1s; }
-  .wm-opt::before { content: ""; position: absolute; left: 15px; top: 50%; width: 11px; height: 11px; margin-top: -7px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background: #38bdf8; }
-  .wm-opt:hover:not(:disabled) { transform: translateX(3px); border-color: #7dd3fc; } .wm-opt:disabled { cursor: default; }
-  .wm-opt.right { border-color: #34c26a; background: color-mix(in srgb, #34c26a 18%, var(--panel)); } .wm-opt.right::before { background: #34c26a; } .wm-opt.close { border-color: #ff9f1c; } .wm-opt.close::before { background: #ff9f1c; } .wm-opt.wrong { opacity: .45; } .wm-opt.wrong::before { background: #ef4b5c; }
-  .wm-mission { text-align: left; } .wm-mission .wm-ask { text-align: left; }
-  .wm-facts { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.45; }
-  .wm-link { margin: 10px 0 0; padding: 10px 12px; border-radius: 16px; border-left: 6px solid #22d3ee; background: color-mix(in srgb, #22d3ee 12%, var(--panel)); line-height: 1.45; }
-  .wm-hero2 { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 12px; border-radius: 20px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #713f12; box-shadow: 0 4px 10px rgba(0,0,0,.25); } .wm-hero2 > span { font-size: 1.8rem; } .wm-hero2 p { margin: 4px 0 0; line-height: 1.45; }
-  .wm-act { margin: 10px 0 12px; padding: 10px 12px; border-radius: 16px; background: rgba(52,194,106,.14); border-left: 6px solid #34c26a; line-height: 1.45; }
-  .wm-fp, .wm-pl { text-align: left; } .wm-fp .wm-ask, .wm-fp .wm-tip, .wm-pl .wm-ask, .wm-pl .wm-tip { text-align: center; }
-  .wm-sliders { display: grid; gap: 12px; } .wm-sl { display: grid; gap: 4px; font-weight: 700; } .wm-sl input { width: 100%; accent-color: #0ea5e9; }
-  .wm-sl select { font: inherit; padding: 8px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); max-width: 100%; }
-  .wm-total { display: grid; gap: 6px; margin-top: 14px; padding: 14px; border-radius: 22px; background: var(--panel); } .wm-total > b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: #67e8f9; } .wm-total small { color: var(--ink-soft); line-height: 1.4; }
-  .wm-bars { display: grid; gap: 6px; } .wm-bars div { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; font-size: .9rem; } .wm-bars i { grid-column: 1 / -1; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #0ea5e9 var(--w), color-mix(in srgb, var(--line) 60%, transparent) var(--w)); }
-  .wm-pledges { display: grid; gap: 6px; } .wm-pledge { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 18px; background: var(--panel); cursor: pointer; } .wm-pledge input { width: 20px; height: 20px; accent-color: #34c26a; flex: none; } .wm-pledge span { font-size: 1.3rem; } .wm-pledge b { font-weight: 700; line-height: 1.35; }
-  .wm-pledge:has(input:checked) { box-shadow: 0 0 0 2px #34c26a inset; }
-  .wm-fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
-  .wm-card { border-radius: 22px; padding: 12px 14px; background: var(--panel-2); box-shadow: inset 0 5px 0 #0ea5e9; text-align: left; } .wm-card[hidden] { display: none; }
-  .wm-card > b { display: flex; gap: 6px; align-items: center; font-family: var(--display); font-weight: 400; font-size: 1.15rem; } .wm-card > b i { font-style: normal; font-size: 1.4rem; } .wm-card p { margin: 6px 0; line-height: 1.45; } .wm-card small { color: var(--ink-soft); }
-  .wm-wtop { display: flex; align-items: center; gap: 8px; } .wm-wtop i { font-style: normal; font-size: 1.5rem; } .wm-wtop b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; } .wm-wtop .chip { margin-left: auto; }
-  .wm-res2 { display: grid; justify-items: center; gap: 6px; padding: 18px 14px; border-radius: 26px; text-align: center; background: linear-gradient(180deg, var(--panel-2), color-mix(in srgb, #0ea5e9 16%, var(--panel-2))); }
-  .wm-bigdrop { display: grid; place-items: center; width: 130px; height: 160px; clip-path: path('M65 0 C65 0 0 78 0 108 A65 52 0 0 0 130 108 C130 78 65 0 65 0 Z'); background: linear-gradient(to top, #0ea5e9 var(--f), color-mix(in srgb, #0ea5e9 22%, var(--panel)) var(--f)); }
-  .wm-bigdrop span { margin-top: 44px; font-family: var(--display); font-size: 2rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.65); }
-  .wm-res2 .wm-d { width: 22px; height: 22px; border-width: 3px; } .wm-res2 .wm-dr { gap: 14px; margin: 6px 0; } .wm-res2 > b { font-size: 1.15rem; }
+  /* 💧 Water Mission (shaped like 🤖 AI Studio: lessons and projects) */
+  .wm { display: flex; flex-direction: column; gap: 10px; min-width: 0; } .wm > h2 { margin: 0; } .wm h3 { margin: 6px 0; } .wm .aa-grid { margin: 0 0 6px; }
+  .wm-hud { margin: -4px 0 0; } .wm-hud b { font-weight: 700; } .wm-hud b + b::before { content: " · "; font-weight: 400; }
+  .wm-meter { flex: none; height: 12px; } .wm-meter i { background: var(--money); }
+  .wm-box { padding: 14px; border-radius: 16px; background: var(--panel-2); min-width: 0; }
+  .wm-card { cursor: default; } .wm-card:hover { transform: none; border-color: var(--line); } .wm-card[hidden] { display: none; } .wm-card span { line-height: 1.45; }
+  .wm-pages { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wm-pg { font: inherit; font-weight: 700; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); cursor: pointer; } .wm-pg.on { border-color: var(--gold); color: var(--gold); } .wm-pg small { color: var(--money); }
+  .wm-lines p { margin: 0 0 10px; line-height: 2; } .wm-h { margin: 12px 0 4px; font-size: 1rem; }
+  .wm-blank { font: inherit; font-weight: 800; min-width: 6ch; padding: 0 8px; margin: 0 2px; border: 0; border-bottom: 2px solid var(--ink-soft); border-radius: 6px 6px 0 0; background: rgba(255,255,255,.06); color: var(--ink); cursor: pointer; line-height: 1.5; }
+  .wm-blank.full { color: var(--gold); } .wm-blank.given { color: #c4b5fd; } .wm-blank.cur { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .wm-blank.ok { border-color: var(--money); background: rgba(66,227,146,.18); color: var(--ink); } .wm-blank.bad { border-color: var(--bad); background: rgba(255,96,112,.15); color: var(--ink); }
+  .wm-bank { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+  .wm-word { font: inherit; font-weight: 700; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; } .wm-word:hover:not(:disabled) { border-color: var(--gold); } .wm-word.used { opacity: .45; text-decoration: line-through; } .wm-word:disabled { cursor: default; }
+  .wm-why { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .wm .ai-opt { cursor: pointer; line-height: 1.4; } .wm .ai-opt:disabled { cursor: default; } .wm .ai-opt:hover:not(:disabled) { border-color: var(--gold); } .wm .ai-opt.bad { border-color: var(--bad); } .wm .ai-opt.close { border-color: var(--gold); }
+  .wm .cl-win, .wm .cl-try, .wm .cl-close { margin: 0; font-weight: 400; line-height: 1.45; } .cl-close { padding: 10px 12px; border-radius: 12px; background: rgba(255,190,11,.14); border: 1px solid var(--gold); }
+  .wm-pic { position: relative; max-width: 560px; margin: 0 auto 10px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); } .wm-scene { display: block; width: 100%; height: auto; }
+  .wm-spot { position: absolute; transform: translate(-50%, -50%); width: clamp(24px, 7vw, 30px); height: clamp(24px, 7vw, 30px); border-radius: 50%; border: 3px solid #fff; background: #1b1640; color: #fff; font: 800 .9rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.45); padding: 0; }
+  .wm-spot.full { background: #6c4ad6; } .wm-spot.cur { outline: 3px solid var(--gold); outline-offset: 2px; } .wm-spot.ok { background: #2f9e44; } .wm-spot.bad { background: #e03131; }
+  .wm-slist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; }
+  .wm-srow { display: flex; align-items: center; gap: 8px; font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; text-align: left; }
+  .wm-srow b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: #1b1640; color: #fff; font-size: .8rem; } .wm-srow span { font-weight: 700; } .wm-srow:not(.full) span { color: var(--ink-soft); font-weight: 400; font-style: italic; }
+  .wm-srow.cur { border-color: var(--gold); } .wm-srow.ok { border-color: var(--money); } .wm-srow.bad { border-color: var(--bad); }
+  .wm-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: 1.25rem; } .wm-trail i { font-style: normal; font-size: .8rem; color: var(--ink-soft); }
+  .wm-place { display: flex; align-items: center; gap: 12px; } .wm-place > span { font-size: 2.6rem; } .wm-place b { display: block; font-size: 1.15rem; } .wm-place small { color: var(--ink-soft); }
+  .wm-say { line-height: 1.5; font-style: italic; margin: 10px 0 0; }
+  .wm-facts { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.45; } .wm-link { margin: 10px 0 0; line-height: 1.45; }
+  .wm-kid { padding: 12px; border-radius: 14px; background: #f7f4ff; color: #1a1240; line-height: 1.5; } .wm-kid p { margin: 4px 0 0; }
+  .wm-act { padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--money); line-height: 1.45; }
+  .wm-sliders { display: grid; gap: 12px; } .wm-sl { display: grid; gap: 4px; font-weight: 700; } .wm-sl input { width: 100%; accent-color: var(--gold); }
+  .wm-sl select { font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #1b1640; color: var(--ink); max-width: 100%; }
+  .wm-total { margin-top: 12px; } .wm-total h3 { color: var(--money); }
+  .wm-bars { display: grid; gap: 8px; } .wm-bars div { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; font-size: .9rem; } .wm-bars .wm-meter { grid-column: 1 / -1; }
+  .wm-pledges { display: grid; gap: 6px; } .wm-pledge { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; } .wm-pledge input { width: 20px; height: 20px; accent-color: var(--money); flex: none; } .wm-pledge span { font-size: 1.3rem; } .wm-pledge b { font-weight: 700; line-height: 1.35; }
+  .wm-pledge:has(input:checked) { border-color: var(--money); }
+  .wm-done p { margin: .4em 0; }
   /* 🕊️ United Nations (built like 📕 Shelf Sorter, in UN blue) */
   .mun { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .mun-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 70px 14px 14px; margin: 6px 0 0; color: #fff; background: linear-gradient(180deg, #2f6db5, #173a66); box-shadow: inset 0 -8px 0 #0f2847; }
@@ -12979,7 +12937,7 @@ const AI_LESSONS = [
   { e: "🛡️", t: "The safety rules", p: ["1. Never share private info with an AI: your full name, address, school, phone number or passwords.", "2. AI can be wrong. Check important facts in a book, a trusted website, or with a grown-up.", "3. Use AI to help you learn and create, not to cheat. Your teacher wants YOUR thinking!", "4. Be kind, and ask a grown-up if anything seems weird or upsetting."] },
   { e: "🧾", t: "The Prompt Recipe", p: ["A prompt is what you tell the AI. Better prompts get better results! Use the recipe:", "🎯 WHAT to make (a story, a poem, a quiz, a game, a plan…)", "📌 ABOUT what (a dragon who's afraid of the dark)", "👥 FOR who (for a 10-year-old, for my little sister)", "🎨 STYLE (funny, spooky, exciting, like a pirate)", "📏 SIZE and FORMAT (5 sentences, 10 questions, a list, a table)", "Example: \"Write a funny 6-sentence story for a 10-year-old about a hippo who wants to be an astronaut.\""] },
   { e: "🔁", t: "Make it better: talk back!", p: ["The first answer is just a start. Great AI users keep improving it by asking for changes:", "\"Make it funnier.\" \"Make it shorter.\" \"Add a plot twist.\" \"Explain it like I'm 8.\" \"Give me 3 other ideas.\"", "This is called iterating, and it's what pros do!"] },
-  { e: "🎮", t: "Make a game with AI", p: ["AI can write code! Ask for a game as ONE HTML file, then paste it into the Code Lab playground to play it.", "Good game prompt: \"Make a simple HTML game in one file where you click a hippo to score points before a 30-second timer runs out. Use big colorful buttons.\"", "Then improve it: \"Add a high score.\" \"Make the hippo move faster each time.\" You're the game designer; AI is your helper. Try it in the Make a game project below!"] },
+  { e: "🎮", t: "Make a game with AI", p: ["AI can write code! Ask for a game as ONE HTML file, then paste it into the Code Lab playground to play it.", "Good game prompt: \"Make a simple HTML game in one file where you click a hippo to score points before a 30-second timer runs out. Use big colorful buttons.\"", "Then improve it: \"Add a high score.\" \"Make the hippo move faster each time.\" You're the game designer; AI is your helper. Try it in the Make a game project below, which uses Google Gemini, a free AI from Google!"] },
   { e: "📚", t: "AI as your study buddy", p: ["AI is great at explaining things. Try:", "\"Explain fractions to me using pizza.\"", "\"Quiz me with 5 questions about the water cycle, one at a time.\"", "\"I think the answer is 42 because…, is my thinking right?\"", "Asking AI to EXPLAIN (not just give answers) helps you actually learn."] },
   { e: "🎨", t: "Art and music ideas", p: ["Some AIs make pictures or music from words. The same recipe works:", "\"A cute cartoon hippo astronaut floating near Saturn, bright colors, children's book style.\"", "Even with a chat AI you can ask for ideas: \"Give me 5 ideas for a comic about a superhero cat.\" Then YOU draw it!"] }
 ];
@@ -13017,7 +12975,7 @@ function startAIStudio(view) {
       <h3>🛠️ Projects</h3><div class="aa-grid">
         <button class="aa-card" id="ai-build"><i>🧪</i><b>Prompt Builder</b><span>Build a great prompt step by step, see its score, and try it on a real AI.</span></button>
         <button class="aa-card" id="ai-quiz"><i>🏅</i><b>Better Prompt Challenge</b><span>Can you spot the better prompt? 6 rounds.</span></button>
-        <button class="aa-card" id="ai-game"><i>🎮</i><b>Make a game with AI</b><span>Describe a game, let AI write the code, then play it in the Code Lab!</span></button>
+        <button class="aa-card" id="ai-game"><i>🎮</i><b>Make a game with AI</b><span>Describe a game, let Google Gemini (a free AI) write the code, then play it in the Code Lab!</span></button>
       </div></div>`;
     document.getElementById("ai-back").addEventListener("click", startAppApp);
     $app.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => startAIStudio("l" + b.dataset.l)));
@@ -13048,7 +13006,7 @@ function startAIStudio(view) {
     const isGame = view === "game";
     $app.innerHTML = `<div class="panel aistudio"><div class="topline"><span class="label">🤖 AI Studio · ${isGame ? "Make a game with AI" : "Prompt Builder"}</span>${back}</div>
       <h2>${isGame ? "🎮 Make a game with AI" : "🧪 Prompt Builder"}</h2>
-      <p class="soft">${isGame ? "Describe your game. AI writes the code, and you play it in the Code Lab!" : "Fill in the recipe, or type your own prompt. Watch your score go up!"}</p>
+      <p class="soft">${isGame ? "Describe your game. Google Gemini, a free AI, writes the code, and you play it in the Code Lab!" : "Fill in the recipe, or type your own prompt. Watch your score go up!"}</p>
       ${isGame ? `<div class="ai-form">
         <label>🎮 What kind of game?<select id="g-kind"><option>a clicking game</option><option>a catching game where things fall from the sky</option><option>a dodging game with the arrow keys</option><option>a memory matching game</option><option>a quiz game</option><option>a maze game</option></select></label>
         <label>🦸 Who is the hero? <input id="g-hero" value="a hippo"></label>
@@ -13061,19 +13019,35 @@ function startAIStudio(view) {
         <label>📏 Size… <select id="b-size"><option>in 6 sentences</option><option>in 3 short paragraphs</option><option>as a numbered list</option><option>in under 100 words</option></select></label></div>`}
       <label class="ai-plabel">✏️ Your prompt (you can edit it!)<textarea id="ai-prompt" rows="4"></textarea></label>
       <div class="ai-score"><div class="ai-meter"><i id="ai-bar"></i></div><b id="ai-num">0</b><span id="ai-tips"></span></div>
-      <div class="row"><button class="btn go" id="ai-ask" hidden>✨ ${isGame ? "Make my game!" : "Try it on a real AI"}</button><button class="btn" id="ai-stop" hidden>⏹ Stop</button><button class="btn" id="ai-copy">📋 Copy prompt</button></div>
+      ${isGame ? `<div class="row"><button class="btn go" id="ai-gem">✨ Make it with Google Gemini (free)</button><button class="btn" id="ai-copy">📋 Copy prompt</button></div>
+      <ol class="ai-steps"><li>Press <b>Make it with Google Gemini</b>. Your prompt gets copied, and Gemini opens in a new tab. (If it doesn't open, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">tap here for Gemini</a>.)</li><li>Paste your prompt into Gemini (Ctrl+V, or press and hold on a phone) and send it.</li><li>Copy the code Gemini writes, come back here, and paste it below.</li></ol>
+      <p class="soft">Gemini is free, but it needs a Google account. Ask a grown-up if you need help signing in.</p>
+      <label class="ai-plabel">📥 Paste the code Gemini gave you<textarea id="ai-code" rows="5" placeholder="<!doctype html> …"></textarea></label>
+      <div class="row"><button class="btn gold" id="ai-play" disabled>▶ Play it in the Code Lab</button></div>` : `<div class="row"><button class="btn go" id="ai-ask" hidden>✨ Try it on a real AI</button><button class="btn" id="ai-stop" hidden>⏹ Stop</button><button class="btn" id="ai-copy">📋 Copy prompt</button></div>
       <p class="soft" id="ai-note">Checking if AI is available here…</p>
-      <div id="ai-ans" class="ai-ans" hidden></div>
-      ${isGame ? `<div class="row"><button class="btn gold" id="ai-play" hidden>▶ Play it in the Code Lab</button></div>` : ""}</div>`;
+      <div id="ai-ans" class="ai-ans" hidden></div>`}</div>`;
     const P = document.getElementById("ai-prompt"), val = id => document.getElementById(id)?.value || "";
-    const build = () => { P.value = isGame ? `Make ${val("g-kind")} as ONE complete HTML file (with the CSS and JavaScript inside it, no outside files or images). The hero is ${val("g-hero")}. To win you ${val("g-goal")}. Make it look like this: ${val("g-look")}. Keep it under 150 lines and make it work on a phone too.` : `Write a ${val("b-style")} ${val("b-what")} about ${val("b-about")} for ${val("b-for")}, ${val("b-size")}.`; grade(); };
+    const build = () => { P.value = isGame ? `Make ${val("g-kind")} as ONE complete HTML file (with the CSS and JavaScript inside it, no outside files or images). The hero is ${val("g-hero")}. To win you ${val("g-goal")}. Make it look like this: ${val("g-look")}. Keep it under 150 lines and make it work on a phone too. Reply with only the HTML code.` : `Write a ${val("b-style")} ${val("b-what")} about ${val("b-about")} for ${val("b-for")}, ${val("b-size")}.`; grade(); };
     const grade = () => { const { s, tips } = promptScore(P.value); document.getElementById("ai-bar").style.width = s + "%"; document.getElementById("ai-bar").style.background = s >= 80 ? "var(--money)" : s >= 50 ? "var(--gold)" : "var(--bad)"; document.getElementById("ai-num").textContent = s; document.getElementById("ai-tips").textContent = s >= 80 ? "🌟 Great prompt!" : "💡 " + tips[0]; };
     $app.querySelectorAll(".ai-form input, .ai-form select").forEach(x => x.addEventListener("input", build));
     P.addEventListener("input", grade); build();
     document.getElementById("ai-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(P.value); toast("📋 Copied!"); } catch (e) { P.select(); toast("Select the text and copy it."); } });
+    if (isGame) {   // 🎮 games are made with Google Gemini (free): copy the prompt, open Gemini, then paste the code back here
+      const code = document.getElementById("ai-code"), play = document.getElementById("ai-play");
+      const pick = () => { const t = code.value, m = t.match(/<!doctype html[\s\S]*<\/html>/i) || t.match(/```(?:html)?\s*([\s\S]*?)```/i); return (m ? (m[1] || m[0]) : t).trim(); };
+      code.addEventListener("input", () => { play.disabled = !/<[a-z!]/i.test(code.value); });
+      document.getElementById("ai-gem").addEventListener("click", () => {
+        let copied = false; try { P.select(); copied = document.execCommand("copy"); } catch (e) {}
+        try { navigator.clipboard?.writeText(P.value).catch(() => {}); } catch (e) {}
+        const w = window.open("https://gemini.google.com/app", "_blank", "noopener");
+        toast(copied ? "📋 Prompt copied! Paste it into Gemini." : "Select your prompt and copy it, then paste it into Gemini.");
+        if (!w && !copied) toast("Tap the Gemini link in step 1 to open it.");
+      });
+      play.addEventListener("click", () => { const g = pick(); if (!g) return; store.set("code_play", g); sfx.buy(); startCodeLab("play"); });
+    }
     const ask = document.getElementById("ai-ask"), stop = document.getElementById("ai-stop"), ans = document.getElementById("ai-ans"), note = document.getElementById("ai-note");
     let ctl, gameCode = "";
-    aiSample().then(sample => {
+    if (!isGame) aiSample().then(sample => {
       if (!sample) { note.textContent = "Real AI isn't available on this page right now, but you can copy your prompt and try it with a grown-up on an AI app."; return; }
       ask.hidden = false; note.textContent = isGame ? "AI will write the code. It can take up to a minute. The first time, you'll be asked to allow AI." : "The first time, you'll be asked to allow AI on this page.";
       ask.addEventListener("click", async () => {
@@ -13088,7 +13062,6 @@ function startAIStudio(view) {
       });
       stop.addEventListener("click", () => ctl?.abort());
     });
-    document.getElementById("ai-play")?.addEventListener("click", () => { store.set("code_play", gameCode); startCodeLab("play"); });
   }
   document.getElementById("ai-up")?.addEventListener("click", () => { hippoHush(); startAIStudio(); });
 }
@@ -35133,13 +35106,14 @@ function munSpeech() {
 NEW_APPS.push({ id: "un", emoji: "🕊️", name: "United Nations", desc: "Model UN practice from the Parliamentary Procedure warm-up sheet: fill in the word bank, learn the words, be the delegate of a different country every day in a practice committee, learn real UN facts, take the Gavel Quiz, and build your opening speech.", added: "2026-12-03", start: () => startUN(), kw: "united nations|model un|model united nations|parliamentary procedure|security council|general assembly|secretary.general|moderated caucus|unmoderated caucus|rapporteur" });
 /* ---------- 💧 Water Mission: the class notes "Earth's Water & the Water Cycle" (topic questions 1 to 5 and Sum It Up), plus real water problems
    in the world today and true stories of kids who did something about them (facts checked online in December 2026).
-   Its own look: a water tank that fills up as you earn drops (up to 3 in each scored mode), and the modes are stops along a river. */
+   Shaped like 🤖 AI Studio: 📘 lessons to read in order, then 🛠️ projects. Each scored project earns up to 3 drops (15 in all). */
 const WM_MODES = {
   sheet: ["📝", "Water Cycle Notes", "All 5 topic questions from your notes: fill in the blanks from the word bank", true],
   label: ["🗺️", "Label the Water Cycle", "Put every process and reservoir in the right spot on the picture", true],
   drop: ["💧", "A Drop's Journey", "Be a water drop! Pick the process that moves you around the world", true],
   missions: ["🌍", "World Water Missions", "Real water problems happening now, and the kids who took action", true],
   quiz: ["🎯", "Water Quiz", "Questions about the water cycle and the world's water", true],
+  ai: ["🤖", "Ask AI about water", "Build a great question about water, watch its score go up, then ask a real AI"],
   footprint: ["🚿", "My Water Footprint", "How much water do you use? Make a water-saving pledge"],
   news: ["🗞️", "Water in the News", "What's happening with the world's water right now"],
   words: ["📖", "Water Words", "Every vocab word from your notes, and more"]
@@ -35364,42 +35338,64 @@ const WM_QUIZ = [
   ["Which year was the International Year of Glaciers' Preservation?", ["2025", "1975", "2000", "2050"], "And March 21 is World Day for Glaciers."],
   ["About how much water can leaks waste in an average home?", ["About 180 gallons a week", "About 1 gallon a year", "None at all", "About 1 cup a month"], "That's why it's worth telling a grown-up about drips."]
 ];
-const WM_COLORS = { sheet: "#0284c7", label: "#0891b2", drop: "#0ea5e9", missions: "#059669", quiz: "#4f46e5", footprint: "#0d9488", news: "#2563eb", words: "#0369a1" };
-const WM_DAILY = ["Only about 2.5% of Earth's water is fresh, and most of that is frozen in glaciers and ice caps.", "71% of Earth's surface is covered by water.", "The water you drink has been around for millions of years. It might even be dinosaur pee!", "A drop can stay in the ocean for about 3,200 years, but only about 9 days in the air.", "Turning off the tap while you brush your teeth can save up to 8 gallons a day.", "When ocean water evaporates, the salt stays behind, so rain is freshwater.", "Plants give off water vapor from their leaves. That's transpiration!", "Warm air can hold about 7% more water vapor for every 1°C, so warmer storms can drop more rain.", "In 2018, people in Cape Town, South Africa, used only 50 liters of water a day each, and saved their city from running dry.", "Snow and ice can turn straight into water vapor without melting. That's sublimation!", "Aquifers are like underground sponges: water fills the tiny spaces in porous rock and soil.", "Leaks can waste about 180 gallons a week in an average home.", "Up to 60% of a grown-up's body is water."];
-const wmDay = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
-const wmDrops = n => `<span class="wm-dr" role="img" aria-label="${n} of 3 drops">${[0, 1, 2].map(i => `<i class="wm-d${i < n ? " on" : ""}"></i>`).join("")}</span>`;
+// 📘 lessons, shaped like 🤖 AI Studio's lessons: read them in order, each one gets a ✅
+const WM_LESSONS = [
+  { e: "💧", t: "Why water matters", p: ["The hydrosphere is all the water on, under and above Earth's surface: oceans, ice, groundwater, lakes, rivers, clouds and water vapor.", "Water is necessary for life. It carries nutrients to, from and within your cells, and plants need it for photosynthesis. Your notes say the human body is about 70% water. (Scientists say grown-ups are up to 60% water, and babies are about 75%.)", "Water affects climate and keeps Earth warm. Water vapor in the air traps thermal energy from the sun. That's part of the greenhouse effect.", "Water keeps Earth's temperature steady. The oceans hold lots of thermal energy, so air temperatures change gradually as the seasons change."] },
+  { e: "🌍", t: "Where Earth's water is", p: ["71% of Earth is covered by water, but only about 2.5% of all the water is freshwater. The rest is salty ocean water.", "Most of the freshwater is trapped in glaciers and ice caps, so people can't use it.", "Water comes in three states: solid ice (in ice caps near the poles and in glaciers), liquid water, and gas (water vapor in the air).", "Clouds are collections of tiny water droplets or ice crystals. Water beneath Earth's surface is called groundwater."] },
+  { e: "🔄", t: "How Earth recycles water", p: ["The water cycle is the continuous movement of water between land, ocean and air.", "Two main things drive it: the sun's energy, which makes water evaporate, and gravity, which pulls water back down as precipitation and moves it from higher places to lower places.", "Water eventually returns to the oceans and other storage areas in the hydrosphere. Then the cycle continues!", "The amount of freshwater on Earth stays about the same over time. The water you drink today has been around for millions of years. (The dinosaur on your notes says it might even be dinosaur pee!)"] },
+  { e: "☁️", t: "The 7 processes", p: ["♨️ Evaporation: the sun breaks the bonds between water molecules, and liquid water becomes water vapor.", "🌳 Transpiration: plants absorb water from the ground and release water vapor from their leaves.", "🌫️ Condensation: water vapor rises, cools, and condenses around dust into droplets, which combine to make clouds.", "🌧️ Precipitation: water falls from clouds as rain, or as snow, sleet or hail when it's cold.", "🏞️ Runoff: gravity pulls water downhill over the surface into streams, rivers, lakes and oceans.", "🕳️ Infiltration: water soaks down into the ground.", "❄️ Sublimation: ice or snow turns straight into water vapor without melting."] },
+  { e: "🏔️", t: "Water reservoirs", p: ["Water moves constantly, but most of it stays in storage areas for a long time. A storage area of the water cycle is called a reservoir.", "Reservoirs include oceans, lakes, groundwater, glaciers, ice caps, clouds and the atmosphere.", "Aquifers are porous rock and soil underground where groundwater is stored. Rain refills them slowly, by infiltration.", "A drop can stay in the ocean for about 3,200 years, but only about 9 days in the air!"] },
+  { e: "🌎", t: "The world's water problems", p: ["In 2024, about 2.1 billion people (1 in 4 people on Earth) didn't have safe drinking water at home (WHO and UNICEF, 2025).", "Glaciers are melting fast. 2022 to 2024 was the biggest three-year loss of glacier ice ever measured, and more than 2 billion people depend on mountain snow and ice for their water.", "A warmer world speeds up the water cycle. Warm air holds about 7% more water vapor for each 1°C, so storms get heavier, while other places dry out.", "Pollution is a problem too: runoff washes litter into rivers, and old pipes can leak lead into tap water.", "The good news: since 2015, 961 million people got safe drinking water for the first time, and the world has a goal of clean water for everyone by 2030."] },
+  { e: "🦸", t: "Kids who took action", p: ["Ryan Hreljac was 6 when he did extra chores to raise money for a well in Uganda. Later he started Ryan's Well Foundation.", "Mari Copeny was 8 when she wrote to the President about Flint's unsafe water, and he came to visit.", "Gitanjali Rao was 11 when she invented Tethys, a small device that tests water for lead.", "Autumn Peltier was 13 when she spoke to world leaders about protecting water.", "Boyan Slat was 18 when he started working on ways to clean plastic out of the ocean.", "You don't have to wait until you're grown up! Try the World Water Missions, then make a pledge in My Water Footprint."] }
+];
 const wmCan = () => !!SITE_WHO && SITE_WHO !== "guest";
-const wmGet = () => { const v = (wmCan() && store.get("wm_v1", null)) || {}; return { ...v, best: v.best && typeof v.best === "object" ? v.best : {}, pages: v.pages && typeof v.pages === "object" ? v.pages : {}, pledges: Array.isArray(v.pledges) ? v.pledges : [], fp: v.fp && typeof v.fp === "object" ? v.fp : {} }; };
+const wmGet = () => { const v = (wmCan() && store.get("wm_v1", null)) || {}; return { ...v, best: v.best && typeof v.best === "object" ? v.best : {}, pages: v.pages && typeof v.pages === "object" ? v.pages : {}, pledges: Array.isArray(v.pledges) ? v.pledges : [], fp: v.fp && typeof v.fp === "object" ? v.fp : {}, seen: Array.isArray(v.seen) ? v.seen : [] }; };
 const wmSave = S => { if (wmCan()) store.set("wm_v1", S); };
 const wmStars = pct => pct >= 90 ? 3 : pct >= 75 ? 2 : 1;
+const wmDropsTxt = n => "💧".repeat(n) + "⚪".repeat(3 - n);
+const wmMeter = pct => `<div class="ai-meter wm-meter"><i style="width:${pct}%"></i></div>`;
+function wmHomeBtn() {   // like AI Studio: inside the app, the top button goes back to the app's home page
+  const nb = document.getElementById("na-back"); if (!nb) return;
+  const b = nb.cloneNode(false); b.id = "wm-up"; b.textContent = "Water Mission home"; nb.replaceWith(b);
+  b.addEventListener("click", () => { hippoHush(); startWater(); });
+}
 function wmScreen(mode, hud, inner) {
   const [ic, t] = WM_MODES[mode];
-  appScreen(`💧 Water Mission · ${ic} ${t}`, `<div class="wm" style="--c:${WM_COLORS[mode]}"><div class="wm-bar"><button class="wm-back" id="wm-home" type="button" aria-label="Back to Water Mission">⬅</button><span class="wm-bar-ic" aria-hidden="true">${ic}</span><b>${t}</b>${hud ? `<span class="wm-bar-hud">${hud}</span>` : ""}</div>${inner}</div>`);
-  document.getElementById("wm-home").addEventListener("click", () => startWater());
+  appScreen(`💧 Water Mission · ${t}`, `<div class="wm"><h2>${ic} ${t}</h2>${hud ? `<p class="soft wm-hud">${hud}</p>` : ""}${inner}</div>`);
+  wmHomeBtn();
 }
 function startWater(view = "home") {
-  ({ sheet: wmSheet, label: wmLabel, drop: wmDrop, missions: wmMissions, quiz: wmQuiz, footprint: wmFootprint, news: wmNews, words: wmWords }[view] || wmHome)();
+  if (/^l\d+$/.test(view)) return wmLesson(+view.slice(1));
+  ({ sheet: wmSheet, label: wmLabel, drop: wmDrop, missions: wmMissions, quiz: wmQuiz, ai: wmAsk, footprint: wmFootprint, news: wmNews, words: wmWords }[view] || wmHome)();
 }
 function wmScores() { const S = wmGet(), q = qzBest("water"); return { ...S.best, ...(q ? { quiz: q } : {}) }; }
 function wmHome() {
   const S = wmGet(), sc = wmScores(), stars = ["sheet", "label", "drop", "missions", "quiz"].reduce((t, k) => t + (sc[k]?.stars || 0), 0), pages = Object.keys(S.pages).length;
   const rank = stars >= 13 ? "🌎 Planet Protector" : stars >= 9 ? "🏞️ River Guardian" : stars >= 5 ? "🌊 Stream Keeper" : "💧 Raindrop";
-  appScreen("💧 Water Mission", `<div class="wm"><div class="wm-top2"><div class="wm-bubbles" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--x:${4 + i * 8}%;--d:${(i * .53) % 3}s;--z:${6 + i * 5 % 9}px"></i>`).join("")}</div>
-      <div class="wm-tank" role="img" aria-label="Your water tank: ${stars} of 15 drops"><div class="wm-tank-fill" style="--f:${Math.round(stars / 15 * 100)}%"></div><b>${stars}</b><small>of 15 💧</small></div>
-      <div class="wm-hello"><h2>Water Mission</h2><p>Hi, ${esc(SITE_NAME || "water hero")}! You're a ${rank}.</p><small>Earn drops in each mission to fill up your water tank.${S.pledges.length ? ` 🤝 ${S.pledges.length} water pledge${S.pledges.length === 1 ? "" : "s"}.` : ""}</small></div></div>
+  appScreen("💧 Water Mission", `<div class="wm"><h2>💧 Water Mission</h2><p class="soft">Learn how Earth's water works, then help solve real water problems. You have ${stars} of 15 drops: ${rank}${S.pledges.length ? ` · 🤝 ${S.pledges.length} pledge${S.pledges.length === 1 ? "" : "s"}` : ""}.</p>
     ${wmCan() ? "" : `<p class="mt-guest">👋 Guests can practice everything, but nothing gets saved.</p>`}
-    <div class="wm-fact"><span aria-hidden="true">💡</span><div><b>Water fact of the day</b><small>${esc(WM_DAILY[wmDay() % WM_DAILY.length])}</small></div></div>
-    <div class="wm-river">${Object.entries(WM_MODES).map(([k, [ic, t, d, scored]]) => { const s = sc[k]; return `<button class="wm-stop" type="button" data-wm="${k}" style="--c:${WM_COLORS[k]}"><span class="wm-ring" aria-hidden="true">${ic}</span><span class="wm-sc"><b>${t}</b><small>${d}</small><em>${s ? `${wmDrops(s.stars)} ${s.best}%` : k === "sheet" && pages ? `📝 ${pages} of ${WM_PAGES.length} pages` : scored ? "▶ Start" : "▶ Open"}</em></span></button>`; }).join("")}</div>
-    <details class="wm-guide"><summary>🔄 The water cycle in 30 seconds</summary><p>The <b>sun's energy</b> makes water <b>evaporate</b> from oceans and lakes, and plants <b>transpire</b> it from their leaves. High up, the water vapor cools and <b>condenses</b> into clouds. Then <b>gravity</b> pulls it down as <b>precipitation</b>. It flows downhill as <b>runoff</b> or soaks in by <b>infiltration</b>, and ice can even <b>sublimate</b> straight into vapor. Along the way, water is stored in <b>reservoirs</b>: oceans, ice, groundwater, lakes and the air. Then the cycle continues!</p></details></div>`);
+    <h3>📘 Lessons</h3><div class="aa-grid">${WM_LESSONS.map((l, i) => `<button class="aa-card small" type="button" data-l="${i}"><i>${l.e}</i><b>${S.seen.includes(i) ? "✅ " : ""}${esc(l.t)}</b></button>`).join("")}</div>
+    <h3>🛠️ Projects</h3><div class="aa-grid">${Object.entries(WM_MODES).map(([k, [ic, t, d]]) => { const s = sc[k]; return `<button class="aa-card" type="button" data-wm="${k}"><i>${ic}</i><b>${t}</b><span>${esc(d)}</span>${s ? `<small>${wmDropsTxt(s.stars)} ${s.best}%</small>` : k === "sheet" && pages ? `<small>📝 ${pages} of ${WM_PAGES.length} pages</small>` : ""}</button>`; }).join("")}</div></div>`);
+  $app.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => wmLesson(+b.dataset.l)));
   $app.querySelectorAll("[data-wm]").forEach(b => b.addEventListener("click", () => startWater(b.dataset.wm)));
+}
+function wmLesson(i) {
+  const L = WM_LESSONS[i], S = wmGet(); if (!S.seen.includes(i)) { S.seen.push(i); wmSave(S); }
+  const last = i >= WM_LESSONS.length - 1;
+  appScreen(`💧 Water Mission · Lesson ${i + 1}`, `<div class="wm"><div class="ai-lesson"><span>${L.e}</span><h2>${esc(L.t)}</h2>${L.p.map(x => `<p>${esc(x)}</p>`).join("")}</div>
+    <div class="row"><button class="btn gold" id="wm-say" type="button">🔊 Read it to me</button><button class="btn go" id="wm-next" type="button">${last ? "Try the World Water Missions ▶" : "Next lesson ▶"}</button></div></div>`);
+  wmHomeBtn();
+  document.getElementById("wm-say").addEventListener("click", () => hippoSay(L.t + ". " + L.p.join(" ")));
+  document.getElementById("wm-next").addEventListener("click", () => { hippoHush(); last ? wmMissions() : wmLesson(i + 1); });
 }
 function wmResults(mode, pct, big, msg, opts = {}) {
   const S = wmGet(), prev = S.best[mode], stars = wmStars(pct), [ic, t] = WM_MODES[mode];
   if (opts.save !== false && (!prev || pct > prev.best)) { S.best[mode] = { best: pct, stars }; wmSave(S); }
   if (stars === 3) kqBurst(50, ["💧", "🌊", "☁️", "🐟", "🎉"]);
-  appScreen(`💧 Water Mission · ${ic} ${t}`, `<div class="wm" style="--c:${WM_COLORS[mode]}"><div class="wm-res2"><div class="wm-bigdrop" style="--f:${pct}%" role="img" aria-label="${pct}%"><span>${pct}%</span></div><small class="soft">${big || ic} ${opts.title || t + " complete"}</small>${wmDrops(stars)}<b>${msg}</b>${opts.extra || ""}</div>
-    <div class="row qz-nav"><button class="btn" id="wm-home" type="button">⬅ Water Mission</button>${opts.next ? `<button class="btn go" id="wm-next" type="button">${opts.next[0]}</button>` : `<button class="btn go" id="wm-again" type="button">Play again 🔁</button>`}</div></div>`);
-  document.getElementById("wm-home").addEventListener("click", () => startWater());
+  appScreen(`💧 Water Mission · ${t}`, `<div class="wm"><div class="ai-lesson wm-done"><span>${big || ic}</span><h2>${pct === 100 ? "🏆 Perfect!" : pct >= 75 ? "Nice work!" : "Good try!"}</h2><p><b>${opts.title || t + " complete"}:</b> ${pct}% · ${wmDropsTxt(stars)}</p><p>${msg}</p>${opts.extra || ""}</div>
+    <div class="row">${opts.next ? `<button class="btn go" id="wm-next" type="button">${opts.next[0]}</button>` : `<button class="btn go" id="wm-again" type="button">Play again 🔁</button>`}<button class="btn" id="wm-home2" type="button">Water Mission home</button></div></div>`);
+  wmHomeBtn();
+  document.getElementById("wm-home2").addEventListener("click", () => startWater());
   document.getElementById("wm-next")?.addEventListener("click", opts.next?.[1]);
   document.getElementById("wm-again")?.addEventListener("click", opts.again || (() => startWater(mode)));
 }
@@ -35410,13 +35406,13 @@ function wmSheet(pid) {
   const N = blanks.length, bank = shuffle([...blanks.map(b => b.a), ...P.extra]), fill = {}, given = new Set(); let cur = 0, checked = false, first = null, hints = 3;
   const draw = () => {
     const filled = Object.keys(fill).length, right = blanks.filter((x, k) => fill[k] === x.a).length, done = checked && right === N; let k = 0;
-    wmScreen("sheet", `<b>✏️ ${filled} / ${N}</b>${first != null ? `<b>✅ ${first}%</b>` : ""}`, `<div class="wm-pages">${WM_PAGES.map(p => `<button class="wm-pg${p.id === P.id ? " on" : ""}" type="button" data-pg="${p.id}">${p.ic} ${p.id}${p.id in S0.pages ? ` <small>✓ ${S0.pages[p.id]}%</small>` : ""}</button>`).join("")}</div>
-      <div class="wm-prog"><i style="width:${filled / N * 100}%"></i></div>
-      <div class="wm-play wm-sheet"><p class="wm-ask">${P.ic} ${P.id.replace(/[AB]$/, "")}. ${esc(P.q)}</p><p class="soft wm-tip">Tap a blank, then tap a word from the word bank. There are a few extra words!</p>
-      <div class="wm-lines">${P.lines.map(l => l.startsWith("#") ? `<h3 class="wm-h">${esc(l.slice(1).trim())}</h3>` : `<p>${esc(l).replace(/\{([^}]+)\}/g, () => { const i = k++, v = fill[i]; return `<button type="button" class="wm-blank${i === cur && !done ? " cur" : ""}${v ? " full" : ""}${given.has(i) ? " given" : ""}${checked && v === blanks[i].a ? " ok" : ""}${checked && v !== blanks[i].a ? " bad" : ""}" data-bl="${i}">${v ? esc(v) : "______"}</button>`; })}</p>`).join("")}</div>
-      <h3 class="wm-h wm-bankh">WORD BANK</h3><div class="wm-bank">${bank.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="wm-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${esc(w)}</button>`; }).join("")}</div>
-      <div class="qz-fb${checked ? (done ? " good" : " bad") : ""}" id="wm-fb" aria-live="polite">${done ? `<b>✅ All ${N} right!</b> ${P.id === "5" ? "You finished your notes!" : "On to the next page!"}` : checked ? `<b>❌ ${right} of ${N} right.</b> Fix the red blanks, then check again${hints ? ", or use a hint" : ""}.` : ""}</div>
-      ${done ? `<button class="btn go qz-next" id="wm-nx" type="button">See my score ➜</button>` : `<div class="mt-acts"><button class="btn go" id="wm-check" type="button"${filled ? "" : " disabled"}>✔ Check my answers</button><button class="btn" id="wm-hint" type="button"${hints ? "" : " disabled"}>💡 Hint (${hints})</button><button class="btn" id="wm-clear" type="button">🔄 Start over</button></div>`}</div>`);
+    wmScreen("sheet", `<b>✏️ ${filled} of ${N} filled</b>${first != null ? `<b>✅ ${first}% the first time</b>` : ""}`, `<div class="wm-pages">${WM_PAGES.map(p => `<button class="wm-pg${p.id === P.id ? " on" : ""}" type="button" data-pg="${p.id}">${p.ic} Page ${p.id}${p.id in S0.pages ? ` <small>✓ ${S0.pages[p.id]}%</small>` : ""}</button>`).join("")}</div>
+      ${wmMeter(filled / N * 100)}
+      <div class="wm-box wm-sheet"><h3>${P.ic} ${P.id.replace(/[AB]$/, "")}. ${esc(P.q)}</h3><p class="soft">Tap a blank, then tap a word from the word bank. There are a few extra words!</p>
+      <div class="wm-lines">${P.lines.map(l => l.startsWith("#") ? `<h4 class="wm-h">${esc(l.slice(1).trim())}</h4>` : `<p>${esc(l).replace(/\{([^}]+)\}/g, () => { const i = k++, v = fill[i]; return `<button type="button" class="wm-blank${i === cur && !done ? " cur" : ""}${v ? " full" : ""}${given.has(i) ? " given" : ""}${checked && v === blanks[i].a ? " ok" : ""}${checked && v !== blanks[i].a ? " bad" : ""}" data-bl="${i}">${v ? esc(v) : "______"}</button>`; })}</p>`).join("")}</div>
+      <h4 class="wm-h">Word bank</h4><div class="wm-bank">${bank.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="wm-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${esc(w)}</button>`; }).join("")}</div></div>
+      <div id="wm-fb" aria-live="polite">${done ? `<div class="cl-win">✅ All ${N} right! ${P.id === "5" ? "You finished your notes!" : "On to the next page!"}</div>` : checked ? `<div class="cl-try">❌ ${right} of ${N} right. Fix the red blanks, then check again${hints ? ", or use a hint" : ""}.</div>` : ""}</div>
+      <div class="row">${done ? `<button class="btn go" id="wm-nx" type="button">See my score ▶</button>` : `<button class="btn go" id="wm-check" type="button"${filled ? "" : " disabled"}>✔ Check my answers</button><button class="btn gold" id="wm-hint" type="button"${hints ? "" : " disabled"}>💡 Hint (${hints})</button><button class="btn" id="wm-clear" type="button">🔄 Start over</button>`}</div>`);
     $app.querySelectorAll("[data-pg]").forEach(b => b.addEventListener("click", () => wmSheet(b.dataset.pg)));
     $app.querySelectorAll("[data-bl]").forEach(b => b.addEventListener("click", () => { if (done) return; cur = +b.dataset.bl; checked = false; draw(); }));
     $app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
@@ -35425,7 +35421,7 @@ function wmSheet(pid) {
     }));
     document.getElementById("wm-check")?.addEventListener("click", () => {
       checked = true; const r = blanks.filter((x, i) => fill[i] === x.a && !given.has(i)).length; if (first == null) first = Math.round(r / N * 100);
-      if (blanks.every((x, i) => fill[i] === x.a)) { tone([523, 659, 784, 1047], .1, "triangle", .07); kqBurst(18, ["💧", "☁️", "🌊"]); } else tone([220, 175], .14, "sawtooth", .05);
+      if (blanks.every((x, i) => fill[i] === x.a)) { sfx.right(); kqBurst(18, ["💧", "☁️", "🌊"]); } else sfx.wrong();
       draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
     });
     document.getElementById("wm-hint")?.addEventListener("click", () => {   // fills one wrong or empty blank with the right word (hinted blanks don't count for the score)
@@ -35439,7 +35435,7 @@ function wmSheet(pid) {
       if (all && (!S.best.sheet || avg > S.best.sheet.best)) S.best.sheet = { best: avg, stars: wmStars(avg) };
       wmSave(S);
       const nextP = WM_PAGES.find(p => !(p.id in S.pages)) || WM_PAGES[WM_PAGES.indexOf(P) + 1];
-      wmResults("sheet", first, P.ic, first === 100 ? "💧 Perfect the first time!" : first >= 90 ? "🌊 Great work!" : first >= 75 ? "So close! One more try!" : "Keep practicing: you'll get it!", { save: false, title: `Page ${P.id} complete`, extra: all ? `<small class="soft">All ${WM_PAGES.length} pages done! Your notes score: ${avg}%</small>` : `<small class="soft">${Object.keys(S.pages).length} of ${WM_PAGES.length} pages done</small>`, next: nextP ? [`Page ${nextP.id} ➜`, () => wmSheet(nextP.id)] : null, again: () => wmSheet(P.id) });
+      wmResults("sheet", first, P.ic, first === 100 ? "💧 Perfect the first time!" : first >= 90 ? "🌊 Great work!" : first >= 75 ? "So close! One more try!" : "Keep practicing: you'll get it!", { save: false, title: `Page ${P.id}`, extra: `<p class="soft">${all ? `All ${WM_PAGES.length} pages done! Your notes score: ${avg}%` : `${Object.keys(S.pages).length} of ${WM_PAGES.length} pages done`}</p>`, next: nextP ? [`Page ${nextP.id} ▶`, () => wmSheet(nextP.id)] : null, again: () => wmSheet(P.id) });
     });
   };
   draw();
@@ -35450,13 +35446,13 @@ function wmLabel() {
   const draw = () => {
     const filled = Object.keys(fill).length, right = WM_SPOTS.filter((s, i) => fill[i] === s[2]).length, done = checked && right === N;
     const cls = i => `${i === cur && !done ? " cur" : ""}${fill[i] ? " full" : ""}${checked && fill[i] === WM_SPOTS[i][2] ? " ok" : ""}${checked && fill[i] !== WM_SPOTS[i][2] ? " bad" : ""}`;
-    wmScreen("label", `<b>🏷️ ${filled} / ${N}</b>${first != null ? `<b>✅ ${first}%</b>` : ""}`, `<div class="wm-prog"><i style="width:${filled / N * 100}%"></i></div>
-      <div class="wm-play"><p class="wm-ask">Complete the water cycle by labeling all the processes and reservoirs.</p><p class="soft wm-tip">Tap a number, then tap its label.</p>
+    wmScreen("label", `<b>🏷️ ${filled} of ${N} labeled</b>${first != null ? `<b>✅ ${first}% the first time</b>` : ""}`, `${wmMeter(filled / N * 100)}
+      <div class="wm-box"><h3>Complete the water cycle by labeling all the processes and reservoirs.</h3><p class="soft">Tap a number, then tap its label.</p>
       <div class="wm-pic">${WM_SCENE}${WM_SPOTS.map(([x, y], i) => `<button type="button" class="wm-spot${cls(i)}" style="left:${x / 4}%;top:${y / 2.8}%" data-sp="${i}" aria-label="Spot ${i + 1}${fill[i] ? ": " + fill[i] : ""}">${i + 1}</button>`).join("")}</div>
       <div class="wm-slist">${WM_SPOTS.map((s, i) => `<button type="button" class="wm-srow${cls(i)}" data-sp="${i}"><b>${i + 1}</b><span>${fill[i] ? esc(fill[i]) : "tap to fill"}</span></button>`).join("")}</div>
-      <h3 class="wm-h wm-bankh">LABELS</h3><div class="wm-bank">${labels.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="wm-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${esc(w)}</button>`; }).join("")}</div>
-      <div class="qz-fb${checked ? (done ? " good" : " bad") : ""}" id="wm-fb" aria-live="polite">${done ? `<b>✅ All ${N} labels are right!</b> You know the whole water cycle.` : checked ? `<b>❌ ${right} of ${N} right.</b> Here's a clue for each red one:<ul class="wm-why">${WM_SPOTS.map((s, i) => fill[i] === s[2] ? "" : `<li><b>${i + 1}.</b> ${esc(s[3])}</li>`).join("")}</ul>` : ""}</div>
-      ${done ? `<button class="btn go qz-next" id="wm-nx" type="button">See my score ➜</button>` : `<div class="mt-acts"><button class="btn go" id="wm-check" type="button"${filled ? "" : " disabled"}>✔ Check my labels</button><button class="btn" id="wm-clear" type="button">🔄 Start over</button></div>`}</div>`);
+      <h4 class="wm-h">Labels</h4><div class="wm-bank">${labels.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="wm-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${esc(w)}</button>`; }).join("")}</div></div>
+      <div id="wm-fb" aria-live="polite">${done ? `<div class="cl-win">✅ All ${N} labels are right! You know the whole water cycle.</div>` : checked ? `<div class="cl-try">❌ ${right} of ${N} right. Here's a clue for each red one:<ul class="wm-why">${WM_SPOTS.map((s, i) => fill[i] === s[2] ? "" : `<li><b>${i + 1}.</b> ${esc(s[3])}</li>`).join("")}</ul></div>` : ""}</div>
+      <div class="row">${done ? `<button class="btn go" id="wm-nx" type="button">See my score ▶</button>` : `<button class="btn go" id="wm-check" type="button"${filled ? "" : " disabled"}>✔ Check my labels</button><button class="btn" id="wm-clear" type="button">🔄 Start over</button>`}</div>`);
     $app.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { if (done) return; cur = +b.dataset.sp; checked = false; draw(); }));
     $app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
       const w = b.dataset.w; Object.keys(fill).forEach(i => { if (fill[i] === w) delete fill[i]; }); fill[cur] = w; checked = false; tone([480 + Object.keys(fill).length * 20], .05, "triangle", .05);
@@ -35464,7 +35460,7 @@ function wmLabel() {
     }));
     document.getElementById("wm-check")?.addEventListener("click", () => {
       checked = true; const r = WM_SPOTS.filter((s, i) => fill[i] === s[2]).length; if (first == null) first = Math.round(r / N * 100);
-      if (r === N) { tone([523, 659, 784, 1047], .1, "triangle", .07); kqBurst(18, ["🗺️", "💧", "🌊"]); } else tone([220, 175], .14, "sawtooth", .05);
+      if (r === N) { sfx.right(); kqBurst(18, ["🗺️", "💧", "🌊"]); } else sfx.wrong();
       draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
     });
     document.getElementById("wm-clear")?.addEventListener("click", () => { Object.keys(fill).forEach(i => delete fill[i]); cur = 0; checked = false; draw(); });
@@ -35478,23 +35474,23 @@ function wmDrop() {
   const fmtTime = d => d >= 730 ? `${Math.round(d / 365).toLocaleString()} years` : d >= 60 ? `${Math.round(d / 30)} months` : `${d} days`;
   const draw = () => {
     const P = WM_DROP[place], ok = picked === ev[2];
-    wmScreen("drop", `<b>💧 ${step + 1} / ${STEPS}</b><b>✅ ${firstOK}</b>`, `<div class="wm-prog"><i style="width:${step / STEPS * 100}%"></i></div>
+    wmScreen("drop", `<b>💧 Stop ${step + 1} of ${STEPS}</b><b>✅ ${firstOK} right the first time</b>`, `${wmMeter(step / STEPS * 100)}
       <div class="wm-trail" aria-label="Where your drop has been">${trail.map(t => `<span title="${esc(WM_DROP[t].n)}">${WM_DROP[t].e}</span>`).join("<i>➜</i>")}</div>
-      <div class="wm-play"><div class="wm-place"><span class="wm-pe">${P.e}</span><div><b>You're in ${esc(P.n)}!</b><small>⏳ Drops usually stay here ${esc(P.stay)}.</small></div></div>
-      <p class="wm-say">${esc(ev[0])}</p><p class="wm-ask">${esc(ev[1])}</p>
-      <div class="wm-opts">${order.map(o => `<button class="wm-opt${picked != null ? (o === ev[2] && ok ? " right" : o === picked && !ok ? " wrong" : "") : ""}" type="button" data-o="${esc(o)}"${picked != null ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div>
-      <div class="qz-fb${picked != null ? (ok ? " good" : " bad") : ""}" id="wm-fb" aria-live="polite">${picked != null ? (ok ? `<b>✅ ${esc(ev[2])}!</b> ${esc(ev[4])}` : `<b>❌ Not ${esc(picked)}.</b> Think about what's happening to the drop, and try again!`) : ""}</div>
-      ${picked != null ? `<button class="btn go qz-next" id="wm-nx" type="button">${ok ? (step + 1 < STEPS ? "Keep going ➜" : "🏁 Finish the journey") : "Try again 🔁"}</button>` : ""}</div>`);
+      <div class="wm-box"><div class="wm-place"><span>${P.e}</span><div><b>You're in ${esc(P.n)}!</b><small>⏳ Drops usually stay here ${esc(P.stay)}.</small></div></div>
+      <p class="wm-say">${esc(ev[0])}</p><h3>${esc(ev[1])}</h3>
+      ${order.map(o => `<button class="ai-opt${picked != null ? (o === ev[2] && ok ? " right" : o === picked && !ok ? " bad" : " dim") : ""}" type="button" data-o="${esc(o)}"${picked != null ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+      <div id="wm-fb" aria-live="polite">${picked != null ? (ok ? `<div class="cl-win">✅ ${esc(ev[2])}! ${esc(ev[4])}</div>` : `<div class="cl-try">❌ Not ${esc(picked)}. Think about what's happening to the drop, and try again!</div>`) : ""}</div>
+      ${picked != null ? `<div class="row"><button class="btn go" id="wm-nx" type="button">${ok ? (step + 1 < STEPS ? "Keep going ▶" : "🏁 Finish the journey") : "Try again 🔁"}</button></div>` : ""}`);
     $app.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
       if (picked != null) return; picked = b.dataset.o; tries++;
-      if (picked === ev[2]) { if (tries === 1) firstOK++; tone([523, 659, 784], .08, "triangle", .07); } else tone([220, 175], .14, "sawtooth", .05);
+      if (picked === ev[2]) { if (tries === 1) firstOK++; sfx.right(); } else sfx.wrong();
       draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
     }));
     document.getElementById("wm-nx")?.addEventListener("click", () => {
       if (picked !== ev[2]) { picked = null; order = shuffle(order); return draw(); }
       step++; if (step >= STEPS) {
         const pct = Math.round(firstOK / STEPS * 100);
-        return wmResults("drop", pct, "💧", pct >= 90 ? "🌊 You know how water travels!" : pct >= 75 ? "So close! Take another trip!" : "Keep practicing: you'll get it!", { extra: `<div class="wm-trail wm-trail-end">${trail.map(t => `<span>${WM_DROP[t].e}</span>`).join("<i>➜</i>")}</div><small class="soft">⏳ In real life, a trip like yours would take about <b>${fmtTime(days)}</b>!</small>` });
+        return wmResults("drop", pct, "💧", pct >= 90 ? "🌊 You know how water travels!" : pct >= 75 ? "So close! Take another trip!" : "Keep practicing: you'll get it!", { extra: `<div class="wm-trail">${trail.map(t => `<span>${WM_DROP[t].e}</span>`).join("<i>➜</i>")}</div><p class="soft">⏳ In real life, a trip like yours would take about <b>${fmtTime(days)}</b>!</p>` });
       }
       place = rPick(ev[5]); trail.push(place); days += WM_DROP[place].d; ev = rPick(WM_DROP[place].v); picked = null; tries = 0; order = shuffle([ev[2], ...ev[3]]); draw(); window.scrollTo({ top: 0 });
     });
@@ -35503,25 +35499,25 @@ function wmDrop() {
 }
 /* 🌍 world water missions */
 function wmMissions() {
-  let i = 0, stars = 0, picked = null; const max = WM_MISSIONS.length * 2, order = WM_MISSIONS.map(m => shuffle(m.opts.map((_, k) => k)));
+  let i = 0, drops = 0, picked = null; const max = WM_MISSIONS.length * 2, order = WM_MISSIONS.map(m => shuffle(m.opts.map((_, k) => k)));
   const draw = () => {
     if (i >= WM_MISSIONS.length) {
-      const pct = Math.round(stars / max * 100), aw = pct >= 90 ? ["🌎", "Planet Protector"] : pct >= 75 ? ["🏞️", "River Guardian"] : pct >= 50 ? ["🌊", "Stream Keeper"] : ["💧", "Raindrop"];
-      return wmResults("missions", pct, aw[0], `${aw[1]}! You helped solve ${WM_MISSIONS.length} real water problems.`, { extra: `<small class="soft">Want to do something for real? Open 🚿 My Water Footprint and make a pledge.</small>` });
+      const pct = Math.round(drops / max * 100), aw = pct >= 90 ? ["🌎", "Planet Protector"] : pct >= 75 ? ["🏞️", "River Guardian"] : pct >= 50 ? ["🌊", "Stream Keeper"] : ["💧", "Raindrop"];
+      return wmResults("missions", pct, aw[0], `${aw[1]}! You helped solve ${WM_MISSIONS.length} real water problems.`, { extra: `<p class="soft">Want to do something for real? Open 🚿 My Water Footprint and make a pledge.</p>` });
     }
     const M = WM_MISSIONS[i], o = picked != null ? M.opts[picked] : null;
-    wmScreen("missions", `<b>🌍 ${i + 1} / ${WM_MISSIONS.length}</b><b>💧 ${stars}</b>`, `<div class="wm-prog"><i style="width:${i / WM_MISSIONS.length * 100}%"></i></div>
-      <div class="wm-play wm-mission"><div class="wm-place"><span class="wm-pe">${M.e}</span><div><b>Mission ${i + 1}: ${esc(M.t)}</b><small>📍 ${esc(M.where)}</small></div></div>
+    wmScreen("missions", `<b>🌍 Mission ${i + 1} of ${WM_MISSIONS.length}</b><b>💧 ${drops} drops</b>`, `${wmMeter(i / WM_MISSIONS.length * 100)}
+      <div class="wm-box"><div class="wm-place"><span>${M.e}</span><div><b>${esc(M.t)}</b><small>📍 ${esc(M.where)}</small></div></div>
       <ul class="wm-facts">${M.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       <p class="wm-link"><b>🔬 Water cycle link:</b> ${esc(M.link)}</p>
-      <p class="wm-ask">${esc(M.ask)}</p>
-      <div class="wm-opts">${order[i].map(k => `<button class="wm-opt${o ? (M.opts[k][1] === 2 ? " right" : k === picked ? (M.opts[k][1] ? " close" : " wrong") : "") : ""}" type="button" data-o="${k}"${o ? " disabled" : ""}>${esc(M.opts[k][0])}</button>`).join("")}</div>
-      <div class="qz-fb${o ? (o[1] === 2 ? " good" : o[1] ? " wm-close" : " bad") : ""}" id="wm-fb" aria-live="polite">${o ? `<b>${o[1] === 2 ? "✅ Great thinking! 💧💧" : o[1] ? "💧 That helps a little." : "❌ Not quite."}</b> ${esc(o[2])}` : ""}</div>
-      ${o ? `${M.heroes.map(([n, a, s]) => `<div class="wm-hero2"><span>🦸</span><div><b>Real kid: ${esc(n)}</b> <small>(${esc(a)})</small><p>${esc(s)}</p></div></div>`).join("")}${M.fact ? `<p class="wm-link">${esc(M.fact)}</p>` : ""}<div class="wm-act"><b>✅ What you can do:</b> ${esc(M.act)}</div>
-        <button class="btn go qz-next" id="wm-nx" type="button">${i + 1 < WM_MISSIONS.length ? "Next mission ➜" : "🏁 See my award"}</button>` : ""}</div>`);
+      <h3>${esc(M.ask)}</h3>
+      ${order[i].map(k => `<button class="ai-opt${o ? (M.opts[k][1] === 2 ? " right" : k === picked ? (M.opts[k][1] ? " close" : " bad") : " dim") : ""}" type="button" data-o="${k}"${o ? " disabled" : ""}>${esc(M.opts[k][0])}</button>`).join("")}</div>
+      <div id="wm-fb" aria-live="polite">${o ? `<div class="${o[1] === 2 ? "cl-win" : o[1] ? "cl-close" : "cl-try"}">${o[1] === 2 ? "✅ Great thinking! 💧💧" : o[1] ? "💧 That helps a little." : "❌ Not quite."} ${esc(o[2])}</div>` : ""}</div>
+      ${o ? `${M.heroes.map(([n, a, s]) => `<div class="wm-kid"><b>🦸 Real kid: ${esc(n)}</b> <small>(${esc(a)})</small><p>${esc(s)}</p></div>`).join("")}${M.fact ? `<p class="wm-link">${esc(M.fact)}</p>` : ""}<div class="wm-act"><b>✅ What you can do:</b> ${esc(M.act)}</div>
+        <div class="row"><button class="btn go" id="wm-nx" type="button">${i + 1 < WM_MISSIONS.length ? "Next mission ▶" : "🏁 See my award"}</button></div>` : ""}`);
     $app.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
-      if (picked != null) return; picked = +b.dataset.o; const s = M.opts[picked][1]; stars += s;
-      tone(s === 2 ? [523, 659, 784] : s ? [392, 330] : [220, 175], .1, s === 2 ? "triangle" : s ? "triangle" : "sawtooth", .06);
+      if (picked != null) return; picked = +b.dataset.o; const s = M.opts[picked][1]; drops += s;
+      if (s === 2) sfx.right(); else if (s) tone([392, 330], .1, "triangle", .06); else sfx.wrong();
       draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
     }));
     document.getElementById("wm-nx")?.addEventListener("click", () => { i++; picked = null; draw(); window.scrollTo({ top: 0 }); });
@@ -35530,41 +35526,88 @@ function wmMissions() {
 }
 /* 🎯 quiz */
 function wmQuiz() {
-  qzPlay({ id: "water", label: "💧 Water Mission · 🎯 Water Quiz", title: "Water Quiz", ic: "💧", colors: ["#0ea5e9", "#075985"], qs: WM_QUIZ, n: 12, home: () => startWater() });
+  qzPlay({ id: "water", label: "💧 Water Mission · Water Quiz", title: "Water Quiz", ic: "💧", colors: ["#0ea5e9", "#075985"], qs: WM_QUIZ, n: 12, home: () => startWater() });
+}
+/* 🤖 ask AI about water: build a good question (like AI Studio's Prompt Builder), see its score, then ask a real AI */
+function wmPromptScore(p) {
+  const t = p.toLowerCase(), words = t.split(/\s+/).filter(Boolean).length, tips = []; let s = 0;
+  if (words >= 8) s += 15; else tips.push("Add more details (at least 8 words).");
+  if (/\b(explain|explanation|facts?|quiz|questions?|ideas?|list|experiments?|ways|story|poem|steps|tell me|show me)\b/.test(t)) s += 15; else tips.push("Say WHAT you want (an explanation, 3 facts, a quiz…).");
+  if (/(water|rain|ocean|sea|glacier|river|lake|cloud|ice|snow|drought|flood|aquifer|evaporat|condens|precipit|transpir|infiltrat|sublimat|runoff|pollut|plastic|well|wetland|hydrosphere)/.test(t)) s += 25; else tips.unshift("Say what about WATER you want to know.");
+  if (/\b(for (a|my|kids|me|\d)|year[- ]old|grade|kids?|beginner)\b/.test(t)) s += 15; else tips.push("Say who it's FOR (like \"for a 12-year-old\").");
+  if (/\b(simple|funny|exciting|like a|fun|easy|short)\b/.test(t)) s += 15; else tips.push("Pick a STYLE (simple, funny, exciting…).");
+  if (/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(sentences?|words?|lines?|questions?|steps?|paragraphs?|ideas?|facts?|ways)\b|\b(list|table|bullet)\b/.test(t)) s += 15; else tips.push("Say the SIZE (5 sentences, a list, 3 facts…).");
+  return { s: Math.min(100, s), tips };
+}
+function wmAsk() {
+  wmScreen("ai", "", `<p class="soft">Build a great question about water. Watch your score go up, then ask a real AI!</p>
+    <div class="ai-form">
+      <label>❓ I want… <select id="w-what"><option value="an explanation of">an explanation</option><option value="3 fun facts about">3 fun facts</option><option value="a quiz with 5 questions about">a quiz with 5 questions</option><option value="3 ideas for a safe science experiment about">3 science experiment ideas</option><option value="a list of 5 ways kids can help with">5 ways kids can help</option></select></label>
+      <label>💧 About… <input id="w-about" value="why glaciers are melting" maxlength="120"></label>
+      <label>👥 For… <input id="w-for" value="a 12-year-old" maxlength="60"></label>
+      <label>🎨 Style… <select id="w-style"><option>simple</option><option>funny</option><option>exciting</option><option>like a pirate</option></select></label>
+      <label>📏 Size… <select id="w-size"><option>in 5 sentences</option><option>as a numbered list</option><option>in under 100 words</option><option>in 3 short paragraphs</option></select></label></div>
+    <label class="ai-plabel">✏️ Your question (you can edit it!)<textarea id="ai-prompt" rows="4" maxlength="600"></textarea></label>
+    <div class="ai-score"><div class="ai-meter"><i id="ai-bar"></i></div><b id="ai-num">0</b><span id="ai-tips"></span></div>
+    <div class="row"><button class="btn go" id="wm-ask" type="button" hidden>✨ Ask a real AI</button><button class="btn" id="wm-stop" type="button" hidden>⏹ Stop</button><button class="btn" id="wm-copy" type="button">📋 Copy question</button></div>
+    <p class="soft" id="wm-note">Checking if AI is available here…</p>
+    <div id="wm-ans" class="ai-ans" hidden></div>
+    <p class="soft">🧠 AI can make mistakes. Check important facts in 🗞️ Water in the News, a book, or with a grown-up.</p>`);
+  const P = document.getElementById("ai-prompt"), val = id => document.getElementById(id)?.value.trim() || "";
+  const grade = () => { const { s, tips } = wmPromptScore(P.value), bar = document.getElementById("ai-bar"); bar.style.width = s + "%"; bar.style.background = s >= 80 ? "var(--money)" : s >= 50 ? "var(--gold)" : "var(--bad)"; document.getElementById("ai-num").textContent = s; document.getElementById("ai-tips").textContent = s >= 80 ? "🌟 Great question!" : "💡 " + tips[0]; };
+  const build = () => { P.value = `Give me ${val("w-what")} ${val("w-about") || "the water cycle"} for ${val("w-for") || "a kid"}, ${val("w-size")}. Make it ${val("w-style")}.`; grade(); };
+  $app.querySelectorAll(".ai-form input, .ai-form select").forEach(x => x.addEventListener("input", build));
+  P.addEventListener("input", grade); build();
+  document.getElementById("wm-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(P.value); toast("📋 Copied!"); } catch (e) { P.select(); toast("Select the text and copy it."); } });
+  const ask = document.getElementById("wm-ask"), stop = document.getElementById("wm-stop"), ans = document.getElementById("wm-ans"), note = document.getElementById("wm-note");
+  if (!wmCan()) { note.textContent = "👋 Guests can build a question and copy it, but only people with a profile can ask the AI here."; return; }
+  let ctl;
+  aiSample().then(sample => {
+    if (!document.getElementById("wm-note")) return;
+    if (!sample) { note.textContent = "Real AI isn't available on this page right now, but you can copy your question and ask it with a grown-up."; return; }
+    ask.hidden = false; note.textContent = "The first time, you'll be asked to allow AI on this page.";
+    ask.addEventListener("click", async () => {
+      ctl = new AbortController(); ask.disabled = true; stop.hidden = false; ans.hidden = false; ans.textContent = "🤔 Thinking…";
+      try { const { text } = await sample(AI_KID_FRAME(P.value), { signal: ctl.signal, modelTier: "quick", cache: false, onText: ({ text }) => { ans.textContent = text; } }); ans.textContent = text; }
+      catch (e) { ans.textContent = (e && e.text ? e.text + "\n\n" : "") + aiErrText(e); if (e && e.code === "not_granted") ask.hidden = true; }
+      finally { ask.disabled = false; stop.hidden = true; }
+    });
+    stop.addEventListener("click", () => ctl?.abort());
+  });
 }
 /* 🚿 my water footprint, and pledges */
 function wmFootprint() {
   const S = wmGet(), V = { tap: "off", ...Object.fromEntries(WM_FP.map(f => [f[0], f[5]])), ...S.fp };
-  wmScreen("footprint", "", `<div class="wm-play wm-fp"><p class="wm-ask">How much water do you use in a day?</p><p class="soft wm-tip">Slide to match your day. These are estimates from the EPA's WaterSense program.</p>
-    <div class="wm-sliders">${WM_FP.map(([id, lab, e, mn, mx]) => `<label class="wm-sl"><span>${e} ${esc(lab)}: <b id="wm-v-${id}">${V[id]}</b></span><input type="range" id="wm-r-${id}" min="${mn}" max="${mx}" step="1" value="${V[id]}" aria-label="${esc(lab)}"></label>`).join("")}
+  wmScreen("footprint", "", `<p class="soft">Slide to match your day. These are estimates from the EPA's WaterSense program.</p>
+    <div class="wm-box"><h3>How much water do you use in a day?</h3><div class="wm-sliders">${WM_FP.map(([id, lab, e, mn, mx]) => `<label class="wm-sl"><span>${e} ${esc(lab)}: <b id="wm-v-${id}">${V[id]}</b></span><input type="range" id="wm-r-${id}" min="${mn}" max="${mx}" step="1" value="${V[id]}" aria-label="${esc(lab)}"></label>`).join("")}
       <label class="wm-sl"><span>🪥 When I brush my teeth, the tap is…</span><select id="wm-tap"><option value="off"${V.tap === "off" ? " selected" : ""}>Off while I brush</option><option value="on"${V.tap === "on" ? " selected" : ""}>Running the whole time</option></select></label></div>
     <div class="wm-total" id="wm-total" aria-live="polite"></div></div>
-    <div class="wm-play wm-pl"><p class="wm-ask">🤝 My water pledges</p><p class="soft wm-tip">${wmCan() ? "Tap the things you'll do. They're saved on your Water Mission ID." : "Guests can try this, but pledges won't be saved."}</p>
+    <div class="wm-box"><h3>🤝 My water pledges</h3><p class="soft">${wmCan() ? "Tap the things you'll do. They're saved on your Water Mission home page." : "Guests can try this, but pledges won't be saved."}</p>
       <div class="wm-pledges">${WM_PLEDGES.map(([id, e, t]) => `<label class="wm-pledge"><input type="checkbox" data-pl="${id}"${S.pledges.includes(id) ? " checked" : ""}><span>${e}</span><b>${esc(t)}</b></label>`).join("")}</div>
       <p class="soft" id="wm-plc"></p></div>`);
   const calc = () => {
     const v = { tap: document.getElementById("wm-tap").value }; WM_FP.forEach(f => { v[f[0]] = +document.getElementById("wm-r-" + f[0]).value; document.getElementById("wm-v-" + f[0]).textContent = v[f[0]]; });
     const gal = WM_FP.reduce((t, f) => t + v[f[0]] * f[6], 0) + (v.tap === "on" ? 8 : 0.25) + 1, L = gal * 3.785;   // + about 1 gallon for drinking and cooking
-    document.getElementById("wm-total").innerHTML = `<b>💧 About ${Math.round(gal)} gallons (${Math.round(L)} liters) a day</b><small>If there were no tap, you'd have to carry ${Math.round(gal)} gallon jugs home every day. That's about ${Math.round(gal * 8.34)} pounds!</small>
-      <div class="wm-bars">${[["You", L, Math.round(L) + " L"], ["Cape Town's limit during the 2018 drought", 50, "50 L"], ["What the UN says a person needs for basic needs", 100, "50 to 100 L"]].map(([n, l, s]) => `<div><span>${n}</span><i style="--w:${Math.min(100, l / Math.max(L, 100) * 100)}%"></i><b>${s}</b></div>`).join("")}</div>
-      <small>${v.tap === "on" ? "🪥 Tip: turning off the tap while you brush saves up to 8 gallons a day!" : v.shower > 5 ? `🚿 Tip: a 5-minute shower would save about ${Math.round((v.shower - 5) * 2.1)} gallons a day.` : "🌟 You're already saving water. Nice!"}</small>`;
+    document.getElementById("wm-total").innerHTML = `<h3>💧 About ${Math.round(gal)} gallons (${Math.round(L)} liters) a day</h3><p class="soft">If there were no tap, you'd have to carry ${Math.round(gal)} gallon jugs home every day. That's about ${Math.round(gal * 8.34)} pounds!</p>
+      <div class="wm-bars">${[["You", L, Math.round(L) + " L"], ["Cape Town's limit during the 2018 drought", 50, "50 L"], ["What the UN says a person needs for basic needs", 100, "50 to 100 L"]].map(([n, l, s]) => `<div><span>${n}</span><b>${s}</b>${wmMeter(Math.min(100, l / Math.max(L, 100) * 100))}</div>`).join("")}</div>
+      <p>${v.tap === "on" ? "🪥 Tip: turning off the tap while you brush saves up to 8 gallons a day!" : v.shower > 5 ? `🚿 Tip: a 5-minute shower would save about ${Math.round((v.shower - 5) * 2.1)} gallons a day.` : "🌟 You're already saving water. Nice!"}</p>`;
     clearTimeout(wmFootprint.t); wmFootprint.t = setTimeout(() => { const S2 = wmGet(); S2.fp = v; wmSave(S2); }, 500);
   };
   const plc = () => { const n = $app.querySelectorAll("[data-pl]:checked").length; document.getElementById("wm-plc").textContent = n ? `🌟 ${n} pledge${n === 1 ? "" : "s"}. Every drop counts!` : ""; };
   $app.querySelectorAll(".wm-sliders input, .wm-sliders select").forEach(x => x.addEventListener("input", calc)); calc();
-  $app.querySelectorAll("[data-pl]").forEach(c => c.addEventListener("change", () => { const S2 = wmGet(); S2.pledges = [...$app.querySelectorAll("[data-pl]:checked")].map(x => x.dataset.pl); wmSave(S2); if (c.checked) { tone([660, 880], .06, "triangle", .05); kqBurst(8, ["💧", "🤝"]); } plc(); })); plc();
+  $app.querySelectorAll("[data-pl]").forEach(c => c.addEventListener("change", () => { const S2 = wmGet(); S2.pledges = [...$app.querySelectorAll("[data-pl]:checked")].map(x => x.dataset.pl); wmSave(S2); if (c.checked) { sfx.right(); kqBurst(8, ["💧", "🤝"]); } plc(); })); plc();
 }
 /* 🗞️ water in the news */
 function wmNews() {
-  wmScreen("news", "", `<p class="soft wm-tip">Facts checked online in December 2026.</p><div class="wm-fgrid">${WM_NEWS.map(([e, t, x, src]) => `<div class="wm-card"><b><i aria-hidden="true">${e}</i> ${esc(t)}</b><p>${esc(x)}</p><small>📰 ${esc(src)}</small></div>`).join("")}</div>
-    <button class="btn go" type="button" id="wm-tomis">🌍 Start the World Water Missions</button>`);
+  wmScreen("news", "", `<p class="soft">Facts checked online in December 2026.</p><div class="aa-grid">${WM_NEWS.map(([e, t, x, src]) => `<div class="aa-card wm-card"><i>${e}</i><b>${esc(t)}</b><span>${esc(x)}</span><small>📰 ${esc(src)}</small></div>`).join("")}</div>
+    <div class="row"><button class="btn go" type="button" id="wm-tomis">🌍 Start the World Water Missions ▶</button></div>`);
   document.getElementById("wm-tomis").addEventListener("click", wmMissions);
 }
 /* 📖 water words */
 function wmWords() {
   wmScreen("words", `<b>📖 ${WM_WORDS.length} words</b>`, `<input class="pic-search" id="wm-q" type="search" placeholder="🔎 Search the words" autocomplete="off" aria-label="Search the words">
-    <div class="wm-fgrid">${WM_WORDS.map(([w, d, e]) => `<div class="wm-card wm-wc"><div class="wm-wtop"><i aria-hidden="true">${e}</i><b>${esc(w)}</b><button class="chip mini" type="button" data-say="${esc(w + ". " + d)}" aria-label="Read it to me">🔊</button></div><p>${esc(d)}</p></div>`).join("")}</div>
-    <button class="btn go" type="button" id="wm-toquiz">🎯 Quiz me</button>`);
+    <div class="aa-grid">${WM_WORDS.map(([w, d, e]) => `<div class="aa-card wm-card wm-wc"><i>${e}</i><b>${esc(w)}</b><span>${esc(d)}</span><button class="chip mini" type="button" data-say="${esc(w + ". " + d)}" aria-label="Read it to me">🔊 Read it</button></div>`).join("")}</div>
+    <div class="row"><button class="btn go" type="button" id="wm-toquiz">🎯 Quiz me ▶</button></div>`);
   $app.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => svSay(b.dataset.say)));
   document.getElementById("wm-q").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); $app.querySelectorAll(".wm-wc").forEach(c => { c.hidden = !!q && !c.textContent.toLowerCase().includes(q); }); });
   document.getElementById("wm-toquiz").addEventListener("click", wmQuiz);
