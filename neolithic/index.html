@@ -2315,6 +2315,66 @@
   .wr-card { position: relative; display: grid; gap: 3px; justify-items: start; padding: 12px; border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--qa) 26%, transparent), var(--panel-2) 70%); border: 2px solid color-mix(in srgb, var(--qa) 45%, transparent); line-height: 1.3; }
   .wr-e { font-size: 2.2rem; } .wr-rec { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--gold); } .wr-who { font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
   .wr-num { font-weight: 900; background: linear-gradient(90deg, var(--qa), var(--qb)); color: #2a1500; border-radius: 8px; padding: 2px 8px; } .wr-more { color: var(--ink-soft); }
+  /* 💧 Water Mission (built like 📕 Shelf Sorter, in water blues) */
+  .wm { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .wm-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 70px 14px 14px; margin: 6px 0 0; color: #fff; background: linear-gradient(180deg, #0ea5e9, #075985); box-shadow: inset 0 -8px 0 #0c4a6e; }
+  .wm-hero h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; } .wm-hero p { margin: 4px 0 10px; font-weight: 700; }
+  .wm-rain { position: absolute; left: 0; right: 0; top: 0; height: 58px; overflow: hidden; border-bottom: 8px solid #7dd3fc; background: linear-gradient(180deg, #e0f2fe33, transparent); }
+  .wm-rain i { position: absolute; left: var(--x); top: -14px; width: 9px; height: 9px; background: #e0f2fe; border-radius: 0 50% 50% 50%; transform: rotate(45deg) scale(var(--s)); opacity: .9; animation: wmRain 1.6s linear infinite; animation-delay: calc(var(--d) * -1); }
+  @keyframes wmRain { from { top: -14px; } to { top: 58px; } }
+  @media (prefers-reduced-motion: reduce) { .wm-rain i { animation: none; top: calc(var(--d) * 30px); } }
+  .wm-badge { display: inline-flex; align-items: center; gap: 10px; text-align: left; background: #fffbea; color: #0c4a6e; border-radius: 12px; padding: 8px 14px; box-shadow: 0 4px 10px rgba(0,0,0,.35); transform: rotate(-1.5deg); border-top: 6px solid #0ea5e9; } .wm-badge > span { font-size: 2rem; } .wm-badge b, .wm-badge small { display: block; }
+  .wm-alert { display: flex; align-items: center; gap: 12px; text-align: left; border: 2px dashed #0ea5e9; border-radius: 16px; padding: 10px 14px; background: color-mix(in srgb, #0ea5e9 14%, var(--panel-2)); } .wm-alert > span { font-size: 1.8rem; }
+  .wm-alert b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.1rem; } .wm-alert small { display: block; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
+  .wm-modes { display: grid; gap: 8px; }
+  .wm-mode { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 2px solid #0ea5e9; border-radius: 16px; padding: 12px 14px; background: linear-gradient(135deg, color-mix(in srgb, #0ea5e9 28%, transparent), var(--panel-2)); color: inherit; font: inherit; cursor: pointer; }
+  .wm-mode:hover { box-shadow: 0 0 14px #ffbe0b; } .wm-mi { font-size: 2rem; } .wm-mode b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.1rem; } .wm-mode small { color: var(--ink-soft); } .wm-st { margin-left: auto; white-space: nowrap; }
+  .wm-guide { background: var(--panel-2); border-radius: 14px; padding: 10px 12px; } .wm-guide summary { font-weight: 800; cursor: pointer; } .wm-guide p { line-height: 1.5; }
+  .wm-play { background: var(--panel-2); border-radius: 20px; padding: 14px; text-align: center; border: 2px solid #0ea5e9; min-width: 0; } .wm-ask { font-weight: 800; font-size: 1.1rem; margin: 10px 0; line-height: 1.4; } .wm-tip { margin: 0 0 8px; }
+  .wm-pages { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .wm-pg { font: inherit; font-weight: 800; padding: 6px 10px; border-radius: 12px; border: 2px solid color-mix(in srgb, #0ea5e9 50%, var(--line)); background: var(--panel-2); color: var(--ink); cursor: pointer; } .wm-pg.on { background: #0ea5e9; color: #fff; border-color: #0ea5e9; } .wm-pg small { font-weight: 700; opacity: .85; }
+  .wm-sheet { text-align: left; } .wm-sheet .wm-ask, .wm-sheet .wm-tip { text-align: center; }
+  .wm-lines p { margin: 0 0 10px; line-height: 2; }
+  .wm-blank { font: inherit; font-weight: 800; min-width: 6ch; padding: 0 8px; margin: 0 2px; border: 0; border-bottom: 3px solid #0ea5e9; border-radius: 8px 8px 0 0; background: color-mix(in srgb, #0ea5e9 12%, transparent); color: var(--ink); cursor: pointer; line-height: 1.5; }
+  .wm-blank.full { color: #7dd3fc; } .wm-blank.given { color: #c4b5fd; } .wm-blank.cur { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .wm-blank.ok { border-color: #34c26a; background: rgba(52,194,106,.22); color: var(--ink); } .wm-blank.bad { border-color: #ef4b5c; background: rgba(239,75,92,.2); color: var(--ink); }
+  .wm-h { margin: 12px 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.15rem; } .wm-bankh { text-align: center; letter-spacing: 1px; }
+  .wm-bank { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+  .wm-word { font: inherit; font-weight: 700; padding: 6px 10px; border-radius: 10px; border: 3px solid transparent; background: var(--panel); color: var(--ink); cursor: pointer; transition: transform .1s; }
+  .wm-word:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); } .wm-word.used { opacity: .45; text-decoration: line-through; } .wm-word:disabled { cursor: default; }
+  .wm-why { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; text-align: left; }
+  .qz-fb.wm-close { display: block; background: rgba(255,159,28,.16); border: 2px solid #ff9f1c; }
+  .wm-pic { position: relative; max-width: 560px; margin: 0 auto 10px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.3); } .wm-scene { display: block; width: 100%; height: auto; }
+  .wm-spot { position: absolute; transform: translate(-50%, -50%); width: clamp(24px, 7vw, 30px); height: clamp(24px, 7vw, 30px); border-radius: 50%; border: 3px solid #fff; background: #0c4a6e; color: #fff; font: 800 .9rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.45); padding: 0; }
+  .wm-spot.full { background: #0ea5e9; } .wm-spot.cur { outline: 3px solid var(--gold); outline-offset: 2px; } .wm-spot.ok { background: #2f9e44; } .wm-spot.bad { background: #e03131; }
+  .wm-slist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; text-align: left; }
+  .wm-srow { display: flex; align-items: center; gap: 8px; font: inherit; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; text-align: left; }
+  .wm-srow b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: #0c4a6e; color: #fff; font-size: .8rem; } .wm-srow span { font-weight: 700; } .wm-srow:not(.full) span { color: var(--ink-soft); font-weight: 400; font-style: italic; }
+  .wm-srow.cur { border-color: var(--gold); } .wm-srow.ok { border-color: #34c26a; } .wm-srow.bad { border-color: #ef4b5c; }
+  .wm-trail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; font-size: 1.3rem; } .wm-trail i { font-style: normal; font-size: .8rem; color: var(--ink-soft); } .wm-trail-end { margin: 6px 0; }
+  .wm-place { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px; border-radius: 4px 14px 14px 4px; color: #fff; background: linear-gradient(90deg, rgba(0,0,0,.22) 0 10px, transparent 10px), linear-gradient(160deg, #0ea5e9, #075985); box-shadow: 0 8px 18px rgba(0,0,0,.3); animation: kqPopIn .35s; }
+  .wm-pe { font-size: 2.6rem; margin-left: 6px; } .wm-place b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.25rem; } .wm-place small { display: block; opacity: .92; font-weight: 700; }
+  .wm-say { text-align: left; line-height: 1.5; margin: 10px 0 0; font-style: italic; }
+  .wm-opts { display: grid; gap: 8px; } @media (min-width: 620px) { .wm-opts { grid-template-columns: 1fr 1fr; } }
+  .wm-opt { border: 3px solid transparent; border-radius: 16px; padding: 12px; font: inherit; font-weight: 700; color: inherit; cursor: pointer; background: var(--panel); text-align: left; line-height: 1.35; transition: transform .1s; }
+  .wm-opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); } .wm-opt:disabled { cursor: default; }
+  .wm-opt.right { border-color: #fff; box-shadow: 0 0 0 3px #34c26a, 0 0 18px #34c26a; } .wm-opt.close { border-color: #fff; box-shadow: 0 0 0 3px #ff9f1c; } .wm-opt.wrong { opacity: .45; }
+  .wm-mission { text-align: left; } .wm-mission .wm-ask { text-align: left; }
+  .wm-facts { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.45; }
+  .wm-link { margin: 10px 0 0; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, #0ea5e9 14%, var(--panel)); line-height: 1.45; }
+  .wm-hero2 { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: #fffbea; color: #0c4a6e; box-shadow: 0 4px 10px rgba(0,0,0,.25); } .wm-hero2 > span { font-size: 1.8rem; } .wm-hero2 p { margin: 4px 0 0; line-height: 1.45; }
+  .wm-act { margin: 10px 0 12px; padding: 10px 12px; border-radius: 14px; border: 2px dashed #34c26a; background: rgba(52,194,106,.12); line-height: 1.45; }
+  .wm-fp, .wm-pl { text-align: left; } .wm-fp .wm-ask, .wm-fp .wm-tip, .wm-pl .wm-ask, .wm-pl .wm-tip { text-align: center; }
+  .wm-sliders { display: grid; gap: 12px; } .wm-sl { display: grid; gap: 4px; font-weight: 700; } .wm-sl input { width: 100%; accent-color: #0ea5e9; }
+  .wm-sl select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); max-width: 100%; }
+  .wm-total { display: grid; gap: 6px; margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--panel); border: 2px solid #0ea5e9; } .wm-total > b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; } .wm-total small { color: var(--ink-soft); line-height: 1.4; }
+  .wm-bars { display: grid; gap: 6px; } .wm-bars div { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; font-size: .9rem; } .wm-bars i { grid-column: 1 / -1; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #0ea5e9 var(--w), color-mix(in srgb, var(--line) 60%, transparent) var(--w)); }
+  .wm-pledges { display: grid; gap: 6px; } .wm-pledge { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--panel); cursor: pointer; } .wm-pledge input { width: 20px; height: 20px; accent-color: #34c26a; flex: none; } .wm-pledge span { font-size: 1.3rem; } .wm-pledge b { font-weight: 700; line-height: 1.35; }
+  .wm-pledge:has(input:checked) { outline: 2px solid #34c26a; }
+  .wm-fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+  .wm-card { border: 2px solid #0ea5e9; border-radius: 16px; padding: 10px 12px; background: linear-gradient(135deg, color-mix(in srgb, #0ea5e9 20%, transparent), var(--panel-2)); text-align: left; } .wm-card[hidden] { display: none; }
+  .wm-card > b { display: flex; gap: 6px; align-items: center; font-family: var(--display); font-weight: 400; font-size: 1.15rem; } .wm-card > b i { font-style: normal; font-size: 1.4rem; } .wm-card p { margin: 6px 0; line-height: 1.45; } .wm-card small { color: var(--ink-soft); }
+  .wm-wtop { display: flex; align-items: center; gap: 8px; } .wm-wtop i { font-style: normal; font-size: 1.5rem; } .wm-wtop b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; } .wm-wtop .chip { margin-left: auto; }
   /* 🕊️ United Nations (built like 📕 Shelf Sorter, in UN blue) */
   .mun { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .mun-hero { position: relative; overflow: hidden; text-align: center; border-radius: 22px; padding: 70px 14px 14px; margin: 6px 0 0; color: #fff; background: linear-gradient(180deg, #2f6db5, #173a66); box-shadow: inset 0 -8px 0 #0f2847; }
@@ -7151,7 +7211,8 @@ function subjectPick(s) {
       ["🔬 Science Lab", "Sink or float, color mixing, a volcano and a plant you grow", go(() => startScienceLab())],
       ["🐸 Science Hop", "Learn science the way Bunny Hop Typing teaches typing: learn facts, then hop across platforms by answering before they crumble", go(() => startScienceHop())],
       ["🧬 Kingdom Quest", "The six kingdoms of life: race the computer like Head of the Class, plus study cards, sorting, mystery organisms and a final boss", go(() => startKingdomQuest())],
-      ["🧫 Cell City", "Explore a plant cell and an animal cell like a tiny city, then find the parts, sort plant vs. animal, and defend the cell from germs", go(() => startCells())]] }
+      ["🧫 Cell City", "Explore a plant cell and an animal cell like a tiny city, then find the parts, sort plant vs. animal, and defend the cell from germs", go(() => startCells())],
+      ["💧 Water Mission", "Your Earth's Water & the Water Cycle notes, plus real water problems in the world and the kids who are solving them", go(() => startWater())]] }
     : k === "art" ? { title: "🎨 Art", say: "What would you like to do?", btns: [
       hc("art", "Art", " with art questions"),
       ["📝 Practice art questions", "Color, design, and artists", study("art", { alevel: "easy" })],
@@ -35050,6 +35111,441 @@ function munSpeech() {
   });
 }
 NEW_APPS.push({ id: "un", emoji: "🕊️", name: "United Nations", desc: "Model UN practice from the Parliamentary Procedure warm-up sheet: fill in the word bank, learn the words, be the delegate of a different country every day in a practice committee, learn real UN facts, take the Gavel Quiz, and build your opening speech.", added: "2026-12-03", start: () => startUN(), kw: "united nations|model un|model united nations|parliamentary procedure|security council|general assembly|secretary.general|moderated caucus|unmoderated caucus|rapporteur" });
+/* ---------- 💧 Water Mission: the class notes "Earth's Water & the Water Cycle" (topic questions 1 to 5 and Sum It Up), plus real water problems
+   in the world today and true stories of kids who did something about them (facts checked online in December 2026).
+   Built like 📕 Shelf Sorter: a home page with a mission badge and modes that earn up to 3 stars each. */
+const WM_MODES = {
+  sheet: ["📝", "Water Cycle Notes", "All 5 topic questions from your notes: fill in the blanks from the word bank", true],
+  label: ["🗺️", "Label the Water Cycle", "Put every process and reservoir in the right spot on the picture", true],
+  drop: ["💧", "A Drop's Journey", "Be a water drop! Pick the process that moves you around the world", true],
+  missions: ["🌍", "World Water Missions", "Real water problems happening now, and the kids who took action", true],
+  quiz: ["🎯", "Water Quiz", "Questions about the water cycle and the world's water", true],
+  footprint: ["🚿", "My Water Footprint", "How much water do you use? Make a water-saving pledge"],
+  news: ["🗞️", "Water in the News", "What's happening with the world's water right now"],
+  words: ["📖", "Water Words", "Every vocab word from your notes, and more"]
+};
+// 📝 the notes, page by page. {word} is a blank; each page's word bank is its blanks plus a few extra words.
+const WM_PAGES = [
+  { id: "1", ic: "💧", q: "In what way is water important on Earth?", extra: ["salt", "40%", "carbon", "cold"], lines: [
+    "# 📘 Vocab",
+    "{Hydrosphere}: the combined {mass} of water found on, {under}, and {above} the surface of the planet.",
+    "Water is so {necessary} on Earth for many reasons, including…",
+    "# 🌱 Necessary for life",
+    "Water carries {nutrients} to, from, and within {cells}. The human body is about {70%} water! It is also a necessary part of {photosynthesis} in plants. Water is necessary for {life}.",
+    "# 🌍 Affects climate and keeps Earth warm",
+    "Water affects {climate} and keeps Earth {warm}. Water {vapor} in Earth's atmosphere traps {thermal} energy from the Sun. This process is called the {greenhouse} effect. The {amount} of energy that reaches Earth affects {ocean} currents and climate.",
+    "# 🐧 Keeps Earth's temperature regulated",
+    "Water keeps Earth's temperature {regulated}. Water in the {oceans} holds a lot of thermal energy, so it changes Earth's {air} temperature gradually as the {seasons} change."] },
+  { id: "2", ic: "🌍", q: "Where and in what forms is water available on Earth?", extra: ["29%", "10%", "liquid", "saltwater"], lines: [
+    "{71%} of the Earth is {covered} by water.",
+    "But {freshwater} makes up only a {small} fraction ({2.5%}) of all the water on Earth.",
+    "{Most} of the freshwater is {trapped} in {glaciers} and {ice caps}, and is {not} available for {human} use.",
+    "{Clouds} are a collection of tiny water droplets or ice crystals.",
+    "{Gaseous} water in the atmosphere is {water vapor}.",
+    "Ice, or water in the {solid} state, is in ice caps near Earth's {poles} and in glaciers.",
+    "Water {beneath} Earth's surface is called {groundwater}."] },
+  { id: "3", ic: "🔄", q: "How is water recycled by Earth?", extra: ["wind", "hundreds", "stops"], lines: [
+    "The water cycle is the {continuous} movement of water between {land}, {ocean}, and {air} by {natural} processes.",
+    "The two {main} factors that {drive} the water cycle are the sun's {energy} and {gravity}.",
+    "Energy from the sun causes water at Earth's {surface} to {evaporate}. Gravity causes the water to {fall} back to Earth as {precipitation}.",
+    "On Earth's surface, gravity moves water from {higher} to {lower} areas. Water {eventually} returns to the {oceans} and other {storage} areas in the {hydrosphere}. Then, the cycle {continues}.",
+    "🦕 The amount of freshwater on Earth remains {constant} over time. The freshwater we {drink} today has been around for {millions} of years! (The dinosaur on your notes says it might even be dinosaur pee.)"] },
+  { id: "4A", ic: "♨️", q: "What are the processes of the water cycle? (part 1)", extra: ["roots", "solid", "warms"], lines: [
+    "# ♨️ Evaporation",
+    "{Liquid} changes to a {gas} at the {surface} of the liquid and becomes water {vapor} in the {atmosphere}. Water on Earth's surface evaporates because energy from the {sun} breaks the {bonds} between water {molecules}.",
+    "# 🌳 Transpiration",
+    "The evaporation of water from the {leaves} of plants is called {transpiration}. Plants {absorb} most of the water they need from the {ground}. When plants have a good supply of water or air temperatures {rise}, they transpire and {release} even more water vapor into the atmosphere.",
+    "# 🌫️ Condensation",
+    "Water vapor from transpiration and evaporation {collects} in the atmosphere. As the water vapor rises, it {cools} and turns into a liquid. Water vapor {condenses} around {dust} particles in the atmosphere and forms {droplets}. The droplets {combine} and form {clouds}."] },
+  { id: "4B", ic: "🌧️", q: "What are the processes of the water cycle? (part 2)", extra: ["uphill", "high", "boiling"], lines: [
+    "# 🌧️ Precipitation",
+    "Water droplets in clouds eventually {fall} to the ground as {rain}. If temperatures are {low} enough, the droplets will {freeze}. Then they reach Earth's surface as other forms of {precipitation}, such as snow, {sleet}, or {hail}.",
+    "# 🏞️ Runoff",
+    "When precipitation {reaches} Earth's surface, the water flows {downhill} as a result of {gravity}. Water from precipitation that flows over Earth's surface is called {runoff}. Runoff enters {streams} and {rivers} and eventually reaches {lakes} or {oceans}.",
+    "# ❄️ Sublimation",
+    "When {frozen} water of ice or snow changes {directly} into water vapor {without} ever {melting} into liquid water.",
+    "# 🕳️ Infiltration",
+    "The {movement} of water into the ground from the surface of Earth is {infiltration}."] },
+  { id: "5", ic: "🏔️", q: "What are Earth's water reservoirs?", extra: ["precipitation", "evaporation", "short"], lines: [
+    "Water moves {constantly} through the water cycle. However, most water {remains} in {storage} areas for {long} periods of time. A storage area of the water cycle is called a {reservoir}.",
+    "Reservoirs can be {lakes}, {oceans}, {groundwater}, {glaciers}, ice caps, clouds, and the {atmosphere}.",
+    "Some precipitation soaks into the ground and becomes groundwater. “{Aquifers}” are {porous} rock and {soil} where groundwater is stored.",
+    "Runoff can also be stored in the form of {ice} and {snow} on the Earth's {surface}.",
+    "# ✅ Sum it up: match the process",
+    "{condensation} = water vapor cools into a liquid.",
+    "{transpiration} = water is released from the leaves of plants.",
+    "{runoff} = water flows over Earth's surface.",
+    "{infiltration} = water seeps into the ground.",
+    "{sublimation} = frozen water changes into water vapor."] }
+];
+// 🗺️ the labeling picture: [x, y] on a 400 × 280 picture, the right label, and why
+const WM_SPOTS = [
+  [258, 30, "Condensation", "Water vapor cools and turns into droplets, which gather into clouds."],
+  [100, 84, "Precipitation", "Water falls from the clouds as rain, snow, sleet or hail."],
+  [350, 112, "Evaporation", "The sun heats the ocean, and water rises as water vapor (the salt stays behind)."],
+  [274, 106, "Transpiration", "Plants release water vapor from their leaves."],
+  [30, 52, "Sublimation", "Snow and ice turn straight into water vapor without melting."],
+  [262, 192, "Runoff", "Water flows downhill over the surface into rivers, lakes and the ocean."],
+  [66, 206, "Infiltration", "Water soaks down into the ground."],
+  [352, 236, "Oceans", "The biggest reservoir: about 97% of Earth's water, all salty."],
+  [185, 160, "Lakes", "Lakes store freshwater on the surface."],
+  [150, 250, "Groundwater", "Water stored underground in aquifers (porous rock and soil)."],
+  [140, 118, "Ice and snow", "Glaciers, ice caps and snow store most of Earth's freshwater."]
+];
+const WM_SCENE = `<svg class="wm-scene" viewBox="0 0 400 280" role="img" aria-label="A picture of the water cycle: clouds, rain, mountains with snow, a lake, a river, a tree, the ground with groundwater, and the ocean">
+  <defs><linearGradient id="wm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6ff"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient>
+    <marker id="wm-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker></defs>
+  <rect width="400" height="280" fill="url(#wm-sky)"/><circle cx="372" cy="30" r="17" fill="#ffd23f"/>
+  <g fill="#fff" stroke="#8fb3cf" stroke-width="1.5"><ellipse cx="96" cy="42" rx="26" ry="13"/><ellipse cx="120" cy="33" rx="22" ry="15"/><ellipse cx="142" cy="43" rx="20" ry="11"/><ellipse cx="270" cy="44" rx="24" ry="12"/><ellipse cx="292" cy="35" rx="20" ry="14"/><ellipse cx="312" cy="45" rx="18" ry="10"/></g>
+  <g stroke="#2f6fd6" stroke-width="2" stroke-linecap="round">${[92, 104, 116, 128, 140].map((x, i) => `<line x1="${x}" y1="${58 + i % 2 * 6}" x2="${x - 4}" y2="${70 + i % 2 * 6}"/><line x1="${x - 6}" y1="${80 + i % 2 * 5}" x2="${x - 10}" y2="${92 + i % 2 * 5}"/>`).join("")}</g>
+  <polygon points="0,170 45,78 82,138 122,95 178,170" fill="#7b8794"/><polygon points="45,78 34,100 42,96 50,103 56,95" fill="#fff"/><polygon points="122,95 111,114 119,110 126,116 132,110" fill="#fff"/>
+  <rect x="0" y="168" width="292" height="112" fill="#8b6b4a"/><rect x="0" y="166" width="292" height="7" fill="#66bb6a"/>
+  <rect x="14" y="238" width="262" height="22" rx="11" fill="#2f6fd6" opacity=".6"/>
+  <ellipse cx="185" cy="171" rx="30" ry="6" fill="#2f6fd6"/>
+  <path d="M128 122 C 134 146, 150 158, 158 169 M 214 172 C 238 178, 262 182, 292 184" stroke="#2f6fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="292" y="160" width="108" height="120" fill="#1d5fbf"/><path d="M296 176 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 M296 200 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" stroke="#9fd0ff" stroke-width="2" fill="none"/>
+  <rect x="244" y="140" width="6" height="28" fill="#7a4b23"/><circle cx="247" cy="132" r="15" fill="#2f9e44"/><circle cx="238" cy="140" r="9" fill="#37b24d"/><circle cx="257" cy="140" r="9" fill="#37b24d"/>
+  <g stroke="#1e3a5f" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#wm-ar)">
+    <path d="M336 156 C 326 130, 346 110, 334 66"/><path d="M247 114 C 241 100, 253 90, 260 62"/><path d="M48 80 C 40 70, 56 62, 70 52"/>
+    <path d="M60 180 L60 228"/><path d="M76 180 L76 228"/><path d="M226 176 C 240 181, 252 184, 268 186" stroke-dasharray="0"/></g>
+</svg>`;
+// 💧 a drop's journey: each place has one or more things that can happen there, and where the drop goes next
+const WM_DROP = {
+  ocean: { e: "🌊", n: "the ocean", stay: "about 3,200 years", d: 3200 * 365, v: [
+    ["Salty water is all around you. The sun warms the surface, and you start to feel lighter and lighter…", "Which process lifts you up into the air?", "Evaporation", ["Infiltration", "Runoff"], "The sun's energy breaks the bonds between water molecules, and you float up as water vapor. The salt stays behind, so now you're freshwater!", ["air"]]] },
+  air: { e: "🌫️", n: "the atmosphere", stay: "about 9 days", d: 9, v: [
+    ["You're invisible water vapor, rising higher. Up here the air is cold, and you bump into a tiny speck of dust…", "You cool down and turn into a tiny liquid droplet. What's that called?", "Condensation", ["Evaporation", "Sublimation"], "Condensation: water vapor cools and turns into liquid, often around dust. Billions of droplets together make a cloud.", ["cloud"]]] },
+  cloud: { e: "☁️", n: "a cloud", stay: "part of your 9 days in the air", d: 0, v: [
+    ["You bump into other droplets and join them. You get bigger and heavier, until the air can't hold you up…", "What happens next?", "Precipitation", ["Transpiration", "Infiltration"], "Precipitation: water falls from clouds as rain, or as snow, sleet or hail when it's cold enough. Gravity pulls you down!", ["ocean", "lake", "snow", "land", "land"]]] },
+  snow: { e: "🏔️", n: "a mountain glacier", stay: "20 to 100 years", d: 60 * 365, v: [
+    ["You landed as a snowflake on a high mountain and got packed into glacier ice. Years later, on a dry, sunny, windy day…", "You turn straight from ice into water vapor, without melting. What's that called?", "Sublimation", ["Evaporation", "Condensation"], "Sublimation: ice or snow changes straight into water vapor without melting into liquid first.", ["air"]],
+    ["You landed as snow on a mountain. Spring comes, the sun melts you, and you trickle downhill over the rocks…", "Melted snow flowing downhill over the ground is called…", "Runoff", ["Infiltration", "Transpiration"], "Snowmelt runoff: melted snow flows downhill because of gravity, into streams and rivers.", ["river"]]] },
+  land: { e: "🌱", n: "the ground", stay: "1 to 2 months in the soil", d: 45, v: [
+    ["You splashed onto a grassy field. The soil is soft and full of tiny spaces…", "You soak down into the ground. What's that called?", "Infiltration", ["Runoff", "Condensation"], "Infiltration: water moves from the surface down into the ground. Some of it reaches an aquifer and becomes groundwater.", ["ground"]],
+    ["You landed on a parking lot. The pavement is hard, so you can't soak in, and you rush toward a storm drain…", "Water flowing over Earth's surface is called…", "Runoff", ["Infiltration", "Sublimation"], "Runoff: water flows over the surface into streams and rivers. Hard surfaces like pavement make more runoff, and it washes litter into rivers.", ["river"]],
+    ["You soaked into the soil next to a sunflower. Its roots absorb you, and you travel up the stem into a leaf. On a hot day, you escape through a tiny hole in the leaf…", "Water escaping from the leaves of plants is called…", "Transpiration", ["Precipitation", "Condensation"], "Transpiration: plants absorb water from the ground and release water vapor from their leaves, especially when it's hot.", ["air"]]] },
+  river: { e: "🏞️", n: "a river", stay: "2 to 6 months", d: 120, v: [
+    ["You're rushing downstream with lots of other water, past rocks and fish…", "Which force pulls you downhill toward the lake or the ocean?", "Gravity", ["The sun's energy", "Wind"], "Gravity is one of the two main drivers of the water cycle. It moves water from higher to lower places. (The other driver is the sun's energy.)", ["ocean", "lake"]]] },
+  lake: { e: "🛶", n: "a lake", stay: "50 to 100 years", d: 75 * 365, v: [
+    ["You're in a calm lake. A duck paddles by. On a hot summer afternoon, the sun beats down on the water…", "Which process takes you back up into the sky?", "Evaporation", ["Infiltration", "Precipitation"], "Evaporation happens from lakes and rivers too, not just the ocean.", ["air"]],
+    ["You sink to the muddy bottom of the lake, where there are cracks in the sandy soil and rock…", "You seep down into the ground below the lake. What's that called?", "Infiltration", ["Sublimation", "Transpiration"], "Infiltration: water soaks into the ground, and it can refill an aquifer.", ["ground"]]] },
+  ground: { e: "🪨", n: "groundwater in an aquifer", stay: "100 to 10,000 years", d: 150 * 365, v: [
+    ["You're groundwater now, stored in the tiny spaces of porous rock and soil. A tree's long roots reach down to you…", "The roots absorb you, you climb to a leaf, and you escape as water vapor. That's…", "Transpiration", ["Condensation", "Runoff"], "Plants absorb most of the water they need from the ground, then transpire it from their leaves.", ["air"]],
+    ["You're groundwater, moving slowly through porous rock. A family's well pumps you up, and someone drinks you on a hot day! Later you go down the drain, get cleaned at a treatment plant, and are let out into a river…", "Which force carries you downstream?", "Gravity", ["Sublimation", "The moon"], "Gravity moves water from higher to lower places, so the river carries you toward the sea.", ["river"]]] }
+};
+// 🌍 world water missions: real problems (facts checked online in December 2026), a choice to make (2 stars for the best one), and kids who took action
+const WM_MISSIONS = [
+  { e: "🚰", t: "Clean water for everyone", where: "Around the world",
+    facts: ["In 2024, about 2.1 billion people (1 in 4 people on Earth) still didn't have safe drinking water at home whenever they needed it.", "106 million people still drank water straight from rivers, lakes or ponds.", "Good news: from 2015 to 2024, 961 million people got safe drinking water for the first time. (WHO and UNICEF, 2025)"],
+    link: "Only 2.5% of Earth's water is fresh, and most of that is frozen in glaciers and ice caps. Groundwater in aquifers is one of the best places to find clean water.",
+    ask: "A village's only water is a muddy pond that makes kids sick. Which plan helps the most, for the longest time?",
+    opts: [["Dig a well down to clean groundwater in an aquifer, and teach everyone how to keep it clean", 2, "That's the plan real water charities use. A well can give clean water for many years."], ["Truck in bottled water every week", 1, "It helps today, but it costs a lot, makes plastic waste, and stops when the trucks stop."], ["Boil the pond water before drinking it", 1, "Boiling kills germs, so it's a good emergency step. But it needs fuel every day, and it doesn't remove mud or chemicals."], ["Tell the kids to drink less water", 0, "Everyone needs water to live. It carries nutrients to your cells!"]],
+    heroes: [["Ryan Hreljac", "age 6, Canada", "In first grade, Ryan learned that some kids walked for hours to get dirty water. He did extra chores and earned $70, then found out a well cost $2,000, so he kept going. His first well was built at Angolo Primary School in Uganda, and in 2001 he started Ryan's Well Foundation."]],
+    act: "With a grown-up, hold a bake sale or lemonade stand for a clean-water charity." },
+  { e: "🪣", t: "The walk for water", where: "Africa, Asia and other places",
+    facts: ["Women and girls around the world spend about 200 million hours every day collecting water (UNICEF, 2016). That's more than 22,800 years, every single day!", "In some places, carrying water takes so long that kids miss school."],
+    link: "Precipitation isn't spread out evenly. Some places get lots of rain, and others stay dry for months, so people have to go farther to find water.",
+    ask: "Amina walks 2 hours every morning to fetch water, so she misses school. What would help her the most?",
+    opts: [["A safe water tap or well close to her home or school", 2, "Yes! When water is close by, kids (especially girls) can spend that time in school."], ["A water filter at home", 1, "A filter makes water safer, which is great, but she still has the long walk."], ["A bigger bucket", 0, "A bigger bucket is heavier to carry, and she still has to walk 2 hours."], ["Walking faster", 0, "That's not fair to Amina! The real fix is bringing water closer."]],
+    heroes: [], fact: "🎯 In 2015, every UN member state agreed on Goal 6: clean water and toilets for everyone by 2030.",
+    act: "With a grown-up's OK, carry a full gallon jug of water (about 8 pounds) around your yard or hallway. Now imagine carrying several, every day." },
+  { e: "🏙️", t: "Day Zero in Cape Town", where: "Cape Town, South Africa",
+    facts: ["In 2018, after three dry years in a row, Cape Town almost ran out of water. The city planned for a “Day Zero,” when most taps would be turned off.", "Starting February 1, 2018, each person was allowed only 50 liters a day (about 13 gallons). People took very short showers and reused water, and the city cut its water use by more than half.", "It worked: Day Zero never came, and the rain came back."],
+    link: "A drought means less precipitation, so less runoff flows into the lakes and dams (reservoirs) that store a city's water.",
+    ask: "Your town is down to 50 liters per person a day, and a 10-minute shower uses about 80 liters. What's the smartest plan?",
+    opts: [["2-minute showers, turning off the tap while brushing, and using leftover shower water to flush the toilet", 2, "That's what Cape Town families really did. Every drop got used twice!"], ["Just taking shorter showers", 1, "A good start! But to stay under 50 liters, you have to save water in lots of ways."], ["Filling a swimming pool before the limits start", 0, "That takes tens of thousands of liters and leaves less for everyone else."], ["Skipping showers, but watering the lawn every day", 0, "Lawns drink a lot of water. In a drought, watering lawns is one of the first things to stop."]],
+    heroes: [], fact: "🚿 Cape Town showed that when everyone works together, a whole city can save water fast.",
+    act: "Time your shower with one song, and try to finish before it ends." },
+  { e: "🏔️", t: "Melting glaciers", where: "Mountains all over the world",
+    facts: ["Glaciers have lost more than 9,000 billion tonnes of ice since 1975. That's like a block of ice the size of Germany, 25 meters thick (World Glacier Monitoring Service).", "2022 to 2024 was the biggest three-year loss of glacier ice ever measured.", "More than 2 billion people live where the rivers start in mountains with snow and ice. That's why the UN made 2025 the International Year of Glaciers' Preservation, with March 21 as World Day for Glaciers."],
+    link: "Most of Earth's freshwater is frozen in glaciers and ice caps. In summer, snowmelt runoff feeds the rivers when there's little rain.",
+    ask: "Why should a farmer far below a mountain care that the mountain's glacier is shrinking?",
+    opts: [["Glacier meltwater runs off into the river that waters the farm in dry summers, so a smaller glacier means less water later", 2, "Exactly. Glaciers are like water towers that save winter snow for summer."], ["More melting means more river water forever", 1, "For a while rivers can get extra water, but once the glacier gets small, the river shrinks. Scientists call that turning point “peak water.”"], ["Rain will always replace the glacier", 0, "Rain helps, but it often doesn't come in the dry season, when water is needed most. Glaciers store water for later."], ["Melting glaciers make the farm colder", 0, "Glaciers are shrinking because the world is getting warmer, not colder."]],
+    heroes: [], fact: "🧊 South Cascade Glacier in Washington State was named the 2025 Glacier of the Year.",
+    act: "Save energy: turn off lights and screens, and walk or bike when you can. Burning less fuel means less warming." },
+  { e: "🧪", t: "Lead in the pipes", where: "Flint, Michigan, USA",
+    facts: ["In 2014, Flint switched to a new water source, and the water wasn't treated the right way. It made old pipes leak lead, a poison, into people's tap water.", "You can't see, smell or taste lead in water, so only a test can find it."],
+    link: "Water dissolves and carries things, like nutrients to your cells. But it can also carry pollution, like lead from old pipes.",
+    ask: "Your tap water looks clear but tastes like metal. What should you do first?",
+    opts: [["Tell a grown-up, get the water tested, and drink filtered or bottled water until you know it's safe", 2, "Perfect. A test is the only way to know what's in water."], ["It looks clear, so it's fine", 0, "Clear water can still have lead in it. You can't see, smell or taste it."], ["Boil it first", 0, "Boiling kills germs but does NOT remove lead. As water boils away, the lead gets even more concentrated!"], ["Add lemon to hide the taste", 0, "That hides the taste, not the problem. Tell a grown-up and get it tested."]],
+    heroes: [["Mari Copeny", "age 8, Flint", "In 2016, Mari wrote to President Obama and asked him to come see Flint's water problem. He wrote back and visited Flint that May. She became known as “Little Miss Flint.”"], ["Gitanjali Rao", "age 11, Colorado", "Upset about Flint, Gitanjali invented Tethys, a small device that tests water for lead faster. She won the 2017 Discovery Education 3M Young Scientist Challenge, and in 2020 TIME named her its first-ever Kid of the Year."]],
+    act: "Ask a grown-up whether your home's water has ever been tested, and find out where your water comes from." },
+  { e: "🌧️", t: "Wilder weather", where: "Everywhere",
+    facts: ["For every 1°C (1.8°F) of warming, air can hold about 7% more water vapor (IPCC). More water vapor means heavier downpours and more flooding in many places.", "At the same time, heat makes water evaporate from soil faster, so droughts can get worse in other places."],
+    link: "The greenhouse effect traps heat. More heat speeds up evaporation, and more water vapor means more condensation and precipitation.",
+    ask: "Why can a warmer world have BOTH worse floods and worse droughts?",
+    opts: [["Heat speeds up evaporation, which dries out land in some places, and warm air holds more water vapor, so storms drop more rain in others", 2, "Exactly. Scientists say warming is speeding up the whole water cycle."], ["Floods and droughts cancel each other out", 0, "They don't cancel out: they happen in different places and at different times."], ["Warm air holds less water", 0, "It's the opposite: warm air holds MORE water vapor."], ["Because of the moon", 0, "The moon pulls on the oceans to make tides, but it doesn't cause floods and droughts on land."]],
+    heroes: [], fact: "🌡️ This is why scientists say climate change is speeding up the water cycle.",
+    act: "Plant trees and native plants. Their roots help rain infiltrate the ground instead of rushing off as runoff." },
+  { e: "🧴", t: "Plastic rivers", where: "Rivers and oceans",
+    facts: ["About 11 million metric tons of plastic flows into the ocean every year (Pew Charitable Trusts, 2020).", "Much of it starts on land: rain washes litter into storm drains, streams and rivers, and they carry it to the sea."],
+    link: "Runoff! Water flowing over the ground carries whatever is in its way, including trash.",
+    ask: "A candy wrapper is dropped on a street far away from the ocean. How can it end up in the sea?",
+    opts: [["Rain runoff washes it into a storm drain, and streams and rivers carry it to the ocean", 2, "Right. Storm drains usually flow straight into streams and rivers, without being cleaned."], ["Wind blows it all the way there", 1, "Wind can move trash, but flowing water carries much more of it, much farther."], ["It can't, because it's too far away", 0, "Rivers connect almost every place to the sea, even towns hundreds of miles away."], ["Infiltration carries it through the ground", 0, "Soil filters out trash, so water that soaks into the ground leaves the wrapper behind."]],
+    heroes: [["Boyan Slat", "age 18, the Netherlands", "In 2012, Boyan gave a talk about cleaning plastic out of the ocean. The next year he started The Ocean Cleanup, which now also catches plastic in rivers before it reaches the sea."]],
+    act: "With gloves and a grown-up, pick up litter, especially near storm drains, and carry a refillable water bottle." },
+  { e: "🪨", t: "Disappearing groundwater", where: "Farms around the world",
+    facts: ["Many farms pump water out of aquifers to grow crops.", "In some places, like parts of the High Plains Aquifer under the Great Plains of the United States, people pump water out faster than rain and snow can refill it, so the water level keeps dropping."],
+    link: "Aquifers refill through infiltration, which can take hundreds or even thousands of years.",
+    ask: "How does rain refill an aquifer?",
+    opts: [["Infiltration: water soaks down through soil and porous rock", 2, "Yes! But it's slow, so an aquifer can be emptied much faster than it refills."], ["Runoff into rivers", 0, "Runoff flows over the surface. To refill an aquifer, water has to soak in."], ["Condensation underground", 0, "Condensation is water vapor turning into liquid, up in the air."], ["Sublimation", 0, "Sublimation is ice turning straight into water vapor."]],
+    heroes: [["Autumn Peltier", "age 13, Canada", "Autumn, from Wiikwemkoong First Nation, started speaking up for clean water when she was 8. In 2018, at 13, she spoke to the whole UN General Assembly (standing on a stool to reach the microphone!) and told world leaders to “warrior up” to protect water. At 14 she became Chief Water Commissioner for the Anishinabek Nation."]],
+    act: "Choose plants that don't need much water, and water gardens in the early morning, when less evaporates." }
+];
+// 🚿 water footprint: [id, label, emoji, min, max, start value, gallons each, unit] (EPA WaterSense numbers: showers about 2.1 gallons a minute, toilets 1.6 gallons a flush)
+const WM_FP = [["shower", "Minutes in the shower each day", "🚿", 0, 30, 8, 2.1, "min"], ["bath", "Baths each week (about half a tub)", "🛁", 0, 7, 0, 35 / 7, "baths"], ["flush", "Toilet flushes each day", "🚽", 0, 12, 5, 1.6, "flushes"], ["hands", "Hand washes each day", "🧼", 0, 15, 6, 0.5, "washes"]];
+const WM_PLEDGES = [["tap", "🪥", "Turn off the tap while I brush my teeth (that saves up to 8 gallons a day)"], ["short", "🚿", "Keep my showers to 5 minutes or less"], ["leak", "💧", "Tell a grown-up about drips and leaks (leaks waste about 180 gallons a week in an average home)"], ["bottle", "🧴", "Use a refillable water bottle"], ["litter", "🧤", "Pick up litter so it doesn't wash into rivers"], ["full", "🧺", "Only run the dishwasher and washing machine when they're full"], ["morning", "🌅", "Water plants in the early morning, when less evaporates"], ["learn", "🌍", "Learn about a clean-water charity and tell my family about it"]];
+const WM_NEWS = [
+  ["🗓️", "Next week: the UN 2026 Water Conference", "From December 8 to 10, 2026, countries meet in Abu Dhabi, United Arab Emirates, for the UN 2026 Water Conference, hosted by the UAE and Senegal. It's only the third UN Water Conference since 1977, and the first one about speeding up Goal 6: clean water and toilets for everyone by 2030.", "UN-Water and the UN"],
+  ["🚰", "1 in 4 people", "In 2024, 2.1 billion people still didn't have safe drinking water at home, and 3.4 billion didn't have safe toilets. But since 2015, 961 million people got safe drinking water for the first time.", "WHO and UNICEF, August 2025"],
+  ["🏔️", "Glaciers in trouble", "2022 to 2024 was the biggest three-year loss of glacier ice ever measured. The UN made 2025 the International Year of Glaciers' Preservation, and every March 21 is now World Day for Glaciers.", "World Meteorological Organization"],
+  ["🎤", "A 13-year-old at the UN", "In March 2018, Autumn Peltier, 13, spoke to the UN General Assembly as the UN started its Water Action Decade (2018 to 2028). She told world leaders it's time to “warrior up” for water.", "CBC News"],
+  ["🌡️", "A faster water cycle", "Air can hold about 7% more water vapor for every 1°C of warming, so heavy rainstorms are getting stronger in many places.", "IPCC (the UN's climate scientists)"],
+  ["🧒", "Kids who made a difference", "Ryan Hreljac (6) raised money for wells. Mari Copeny (8) got a President to visit Flint. Gitanjali Rao (11) invented a lead tester. Autumn Peltier (13) spoke at the UN. You don't have to wait until you grow up!", "See World Water Missions"],
+  ["🚿", "Leaks add up", "Household leaks can waste about 180 gallons a week in an average home, and nearly 1 trillion gallons a year across the US.", "EPA WaterSense"],
+  ["🧍", "You're mostly water", "Up to 60% of a grown-up's body is water, and babies are about 75% water. (Your notes say about 70%, which is in between!)", "U.S. Geological Survey"]
+];
+const WM_WORDS = [["Hydrosphere", "All the water on, under and above Earth's surface: oceans, ice, groundwater, lakes, rivers, clouds and water vapor.", "🌐"], ["Water cycle", "The continuous movement of water between land, ocean and air, driven by the sun's energy and gravity.", "🔄"], ["Evaporation", "Liquid water turns into a gas (water vapor) at its surface, using energy from the sun.", "♨️"], ["Transpiration", "Water vapor released from the leaves of plants. (Not “transportation”!)", "🌳"], ["Condensation", "Water vapor cools and turns back into liquid droplets, often around dust. It makes clouds.", "🌫️"], ["Precipitation", "Water falling from clouds: rain, snow, sleet or hail.", "🌧️"], ["Runoff", "Water from precipitation that flows over Earth's surface into streams, rivers, lakes and oceans.", "🏞️"], ["Infiltration", "Water soaking down into the ground from the surface.", "🕳️"], ["Sublimation", "Ice or snow changing straight into water vapor without melting first.", "❄️"], ["Reservoir", "A storage area of the water cycle, like oceans, lakes, glaciers, groundwater or the atmosphere. (It can also mean a lake made to store water for a town.)", "🏔️"], ["Aquifer", "Porous rock and soil underground where groundwater is stored.", "🪨"], ["Groundwater", "Water beneath Earth's surface, filling the spaces in soil and rock.", "💧"], ["Water vapor", "Water as an invisible gas in the air.", "💨"], ["Glacier", "A huge, slow-moving body of ice on land, made of packed snow.", "🧊"], ["Ice cap", "A thick layer of ice covering a large area of land, like near the poles.", "🐧"], ["Freshwater", "Water that isn't salty. Only about 2.5% of Earth's water is fresh.", "🚰"], ["Saltwater", "Salty water, like the ocean. About 97% of Earth's water is salty.", "🌊"], ["Greenhouse effect", "Gases like water vapor trap the sun's heat in the atmosphere and keep Earth warm.", "🌡️"], ["Photosynthesis", "How plants use sunlight, water and carbon dioxide to make their food.", "🌱"], ["Porous", "Full of tiny holes or spaces that water can move through, like a sponge.", "🧽"], ["Drought", "A long time with much less precipitation than normal.", "🏜️"], ["Watershed", "All the land where rain and snow drain into the same river or lake.", "🗺️"], ["Desalination", "Taking the salt out of seawater to make freshwater. It works, but it uses a lot of energy.", "🏭"], ["Sanitation", "Safe toilets, and ways to keep human waste out of drinking water.", "🚽"], ["Goal 6", "The UN's goal of clean water and sanitation for everyone by 2030.", "🎯"]];
+const WM_QUIZ = [
+  ["About what percent of Earth is covered by water?", ["71%", "50%", "25%", "90%"], "71% of Earth's surface is covered by water."],
+  ["About what percent of Earth's water is freshwater?", ["2.5%", "25%", "50%", "71%"], "Only about 2.5% is fresh. The rest is salty ocean water."],
+  ["Where is most of Earth's freshwater?", ["Frozen in glaciers and ice caps", "In lakes", "In rivers", "In clouds"], "Most freshwater is trapped in glaciers and ice caps, so people can't use it."],
+  ["What are the two main factors that drive the water cycle?", ["The sun's energy and gravity", "Wind and the moon", "Fish and plants", "Clouds and rain"], "The sun's energy makes water evaporate, and gravity pulls it back down and downhill."],
+  ["Which process is “water vapor cools into a liquid”?", ["Condensation", "Precipitation", "Evaporation", "Sublimation"], "Condensation: water vapor cools and becomes liquid droplets, which form clouds."],
+  ["Which process is “water is released from the leaves of plants”?", ["Transpiration", "Transportation", "Infiltration", "Condensation"], "Transpiration (not transportation!) is water vapor escaping from leaves."],
+  ["Which process is “water flows over Earth's surface”?", ["Runoff", "Infiltration", "Evaporation", "Condensation"], "Runoff flows into streams, rivers, lakes and oceans."],
+  ["Which process is “water seeps into the ground”?", ["Infiltration", "Runoff", "Sublimation", "Transpiration"], "Infiltration is water soaking into the ground."],
+  ["Which process is “frozen water changes into water vapor”?", ["Sublimation", "Evaporation", "Melting", "Condensation"], "Sublimation skips the liquid step. Evaporation starts with liquid water."],
+  ["Which process turns liquid water into a gas using the sun's energy?", ["Evaporation", "Condensation", "Precipitation", "Infiltration"], "Evaporation: the sun breaks the bonds between water molecules."],
+  ["Rain, snow, sleet and hail are all kinds of…", ["Precipitation", "Condensation", "Transpiration", "Runoff"], "Precipitation is water falling from clouds."],
+  ["What is a storage area of the water cycle called?", ["A reservoir", "A cycle", "A molecule", "A process"], "Reservoirs include oceans, lakes, glaciers, groundwater and the atmosphere."],
+  ["What are aquifers?", ["Porous rock and soil where groundwater is stored", "Frozen lakes", "Clouds made of ice", "Fast rivers"], "Aquifers hold groundwater in the spaces between rock and soil."],
+  ["What is water beneath Earth's surface called?", ["Groundwater", "Runoff", "Water vapor", "Saltwater"], "Groundwater fills the spaces in soil and rock underground."],
+  ["What is the hydrosphere?", ["All the water on, under and above Earth's surface", "The air around Earth", "All living things", "Earth's rocky crust"], "The hydrosphere is the combined mass of all of Earth's water."],
+  ["How does water vapor help keep Earth warm?", ["It traps thermal energy from the sun (the greenhouse effect)", "It reflects all sunlight away", "It makes wind", "It cools the oceans"], "Water vapor traps heat in the atmosphere. That's part of the greenhouse effect."],
+  ["Does the amount of freshwater on Earth change much over time?", ["No. It stays about the same, and it keeps getting recycled", "It doubles every year", "It's brand new every day", "It's almost all gone"], "The same water has been cycling for millions of years. You might be drinking dinosaur-era water!"],
+  ["Why does the ocean make temperatures change slowly as seasons change?", ["Water holds a lot of thermal energy", "Ocean water is always cold", "Fish make heat", "Waves block the wind"], "Water stores lots of heat and lets it go slowly."],
+  ["When ocean water evaporates, what happens to the salt?", ["It stays behind in the ocean", "It goes up into the clouds", "It rains back down as salt", "It turns into sugar"], "Only water evaporates, so rain is freshwater."],
+  ["Water carries ___ to, from and within cells.", ["Nutrients", "Rocks", "Sunlight", "Metal"], "Water carries nutrients through living things."],
+  ["Gravity moves water from…", ["Higher places to lower places", "Lower places to higher places", "The ocean to mountaintops", "Clouds up to space"], "That's why rivers flow downhill to the sea."],
+  ["In 2024, about how many people didn't have safe drinking water at home?", ["About 2.1 billion (1 in 4 people)", "About 1 million", "Nobody", "Everyone"], "WHO and UNICEF reported 2.1 billion people in 2025."],
+  ["What is the UN's Goal 6?", ["Clean water and sanitation for everyone", "Zero hunger", "Quality education", "Life on land"], "Goal 6 aims for clean water and toilets for everyone by 2030."],
+  ["Where and when is the UN 2026 Water Conference?", ["Abu Dhabi, December 8 to 10, 2026", "New York, January 2026", "Tokyo, July 2026", "Paris, March 2027"], "It's hosted by the United Arab Emirates and Senegal."],
+  ["During the 2018 drought, how much water could each person in Cape Town use a day?", ["50 liters (about 13 gallons)", "500 liters", "5 liters", "There was no limit"], "50 liters a day, and the city avoided “Day Zero.”"],
+  ["For every 1°C of warming, air can hold about how much more water vapor?", ["About 7%", "About 70%", "None", "Twice as much"], "That's why heavy rainstorms are getting stronger."],
+  ["Does boiling water remove lead?", ["No, and boiling can make the lead more concentrated", "Yes, completely", "Only if you add salt", "Only on Tuesdays"], "Boiling kills germs, but it doesn't remove lead."],
+  ["Who invented Tethys, a lead tester, at age 11?", ["Gitanjali Rao", "Mari Copeny", "Autumn Peltier", "Ryan Hreljac"], "Gitanjali Rao became TIME's first Kid of the Year in 2020."],
+  ["Who started raising money for a well at age 6?", ["Ryan Hreljac", "Boyan Slat", "Gitanjali Rao", "Mari Copeny"], "His first well was built in Uganda, and he started Ryan's Well Foundation."],
+  ["Who spoke to the UN General Assembly about water at age 13?", ["Autumn Peltier", "Gitanjali Rao", "Mari Copeny", "Ryan Hreljac"], "She told world leaders to “warrior up” to protect water."],
+  ["Who wrote to President Obama about Flint's water at age 8?", ["Mari Copeny", "Autumn Peltier", "Gitanjali Rao", "Boyan Slat"], "She became known as “Little Miss Flint.”"],
+  ["How can a candy wrapper on a faraway street reach the ocean?", ["Runoff carries it into storm drains, streams and rivers", "It can't", "Infiltration carries it underground", "Sublimation"], "Storm drains usually flow straight into streams and rivers."],
+  ["How do aquifers refill?", ["Infiltration: water soaks down through soil and rock", "Condensation underground", "Runoff over the surface", "Sublimation"], "It's slow, so aquifers can be emptied faster than they refill."],
+  ["Every day, women and girls around the world spend about how long collecting water?", ["200 million hours", "200 hours", "2,000 hours", "2 hours"], "UNICEF says that's more than 22,800 years, every day."],
+  ["Which year was the International Year of Glaciers' Preservation?", ["2025", "1975", "2000", "2050"], "And March 21 is World Day for Glaciers."],
+  ["About how much water can leaks waste in an average home?", ["About 180 gallons a week", "About 1 gallon a year", "None at all", "About 1 cup a month"], "That's why it's worth telling a grown-up about drips."]
+];
+const wmCan = () => !!SITE_WHO && SITE_WHO !== "guest";
+const wmGet = () => { const v = (wmCan() && store.get("wm_v1", null)) || {}; return { ...v, best: v.best && typeof v.best === "object" ? v.best : {}, pages: v.pages && typeof v.pages === "object" ? v.pages : {}, pledges: Array.isArray(v.pledges) ? v.pledges : [], fp: v.fp && typeof v.fp === "object" ? v.fp : {} }; };
+const wmSave = S => { if (wmCan()) store.set("wm_v1", S); };
+const wmStars = pct => pct >= 90 ? 3 : pct >= 75 ? 2 : 1;
+const wmTop = extra => `<div class="row qz-top"><button class="chip" id="wm-home" type="button">⬅ Water Mission</button>${extra || ""}</div>`;
+function wmScreen(mode, hud, inner) {
+  const [ic, t] = WM_MODES[mode];
+  appScreen(`💧 Water Mission · ${ic} ${t}`, `<div class="wm">${wmTop(hud ? `<span class="qz-hud">${hud}</span>` : "")}${inner}</div>`);
+  document.getElementById("wm-home").addEventListener("click", () => startWater());
+}
+function startWater(view = "home") {
+  ({ sheet: wmSheet, label: wmLabel, drop: wmDrop, missions: wmMissions, quiz: wmQuiz, footprint: wmFootprint, news: wmNews, words: wmWords }[view] || wmHome)();
+}
+function wmScores() { const S = wmGet(), q = qzBest("water"); return { ...S.best, ...(q ? { quiz: q } : {}) }; }
+function wmHome() {
+  const S = wmGet(), sc = wmScores(), stars = ["sheet", "label", "drop", "missions", "quiz"].reduce((t, k) => t + (sc[k]?.stars || 0), 0), pages = Object.keys(S.pages).length;
+  const rank = stars >= 13 ? "🌎 Planet Protector" : stars >= 9 ? "🏞️ River Guardian" : stars >= 5 ? "🌊 Stream Keeper" : "💧 Raindrop";
+  appScreen("💧 Water Mission", `<div class="wm"><div class="wm-hero"><div class="wm-rain" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${3 + i * 5.5}%;--d:${(i * 0.37) % 1.6}s;--s:${0.7 + (i * 7) % 5 / 10}"></i>`).join("")}</div><h2>💧 Water Mission</h2><p>Learn how Earth's water works, then help solve real water problems!</p>
+      <div class="wm-badge"><span>🪪</span><div><small>Water Mission ID</small><b>${esc(SITE_NAME || "Water Hero")}</b><small>${rank} · ⭐ ${stars} / 15${S.pledges.length ? ` · 🤝 ${S.pledges.length} pledge${S.pledges.length === 1 ? "" : "s"}` : ""}</small></div></div></div>
+    ${wmCan() ? "" : `<p class="mt-guest">👋 Guests can practice everything, but nothing gets saved.</p>`}
+    <div class="wm-alert"><span>🗓️</span><div><b>Next week: the UN 2026 Water Conference</b><small>December 8 to 10 in Abu Dhabi. Countries are meeting to get clean water to everyone by 2030. Get ready with World Water Missions!</small></div></div>
+    <div class="wm-modes">${Object.entries(WM_MODES).map(([k, [ic, t, d, scored]]) => { const s = sc[k]; return `<button class="wm-mode" type="button" data-wm="${k}"><span class="wm-mi">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="wm-st">${s ? `${"⭐".repeat(s.stars)}<small> ${s.best}%</small>` : k === "sheet" && pages ? `<small>📝 ${pages} / ${WM_PAGES.length} pages</small>` : `<small>▶ ${scored ? "Play" : "Open"}</small>`}</span></button>`; }).join("")}</div>
+    <details class="wm-guide"><summary>🔄 The water cycle in 30 seconds</summary><p>The <b>sun's energy</b> makes water <b>evaporate</b> from oceans and lakes, and plants <b>transpire</b> it from their leaves. High up, the water vapor cools and <b>condenses</b> into clouds. Then <b>gravity</b> pulls it down as <b>precipitation</b>. It flows downhill as <b>runoff</b> or soaks in by <b>infiltration</b>, and ice can even <b>sublimate</b> straight into vapor. Along the way, water is stored in <b>reservoirs</b>: oceans, ice, groundwater, lakes and the air. Then the cycle continues!</p></details></div>`);
+  $app.querySelectorAll("[data-wm]").forEach(b => b.addEventListener("click", () => startWater(b.dataset.wm)));
+}
+function wmResults(mode, pct, big, msg, opts = {}) {
+  const S = wmGet(), prev = S.best[mode], stars = wmStars(pct), [ic, t] = WM_MODES[mode];
+  if (opts.save !== false && (!prev || pct > prev.best)) { S.best[mode] = { best: pct, stars }; wmSave(S); }
+  if (stars === 3) kqBurst(50, ["💧", "🌊", "☁️", "⭐", "🎉"]);
+  appScreen(`💧 Water Mission · ${ic} ${t}`, `<div class="wm" style="--qa:#0ea5e9;--qb:#075985"><div class="qz-res wm-res"><span class="qz-big">${big || ic}</span><small class="soft">${opts.title || t + " complete"}</small><div class="qz-pct">${pct}%</div><div class="qz-stars">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div><b>${msg}</b>${opts.extra || ""}</div>
+    <div class="row qz-nav"><button class="btn" id="wm-home" type="button">⬅ Water Mission</button>${opts.next ? `<button class="btn go" id="wm-next" type="button">${opts.next[0]}</button>` : `<button class="btn go" id="wm-again" type="button">Play again 🔁</button>`}</div></div>`);
+  document.getElementById("wm-home").addEventListener("click", () => startWater());
+  document.getElementById("wm-next")?.addEventListener("click", opts.next?.[1]);
+  document.getElementById("wm-again")?.addEventListener("click", opts.again || (() => startWater(mode)));
+}
+/* 📝 the notes, one page at a time: tap a blank, then a word. Score = how many were right the first time you checked. */
+function wmSheet(pid) {
+  const S0 = wmGet(), P = WM_PAGES.find(p => p.id === pid) || WM_PAGES.find(p => !(p.id in S0.pages)) || WM_PAGES[0];
+  const blanks = []; P.lines.forEach((l, li) => { if (!l.startsWith("#")) for (const m of l.matchAll(/\{([^}]+)\}/g)) blanks.push({ li, a: m[1] }); });
+  const N = blanks.length, bank = shuffle([...blanks.map(b => b.a), ...P.extra]), fill = {}, given = new Set(); let cur = 0, checked = false, first = null, hints = 3;
+  const draw = () => {
+    const filled = Object.keys(fill).length, right = blanks.filter((x, k) => fill[k] === x.a).length, done = checked && right === N; let k = 0;
+    wmScreen("sheet", `<b>✏️ ${filled} / ${N}</b>${first != null ? `<b>✅ ${first}%</b>` : ""}`, `<div class="wm-pages">${WM_PAGES.map(p => `<button class="wm-pg${p.id === P.id ? " on" : ""}" type="button" data-pg="${p.id}">${p.ic} ${p.id}${p.id in S0.pages ? ` <small>✓ ${S0.pages[p.id]}%</small>` : ""}</button>`).join("")}</div>
+      <div class="qz-prog"><i style="width:${filled / N * 100}%"></i></div>
+      <div class="wm-play wm-sheet"><p class="wm-ask">${P.ic} ${P.id.replace(/[AB]$/, "")}. ${esc(P.q)}</p><p class="soft wm-tip">Tap a blank, then tap a word from the word bank. There are a few extra words!</p>
+      <div class="wm-lines">${P.lines.map(l => l.startsWith("#") ? `<h3 class="wm-h">${esc(l.slice(1).trim())}</h3>` : `<p>${esc(l).replace(/\{([^}]+)\}/g, () => { const i = k++, v = fill[i]; return `<button type="button" class="wm-blank${i === cur && !done ? " cur" : ""}${v ? " full" : ""}${given.has(i) ? " given" : ""}${checked && v === blanks[i].a ? " ok" : ""}${checked && v !== blanks[i].a ? " bad" : ""}" data-bl="${i}">${v ? esc(v) : "______"}</button>`; })}</p>`).join("")}</div>
+      <h3 class="wm-h wm-bankh">WORD BANK</h3><div class="wm-bank">${bank.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="wm-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${esc(w)}</button>`; }).join("")}</div>
+      <div class="qz-fb${checked ? (done ? " good" : " bad") : ""}" id="wm-fb" aria-live="polite">${done ? `<b>✅ All ${N} right!</b> ${P.id === "5" ? "You finished your notes!" : "On to the next page!"}` : checked ? `<b>❌ ${right} of ${N} right.</b> Fix the red blanks, then check again${hints ? ", or use a hint" : ""}.` : ""}</div>
+      ${done ? `<button class="btn go qz-next" id="wm-nx" type="button">See my score ➜</button>` : `<div class="mt-acts"><button class="btn go" id="wm-check" type="button"${filled ? "" : " disabled"}>✔ Check my answers</button><button class="btn" id="wm-hint" type="button"${hints ? "" : " disabled"}>💡 Hint (${hints})</button><button class="btn" id="wm-clear" type="button">🔄 Start over</button></div>`}</div>`);
+    $app.querySelectorAll("[data-pg]").forEach(b => b.addEventListener("click", () => wmSheet(b.dataset.pg)));
+    $app.querySelectorAll("[data-bl]").forEach(b => b.addEventListener("click", () => { if (done) return; cur = +b.dataset.bl; checked = false; draw(); }));
+    $app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
+      const w = b.dataset.w; Object.keys(fill).forEach(i => { if (fill[i] === w) delete fill[i]; }); fill[cur] = w; given.delete(cur); checked = false; tone([440 + Object.keys(fill).length * 18], .05, "triangle", .05);
+      const nx = blanks.findIndex((_, i) => i > cur && !fill[i]); cur = nx >= 0 ? nx : blanks.findIndex((_, i) => !fill[i]); if (cur < 0) cur = 0; draw();
+    }));
+    document.getElementById("wm-check")?.addEventListener("click", () => {
+      checked = true; const r = blanks.filter((x, i) => fill[i] === x.a && !given.has(i)).length; if (first == null) first = Math.round(r / N * 100);
+      if (blanks.every((x, i) => fill[i] === x.a)) { tone([523, 659, 784, 1047], .1, "triangle", .07); kqBurst(18, ["💧", "☁️", "⭐"]); } else tone([220, 175], .14, "sawtooth", .05);
+      draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
+    });
+    document.getElementById("wm-hint")?.addEventListener("click", () => {   // fills one wrong or empty blank with the right word (hinted blanks don't count for the score)
+      const i = blanks.findIndex((x, j) => fill[j] !== x.a); if (i < 0 || !hints) return; hints--;
+      Object.keys(fill).forEach(j => { if (fill[j] === blanks[i].a) delete fill[j]; }); fill[i] = blanks[i].a; given.add(i); cur = i; checked = false; draw();
+    });
+    document.getElementById("wm-clear")?.addEventListener("click", () => { Object.keys(fill).forEach(i => delete fill[i]); given.clear(); cur = 0; checked = false; draw(); });
+    document.getElementById("wm-nx")?.addEventListener("click", () => {
+      const S = wmGet(); S.pages[P.id] = Math.max(S.pages[P.id] || 0, first);
+      const all = WM_PAGES.every(p => p.id in S.pages), avg = all ? Math.round(WM_PAGES.reduce((t, p) => t + S.pages[p.id], 0) / WM_PAGES.length) : 0;
+      if (all && (!S.best.sheet || avg > S.best.sheet.best)) S.best.sheet = { best: avg, stars: wmStars(avg) };
+      wmSave(S);
+      const nextP = WM_PAGES.find(p => !(p.id in S.pages)) || WM_PAGES[WM_PAGES.indexOf(P) + 1];
+      wmResults("sheet", first, P.ic, first === 100 ? "💧 Perfect the first time!" : first >= 90 ? "🌊 Great work!" : first >= 75 ? "So close! One more try!" : "Keep practicing: you'll get it!", { save: false, title: `Page ${P.id} complete`, extra: all ? `<small class="soft">All ${WM_PAGES.length} pages done! Your notes score: ${avg}%</small>` : `<small class="soft">${Object.keys(S.pages).length} of ${WM_PAGES.length} pages done</small>`, next: nextP ? [`Page ${nextP.id} ➜`, () => wmSheet(nextP.id)] : null, again: () => wmSheet(P.id) });
+    });
+  };
+  draw();
+}
+/* 🗺️ label the water cycle picture */
+function wmLabel() {
+  const N = WM_SPOTS.length, labels = shuffle(WM_SPOTS.map(s => s[2])), fill = {}; let cur = 0, checked = false, first = null;
+  const draw = () => {
+    const filled = Object.keys(fill).length, right = WM_SPOTS.filter((s, i) => fill[i] === s[2]).length, done = checked && right === N;
+    const cls = i => `${i === cur && !done ? " cur" : ""}${fill[i] ? " full" : ""}${checked && fill[i] === WM_SPOTS[i][2] ? " ok" : ""}${checked && fill[i] !== WM_SPOTS[i][2] ? " bad" : ""}`;
+    wmScreen("label", `<b>🏷️ ${filled} / ${N}</b>${first != null ? `<b>✅ ${first}%</b>` : ""}`, `<div class="qz-prog"><i style="width:${filled / N * 100}%"></i></div>
+      <div class="wm-play"><p class="wm-ask">Complete the water cycle by labeling all the processes and reservoirs.</p><p class="soft wm-tip">Tap a number, then tap its label.</p>
+      <div class="wm-pic">${WM_SCENE}${WM_SPOTS.map(([x, y], i) => `<button type="button" class="wm-spot${cls(i)}" style="left:${x / 4}%;top:${y / 2.8}%" data-sp="${i}" aria-label="Spot ${i + 1}${fill[i] ? ": " + fill[i] : ""}">${i + 1}</button>`).join("")}</div>
+      <div class="wm-slist">${WM_SPOTS.map((s, i) => `<button type="button" class="wm-srow${cls(i)}" data-sp="${i}"><b>${i + 1}</b><span>${fill[i] ? esc(fill[i]) : "tap to fill"}</span></button>`).join("")}</div>
+      <h3 class="wm-h wm-bankh">LABELS</h3><div class="wm-bank">${labels.map(w => { const used = Object.values(fill).includes(w); return `<button type="button" class="wm-word${used ? " used" : ""}" data-w="${esc(w)}"${done ? " disabled" : ""}>${esc(w)}</button>`; }).join("")}</div>
+      <div class="qz-fb${checked ? (done ? " good" : " bad") : ""}" id="wm-fb" aria-live="polite">${done ? `<b>✅ All ${N} labels are right!</b> You know the whole water cycle.` : checked ? `<b>❌ ${right} of ${N} right.</b> Here's a clue for each red one:<ul class="wm-why">${WM_SPOTS.map((s, i) => fill[i] === s[2] ? "" : `<li><b>${i + 1}.</b> ${esc(s[3])}</li>`).join("")}</ul>` : ""}</div>
+      ${done ? `<button class="btn go qz-next" id="wm-nx" type="button">See my score ➜</button>` : `<div class="mt-acts"><button class="btn go" id="wm-check" type="button"${filled ? "" : " disabled"}>✔ Check my labels</button><button class="btn" id="wm-clear" type="button">🔄 Start over</button></div>`}</div>`);
+    $app.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { if (done) return; cur = +b.dataset.sp; checked = false; draw(); }));
+    $app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
+      const w = b.dataset.w; Object.keys(fill).forEach(i => { if (fill[i] === w) delete fill[i]; }); fill[cur] = w; checked = false; tone([480 + Object.keys(fill).length * 20], .05, "triangle", .05);
+      const nx = WM_SPOTS.findIndex((_, i) => i > cur && !fill[i]); cur = nx >= 0 ? nx : WM_SPOTS.findIndex((_, i) => !fill[i]); if (cur < 0) cur = 0; draw();
+    }));
+    document.getElementById("wm-check")?.addEventListener("click", () => {
+      checked = true; const r = WM_SPOTS.filter((s, i) => fill[i] === s[2]).length; if (first == null) first = Math.round(r / N * 100);
+      if (r === N) { tone([523, 659, 784, 1047], .1, "triangle", .07); kqBurst(18, ["🗺️", "💧", "⭐"]); } else tone([220, 175], .14, "sawtooth", .05);
+      draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
+    });
+    document.getElementById("wm-clear")?.addEventListener("click", () => { Object.keys(fill).forEach(i => delete fill[i]); cur = 0; checked = false; draw(); });
+    document.getElementById("wm-nx")?.addEventListener("click", () => wmResults("label", first, "🗺️", first === 100 ? "🌎 A perfect water cycle!" : first >= 90 ? "🌊 Great labeling!" : first >= 75 ? "So close! One more try!" : "Keep practicing: you'll get it!"));
+  };
+  draw();
+}
+/* 💧 a drop's journey: 10 stops around the water cycle */
+function wmDrop() {
+  const STEPS = 10, trail = ["ocean"]; let place = "ocean", step = 0, firstOK = 0, tries = 0, days = WM_DROP.ocean.d, ev = rPick(WM_DROP.ocean.v), picked = null, order = shuffle([ev[2], ...ev[3]]);
+  const fmtTime = d => d >= 730 ? `${Math.round(d / 365).toLocaleString()} years` : d >= 60 ? `${Math.round(d / 30)} months` : `${d} days`;
+  const draw = () => {
+    const P = WM_DROP[place], ok = picked === ev[2];
+    wmScreen("drop", `<b>💧 ${step + 1} / ${STEPS}</b><b>✅ ${firstOK}</b>`, `<div class="qz-prog"><i style="width:${step / STEPS * 100}%"></i></div>
+      <div class="wm-trail" aria-label="Where your drop has been">${trail.map(t => `<span title="${esc(WM_DROP[t].n)}">${WM_DROP[t].e}</span>`).join("<i>➜</i>")}</div>
+      <div class="wm-play"><div class="wm-place"><span class="wm-pe">${P.e}</span><div><b>You're in ${esc(P.n)}!</b><small>⏳ Drops usually stay here ${esc(P.stay)}.</small></div></div>
+      <p class="wm-say">${esc(ev[0])}</p><p class="wm-ask">${esc(ev[1])}</p>
+      <div class="wm-opts">${order.map(o => `<button class="wm-opt${picked != null ? (o === ev[2] && ok ? " right" : o === picked && !ok ? " wrong" : "") : ""}" type="button" data-o="${esc(o)}"${picked != null ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+      <div class="qz-fb${picked != null ? (ok ? " good" : " bad") : ""}" id="wm-fb" aria-live="polite">${picked != null ? (ok ? `<b>✅ ${esc(ev[2])}!</b> ${esc(ev[4])}` : `<b>❌ Not ${esc(picked)}.</b> Think about what's happening to the drop, and try again!`) : ""}</div>
+      ${picked != null ? `<button class="btn go qz-next" id="wm-nx" type="button">${ok ? (step + 1 < STEPS ? "Keep going ➜" : "🏁 Finish the journey") : "Try again 🔁"}</button>` : ""}</div>`);
+    $app.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      if (picked != null) return; picked = b.dataset.o; tries++;
+      if (picked === ev[2]) { if (tries === 1) firstOK++; tone([523, 659, 784], .08, "triangle", .07); } else tone([220, 175], .14, "sawtooth", .05);
+      draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
+    }));
+    document.getElementById("wm-nx")?.addEventListener("click", () => {
+      if (picked !== ev[2]) { picked = null; order = shuffle(order); return draw(); }
+      step++; if (step >= STEPS) {
+        const pct = Math.round(firstOK / STEPS * 100);
+        return wmResults("drop", pct, "💧", pct >= 90 ? "🌊 You know how water travels!" : pct >= 75 ? "So close! Take another trip!" : "Keep practicing: you'll get it!", { extra: `<div class="wm-trail wm-trail-end">${trail.map(t => `<span>${WM_DROP[t].e}</span>`).join("<i>➜</i>")}</div><small class="soft">⏳ In real life, a trip like yours would take about <b>${fmtTime(days)}</b>!</small>` });
+      }
+      place = rPick(ev[5]); trail.push(place); days += WM_DROP[place].d; ev = rPick(WM_DROP[place].v); picked = null; tries = 0; order = shuffle([ev[2], ...ev[3]]); draw(); window.scrollTo({ top: 0 });
+    });
+  };
+  draw();
+}
+/* 🌍 world water missions */
+function wmMissions() {
+  let i = 0, stars = 0, picked = null; const max = WM_MISSIONS.length * 2, order = WM_MISSIONS.map(m => shuffle(m.opts.map((_, k) => k)));
+  const draw = () => {
+    if (i >= WM_MISSIONS.length) {
+      const pct = Math.round(stars / max * 100), aw = pct >= 90 ? ["🌎", "Planet Protector"] : pct >= 75 ? ["🏞️", "River Guardian"] : pct >= 50 ? ["🌊", "Stream Keeper"] : ["💧", "Raindrop"];
+      return wmResults("missions", pct, aw[0], `${aw[1]}! You helped solve ${WM_MISSIONS.length} real water problems.`, { extra: `<small class="soft">Want to do something for real? Open 🚿 My Water Footprint and make a pledge.</small>` });
+    }
+    const M = WM_MISSIONS[i], o = picked != null ? M.opts[picked] : null;
+    wmScreen("missions", `<b>🌍 ${i + 1} / ${WM_MISSIONS.length}</b><b>⭐ ${stars}</b>`, `<div class="qz-prog"><i style="width:${i / WM_MISSIONS.length * 100}%"></i></div>
+      <div class="wm-play wm-mission"><div class="wm-place"><span class="wm-pe">${M.e}</span><div><b>Mission ${i + 1}: ${esc(M.t)}</b><small>📍 ${esc(M.where)}</small></div></div>
+      <ul class="wm-facts">${M.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      <p class="wm-link"><b>🔬 Water cycle link:</b> ${esc(M.link)}</p>
+      <p class="wm-ask">${esc(M.ask)}</p>
+      <div class="wm-opts">${order[i].map(k => `<button class="wm-opt${o ? (M.opts[k][1] === 2 ? " right" : k === picked ? (M.opts[k][1] ? " close" : " wrong") : "") : ""}" type="button" data-o="${k}"${o ? " disabled" : ""}>${esc(M.opts[k][0])}</button>`).join("")}</div>
+      <div class="qz-fb${o ? (o[1] === 2 ? " good" : o[1] ? " wm-close" : " bad") : ""}" id="wm-fb" aria-live="polite">${o ? `<b>${o[1] === 2 ? "✅ Great thinking! ⭐⭐" : o[1] ? "⭐ That helps a little." : "❌ Not quite."}</b> ${esc(o[2])}` : ""}</div>
+      ${o ? `${M.heroes.map(([n, a, s]) => `<div class="wm-hero2"><span>🦸</span><div><b>Real kid: ${esc(n)}</b> <small>(${esc(a)})</small><p>${esc(s)}</p></div></div>`).join("")}${M.fact ? `<p class="wm-link">${esc(M.fact)}</p>` : ""}<div class="wm-act"><b>✅ What you can do:</b> ${esc(M.act)}</div>
+        <button class="btn go qz-next" id="wm-nx" type="button">${i + 1 < WM_MISSIONS.length ? "Next mission ➜" : "🏁 See my award"}</button>` : ""}</div>`);
+    $app.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      if (picked != null) return; picked = +b.dataset.o; const s = M.opts[picked][1]; stars += s;
+      tone(s === 2 ? [523, 659, 784] : s ? [392, 330] : [220, 175], .1, s === 2 ? "triangle" : s ? "triangle" : "sawtooth", .06);
+      draw(); document.getElementById("wm-fb")?.scrollIntoView({ block: "nearest" });
+    }));
+    document.getElementById("wm-nx")?.addEventListener("click", () => { i++; picked = null; draw(); window.scrollTo({ top: 0 }); });
+  };
+  draw();
+}
+/* 🎯 quiz */
+function wmQuiz() {
+  qzPlay({ id: "water", label: "💧 Water Mission · 🎯 Water Quiz", title: "Water Quiz", ic: "💧", colors: ["#0ea5e9", "#075985"], qs: WM_QUIZ, n: 12, home: () => startWater() });
+}
+/* 🚿 my water footprint, and pledges */
+function wmFootprint() {
+  const S = wmGet(), V = { tap: "off", ...Object.fromEntries(WM_FP.map(f => [f[0], f[5]])), ...S.fp };
+  wmScreen("footprint", "", `<div class="wm-play wm-fp"><p class="wm-ask">How much water do you use in a day?</p><p class="soft wm-tip">Slide to match your day. These are estimates from the EPA's WaterSense program.</p>
+    <div class="wm-sliders">${WM_FP.map(([id, lab, e, mn, mx]) => `<label class="wm-sl"><span>${e} ${esc(lab)}: <b id="wm-v-${id}">${V[id]}</b></span><input type="range" id="wm-r-${id}" min="${mn}" max="${mx}" step="1" value="${V[id]}" aria-label="${esc(lab)}"></label>`).join("")}
+      <label class="wm-sl"><span>🪥 When I brush my teeth, the tap is…</span><select id="wm-tap"><option value="off"${V.tap === "off" ? " selected" : ""}>Off while I brush</option><option value="on"${V.tap === "on" ? " selected" : ""}>Running the whole time</option></select></label></div>
+    <div class="wm-total" id="wm-total" aria-live="polite"></div></div>
+    <div class="wm-play wm-pl"><p class="wm-ask">🤝 My water pledges</p><p class="soft wm-tip">${wmCan() ? "Tap the things you'll do. They're saved on your Water Mission ID." : "Guests can try this, but pledges won't be saved."}</p>
+      <div class="wm-pledges">${WM_PLEDGES.map(([id, e, t]) => `<label class="wm-pledge"><input type="checkbox" data-pl="${id}"${S.pledges.includes(id) ? " checked" : ""}><span>${e}</span><b>${esc(t)}</b></label>`).join("")}</div>
+      <p class="soft" id="wm-plc"></p></div>`);
+  const calc = () => {
+    const v = { tap: document.getElementById("wm-tap").value }; WM_FP.forEach(f => { v[f[0]] = +document.getElementById("wm-r-" + f[0]).value; document.getElementById("wm-v-" + f[0]).textContent = v[f[0]]; });
+    const gal = WM_FP.reduce((t, f) => t + v[f[0]] * f[6], 0) + (v.tap === "on" ? 8 : 0.25) + 1, L = gal * 3.785;   // + about 1 gallon for drinking and cooking
+    document.getElementById("wm-total").innerHTML = `<b>💧 About ${Math.round(gal)} gallons (${Math.round(L)} liters) a day</b><small>If there were no tap, you'd have to carry ${Math.round(gal)} gallon jugs home every day. That's about ${Math.round(gal * 8.34)} pounds!</small>
+      <div class="wm-bars">${[["You", L, Math.round(L) + " L"], ["Cape Town's limit during the 2018 drought", 50, "50 L"], ["What the UN says a person needs for basic needs", 100, "50 to 100 L"]].map(([n, l, s]) => `<div><span>${n}</span><i style="--w:${Math.min(100, l / Math.max(L, 100) * 100)}%"></i><b>${s}</b></div>`).join("")}</div>
+      <small>${v.tap === "on" ? "🪥 Tip: turning off the tap while you brush saves up to 8 gallons a day!" : v.shower > 5 ? `🚿 Tip: a 5-minute shower would save about ${Math.round((v.shower - 5) * 2.1)} gallons a day.` : "🌟 You're already saving water. Nice!"}</small>`;
+    clearTimeout(wmFootprint.t); wmFootprint.t = setTimeout(() => { const S2 = wmGet(); S2.fp = v; wmSave(S2); }, 500);
+  };
+  const plc = () => { const n = $app.querySelectorAll("[data-pl]:checked").length; document.getElementById("wm-plc").textContent = n ? `🌟 ${n} pledge${n === 1 ? "" : "s"}. Every drop counts!` : ""; };
+  $app.querySelectorAll(".wm-sliders input, .wm-sliders select").forEach(x => x.addEventListener("input", calc)); calc();
+  $app.querySelectorAll("[data-pl]").forEach(c => c.addEventListener("change", () => { const S2 = wmGet(); S2.pledges = [...$app.querySelectorAll("[data-pl]:checked")].map(x => x.dataset.pl); wmSave(S2); if (c.checked) { tone([660, 880], .06, "triangle", .05); kqBurst(8, ["💧", "🤝"]); } plc(); })); plc();
+}
+/* 🗞️ water in the news */
+function wmNews() {
+  wmScreen("news", "", `<p class="soft wm-tip">Facts checked online in December 2026.</p><div class="wm-fgrid">${WM_NEWS.map(([e, t, x, src]) => `<div class="wm-card"><b><i aria-hidden="true">${e}</i> ${esc(t)}</b><p>${esc(x)}</p><small>📰 ${esc(src)}</small></div>`).join("")}</div>
+    <button class="btn go" type="button" id="wm-tomis">🌍 Start the World Water Missions</button>`);
+  document.getElementById("wm-tomis").addEventListener("click", wmMissions);
+}
+/* 📖 water words */
+function wmWords() {
+  wmScreen("words", `<b>📖 ${WM_WORDS.length} words</b>`, `<input class="pic-search" id="wm-q" type="search" placeholder="🔎 Search the words" autocomplete="off" aria-label="Search the words">
+    <div class="wm-fgrid">${WM_WORDS.map(([w, d, e]) => `<div class="wm-card wm-wc"><div class="wm-wtop"><i aria-hidden="true">${e}</i><b>${esc(w)}</b><button class="chip mini" type="button" data-say="${esc(w + ". " + d)}" aria-label="Read it to me">🔊</button></div><p>${esc(d)}</p></div>`).join("")}</div>
+    <button class="btn go" type="button" id="wm-toquiz">🎯 Quiz me</button>`);
+  $app.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => svSay(b.dataset.say)));
+  document.getElementById("wm-q").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); $app.querySelectorAll(".wm-wc").forEach(c => { c.hidden = !!q && !c.textContent.toLowerCase().includes(q); }); });
+  document.getElementById("wm-toquiz").addEventListener("click", wmQuiz);
+}
+NEW_APPS.push({ id: "water", emoji: "💧", name: "Water Mission", desc: "Your Earth's Water & the Water Cycle notes: fill in all 5 topic questions, label the water cycle, and travel as a water drop. Then take on real water problems in the world, meet kids who solved them, and make a water-saving pledge.", added: "2026-12-03", start: () => startWater(), kw: "water mission|water cycle|hydrosphere|evaporation|condensation|precipitation|transpiration|infiltration|sublimation|aquifers?|groundwater|water crisis|clean water" });
 // 👤 opening any App-App app picks that app's player list (see Profiles)
 NEW_APPS.forEach(a => { const go = a.start; a.start = () => { PROF_GAME = a.id; PROF_RESTART = () => a.start(); go(); profChip(); }; });
 
